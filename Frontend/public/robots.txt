@@ -1,4 +1,4 @@
-# GhostCode Dynamics — ghostcodedynamics.github.io
+# GhostCode Dynamics — ghostcodedynamics.vercel.app
 #
 # Public static site. Crawlers may index the full public site.
 # Future/placeholder module pages are intentionally not indexed:
@@ -12,4 +12,4 @@ Disallow: /internships
 Disallow: /labs
 Disallow: /verify
 
-Sitemap: https://ghostcodedynamics.github.io/sitemap.xml
+Sitemap: https://ghostcodedynamics.vercel.app/sitemap.xml

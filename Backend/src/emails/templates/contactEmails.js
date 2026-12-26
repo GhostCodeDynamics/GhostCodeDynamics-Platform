@@ -24,7 +24,7 @@ export function contactAcknowledgement({ name, topic }) {
     "Thank you for reaching out to GhostCode Dynamics! We've received your message regarding " +
       `${topicLabel} and will get back to you within 1-2 business days.`,
     "",
-    "In the meantime, feel free to explore our work at ghostcodedynamics.github.io",
+    "In the meantime, feel free to explore our work at ghostcodedynamics.vercel.app",
     "",
     "Best regards,",
     "GhostCode Dynamics Team",
@@ -41,8 +41,8 @@ export function contactAcknowledgement({ name, topic }) {
       </p>
       <p style="margin:0;">
         In the meantime, feel free to explore our work at
-        <a href="https://ghostcodedynamics.github.io" style="color:#8b5cf6;text-decoration:none;">
-          ghostcodedynamics.github.io
+        <a href="https://ghostcodedynamics.vercel.app" style="color:#9187F2;text-decoration:none;">
+          ghostcodedynamics.vercel.app
         </a>.
       </p>
     `,

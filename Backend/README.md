@@ -60,8 +60,8 @@ npm start       # plain node
 |----------------|--------------------------------------|--------------------------------------|
 | `NODE_ENV`        | `development`                        | Runtime environment                          |
 | `PORT`            | `5000`                               | Server port                                  |
-| `CORS_ORIGIN`     | `https://ghostcodedynamics.github.io`| Allowed browser origin(s), comma-separated   |
-| `FRONTEND_URL`    | `https://ghostcodedynamics.github.io`| Canonical public site URL                    |
+| `CORS_ORIGIN`     | `https://ghostcodedynamics.vercel.app`| Allowed browser origin(s), comma-separated   |
+| `FRONTEND_URL`    | `https://ghostcodedynamics.vercel.app`| Canonical public site URL                    |
 | `MONGO_URI`       | `mongodb://127.0.0.1:27017/ghostcode_dynamics` | MongoDB connection string (absent ⇒ database-disabled mode) |
 | `ADMIN_EMAIL`     | `ghostcodedynamics@gmail.com`        | Initial admin email (provisioned by `npm run create-admin`) |
 | `ADMIN_PASSWORD`  | *(secret)*                           | Initial admin password (provisioning only)   |

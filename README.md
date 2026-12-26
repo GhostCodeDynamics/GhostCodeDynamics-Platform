@@ -1,6 +1,6 @@
 # GhostCode Dynamics — Platform
 
-> Where Technology Meets Vision.
+> Where Intelligence Meets Innovation.
 
 A full-stack, production-ready web platform for the GhostCode Dynamics agency:
 a public marketing site and blog, a REST API, and an admin CMS panel — all in one
@@ -163,9 +163,10 @@ Verified against the current codebase:
 
 ## Project status
 
-Codebase production-ready; deployment infrastructure and production environment
-configuration (hosting, domains, TLS, MongoDB, SMTP, Cloudinary) are required
-before go-live. The platform is not yet deployed.
+Codebase production-ready and actively deployed:
+- **Public website (Frontend):** https://ghostcodedynamics.vercel.app/ (Vercel)
+- **API (Backend):** https://ghostcode-dynamics-api.onrender.com (Render, proxied via `/api/*`)
+- Additional environment configuration (SMTP, Cloudinary, custom domain) can be updated as needed.
 
 ## License
 

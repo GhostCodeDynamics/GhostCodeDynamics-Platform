@@ -8,14 +8,14 @@ const ENV_SITE_URL =
 export const SITE = {
   name: "GhostCode Dynamics",
   shortName: "GhostCode",
-  url: ENV_SITE_URL || "https://ghostcodedynamics.github.io",
+  url: ENV_SITE_URL || "https://ghostcodedynamics.vercel.app",
   locale: "en_IN",
   language: "en",
   description:
-    "GhostCode Dynamics is a founder-led technology brand building digital solutions for businesses and empowering the next generation of tech professionals.",
+    "GhostCode Dynamics builds software, web and mobile apps, AI solutions, cybersecurity systems, and automation for growing businesses.",
   email: "ghostcodedynamics@gmail.com",
   founder: "Jeet Ahirwar",
-  themeColor: "#0a0a12",
+  themeColor: "#08080A",
   sameAs: [
     "https://www.linkedin.com/company/ghostcodedynamics/",
     "https://www.linkedin.com/in/jeetahirwar/",
@@ -23,7 +23,7 @@ export const SITE = {
   ],
 };
 
-export const DEFAULT_OG_IMAGE = "/og-image.webp";
+export const DEFAULT_OG_IMAGE = "/og-image.png";
 
 export const DEFAULT_ROBOTS =
   "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
@@ -108,7 +108,7 @@ export function founderSchema() {
     name: SITE.founder,
     jobTitle: `Founder, ${SITE.name}`,
     url: absoluteUrl("/founder"),
-    image: absoluteUrl("/og-image.webp"),
+    image: absoluteUrl("/og-image.png"),
     worksFor: {
       "@type": "Organization",
       name: SITE.name,

@@ -7,7 +7,7 @@ export function Reveal({ children, className, delay = 0 }) {
     <motion.div
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, margin: "-80px" }}
+      viewport={{ once: true, amount: 0.15 }}
       variants={fadeUp}
       transition={{ delay }}
       className={className}

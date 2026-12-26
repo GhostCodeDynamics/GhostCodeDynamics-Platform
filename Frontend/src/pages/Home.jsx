@@ -1,6 +1,6 @@
 import { Link } from "react-router";
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import {
   ArrowRight,
   Code2,
@@ -13,6 +13,7 @@ import {
   Landmark,
   Lock,
   Cpu,
+  MessageCircle,
 } from "lucide-react";
 import { Reveal, SectionHeader } from "../components/Section";
 import { CtaLink } from "../components/CtaButton";
@@ -20,19 +21,27 @@ import { fadeUp, stagger } from "../utils/motion";
 import { cn } from "../utils/cn";
 import { Seo } from "../components/Seo";
 import { SITE, webPageSchema, breadcrumbSchema, servicesSchema } from "../lib/seo";
+import { WHATSAPP_URL } from "../lib/site";
 import heroOrb from "../assets/hero-orb.webp";
 import founderImg from "../assets/founder.webp";
 import msmeLogo from "../assets/msme-logo.webp";
+import heroBgV2 from "../assets/brand/hero-bg-v2.jpg";
+import ctaBgV2 from "../assets/brand/cta-bg-v2.jpg";
+import svcWebImg from "../assets/brand/svc-web.jpg";
+import svcSoftwareImg from "../assets/brand/svc-software.jpg";
+import svcSecurityImg from "../assets/brand/svc-security.jpg";
+import svcBpoImg from "../assets/brand/svc-bpo.jpg";
 
 export default function Home() {
+  const pageTitle = "GhostCode Dynamics — Where Intelligence Meets Innovation.";
   return (
     <>
       <Seo
-        title="GhostCode Dynamics - Building Digital Solutions"
+        title={pageTitle}
         description={SITE.description}
         path="/"
         schemas={[
-          webPageSchema("GhostCode Dynamics - Building Digital Solutions", SITE.description, "/"),
+          webPageSchema(pageTitle, SITE.description, "/"),
           breadcrumbSchema([{ name: "Home", path: "/" }]),
           servicesSchema(),
         ]}
@@ -51,9 +60,32 @@ export default function Home() {
 
 /* -------------------- Hero -------------------- */
 function Hero() {
+  const heroRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const orbY = useTransform(scrollYProgress, [0, 1], [0, 48]);
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
+
   return (
-    <section className="relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24">
-      <div className="absolute inset-0 bg-aurora opacity-80 pointer-events-none" aria-hidden />
+    <section
+      ref={heroRef}
+      className="relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24"
+    >
+      {/* Obsidian smoked-glass V2 backdrop */}
+      <motion.img
+        src={heroBgV2}
+        alt=""
+        aria-hidden="true"
+        style={{ scale: bgScale }}
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.18] dark:opacity-35 select-none"
+      />
+      <div
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/50 via-background/35 to-background"
+        aria-hidden
+      />
+      <div className="absolute inset-0 bg-aurora opacity-75 pointer-events-none" aria-hidden />
       <div className="absolute inset-0 bg-grid pointer-events-none" aria-hidden />
 
       <div className="container-prose relative grid gap-12 lg:grid-cols-12 lg:gap-8 items-center">
@@ -66,20 +98,20 @@ function Hero() {
           >
             <motion.div
               variants={fadeUp}
-              className="inline-flex items-center gap-2 rounded-full glass px-3 py-1 text-xs font-medium text-muted-foreground"
+              className="inline-flex items-center gap-2 rounded-full border border-primary/25 glass px-3.5 py-1.5 text-xs font-medium text-foreground/90"
             >
               <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse-glow" />
-              Founder-led · Building in public
+              Where Intelligence Meets Innovation.
             </motion.div>
 
             <motion.h1
               variants={fadeUp}
-              className="mt-6 font-display text-4xl font-semibold leading-[1.02] tracking-tight sm:text-5xl md:text-6xl lg:text-7xl"
+              className="mt-6 font-display text-4xl font-semibold leading-[1.03] tracking-tight sm:text-5xl md:text-6xl lg:text-7xl"
             >
-              <span className="text-gradient block">Building Digital</span>
-              <span className="text-gradient block">Solutions.</span>
-              <span className="block text-foreground/70 mt-1 text-3xl sm:text-4xl md:text-5xl lg:text-6xl">
-                Empowering Future Innovators.
+              <span className="text-gradient block">Engineering Digital</span>
+              <span className="text-gradient-primary block">Solutions &amp; AI.</span>
+              <span className="block text-foreground/75 mt-1.5 text-2xl sm:text-3xl md:text-4xl lg:text-[2.75rem]">
+                Built for Security &amp; Scale.
               </span>
             </motion.h1>
 
@@ -87,8 +119,8 @@ function Hero() {
               variants={fadeUp}
               className="mt-7 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg"
             >
-              GhostCode Dynamics helps businesses build impactful digital experiences while guiding
-              aspiring professionals through practical technology solutions.
+              GhostCode Dynamics builds custom software, web &amp; mobile applications, AI
+              automation, and cybersecurity-focused platforms for ambitious businesses across India.
             </motion.p>
 
             <motion.div variants={fadeUp} className="mt-9 flex flex-wrap items-center gap-3">
@@ -102,11 +134,12 @@ function Hero() {
 
             <motion.div
               variants={fadeUp}
-              className="mt-10 flex flex-wrap items-center gap-6 text-xs text-muted-foreground"
+              className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-muted-foreground"
             >
+              <Badge>Custom Software</Badge>
+              <Badge>AI &amp; Automation</Badge>
+              <Badge>Cybersecurity</Badge>
               <Badge>MERN Stack</Badge>
-              <Badge>Cybersecurity Labs</Badge>
-              <Badge>Mentorship</Badge>
             </motion.div>
           </motion.div>
         </div>
@@ -115,9 +148,10 @@ function Hero() {
           initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          style={{ y: orbY }}
           className="lg:col-span-5 relative"
         >
-          <div className="relative aspect-square w-full max-w-[520px] mx-auto">
+          <div className="relative aspect-square w-full max-w-[500px] mx-auto">
             <div
               className="absolute inset-0 rounded-[2rem] bg-aurora opacity-90 blur-2xl"
               aria-hidden
@@ -126,7 +160,7 @@ function Hero() {
               <img
                 src={heroOrb}
                 alt="Glowing ghost mark — GhostCode Dynamics brand visual"
-                className="h-full w-full object-cover opacity-80 mix-blend-normal dark:opacity-95 dark:mix-blend-screen"
+                className="h-full w-full object-cover opacity-85 mix-blend-normal dark:opacity-95 dark:mix-blend-screen"
                 width={1024}
                 height={1024}
                 fetchPriority="high"
@@ -144,7 +178,7 @@ function Hero() {
 
             <FloatingChip className="absolute left-6 -bottom-2 hidden sm:flex" delay={0.8}>
               <Sparkles className="h-3.5 w-3.5 text-primary" />
-              Digital Growth
+              AI &amp; Automation
             </FloatingChip>
           </div>
         </motion.div>
@@ -195,34 +229,38 @@ function ServicesBento() {
       <motion.div
         initial="hidden"
         whileInView="show"
-        viewport={{ once: true, margin: "-80px" }}
+        viewport={{ once: true, amount: 0.1 }}
         variants={stagger}
         className="mt-14 grid gap-4 md:grid-cols-6 md:grid-rows-2"
       >
         <BentoCard
           icon={<Code2 className="h-5 w-5" />}
-          title="Digital Solutions"
-          desc="Business websites, portfolios, landing pages and full web apps — built with MERN, designed for conversion."
+          title="Digital & Web Solutions"
+          desc="Business websites, portfolios, landing pages and full-stack web apps — built with MERN and engineered for speed and conversion."
           className="md:col-span-4 md:row-span-1"
+          image={svcWebImg}
           accent
         />
         <BentoCard
-          icon={<GraduationCap className="h-5 w-5" />}
-          title="Student Services"
-          desc="Project mentorship, portfolio development, and honest career guidance for aspiring developers."
+          icon={<Sparkles className="h-5 w-5" />}
+          title="AI & Automation"
+          desc="Intelligent workflows, voice AI prototypes, BPO automation tools, and custom operational dashboards tailored to your team."
           className="md:col-span-2 md:row-span-2"
+          image={svcBpoImg}
         />
         <BentoCard
           icon={<ShieldCheck className="h-5 w-5" />}
-          title="Security Labs"
-          desc="Hands-on SIEM, incident response & phishing investigation projects."
+          title="Cybersecurity"
+          desc="Security assessments, phishing awareness, SIEM projects & hardened API practices."
           className="md:col-span-2"
+          image={svcSecurityImg}
         />
         <BentoCard
           icon={<Layers className="h-5 w-5" />}
-          title="Built to ship"
-          desc="Tight scope. Fast iteration. Quality you can review on GitHub."
+          title="Custom Software"
+          desc="Billing systems, CRMs, admin panels and scalable business software."
           className="md:col-span-2"
+          image={svcSoftwareImg}
         />
       </motion.div>
 
@@ -238,22 +276,37 @@ function ServicesBento() {
   );
 }
 
-function BentoCard({ icon, title, desc, className, accent = false }) {
+function BentoCard({ icon, title, desc, className, image, accent = false }) {
   return (
     <motion.div
       variants={fadeUp}
-      whileHover={{ y: -4 }}
-      transition={{ type: "spring", stiffness: 300, damping: 20 }}
+      whileHover={{ y: -5 }}
+      transition={{ type: "spring", stiffness: 280, damping: 22 }}
       className={cn(
-        "group relative overflow-hidden rounded-2xl border border-border bg-card p-6 md:p-8 transition-colors hover:border-primary/40",
+        "group relative min-h-[210px] overflow-hidden rounded-2xl border border-border bg-card p-6 md:p-8 transition-all hover:border-primary/50 hover:shadow-[0_20px_50px_-20px_rgba(145,135,242,0.3)]",
         className,
       )}
     >
-      {accent && (
-        <div className="absolute inset-0 bg-aurora opacity-40 pointer-events-none" aria-hidden />
+      {image && (
+        <>
+          <img
+            src={image}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20 dark:opacity-35 transition-transform duration-700 ease-out group-hover:scale-105"
+          />
+          <div
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-background/80 to-background/45"
+            aria-hidden
+          />
+        </>
       )}
-      <div className="relative">
-        <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-surface-elevated text-primary ring-1 ring-border">
+      {accent && (
+        <div className="absolute inset-0 bg-aurora opacity-35 pointer-events-none" aria-hidden />
+      )}
+      <div className="relative z-10 flex h-full flex-col justify-end">
+        <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-surface-elevated/90 text-primary ring-1 ring-primary/25 backdrop-blur">
           {icon}
         </div>
         <h3 className="mt-5 font-display text-xl font-semibold text-foreground">{title}</h3>
@@ -298,7 +351,7 @@ function WhyChooseUs() {
       <motion.div
         initial="hidden"
         whileInView="show"
-        viewport={{ once: true, margin: "-80px" }}
+        viewport={{ once: true, amount: 0.1 }}
         variants={stagger}
         className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
       >
@@ -378,7 +431,7 @@ function FeaturedProjects() {
         <motion.div
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, margin: "-80px" }}
+          viewport={{ once: true, amount: 0.1 }}
           variants={stagger}
           className="mt-12 grid gap-5 md:grid-cols-3"
         >
@@ -454,7 +507,7 @@ function WhyChoose() {
       <motion.div
         initial="hidden"
         whileInView="show"
-        viewport={{ once: true, margin: "-80px" }}
+        viewport={{ once: true, amount: 0.1 }}
         variants={stagger}
         className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
       >
@@ -568,23 +621,46 @@ function ContactCta() {
   return (
     <section className="container-prose pb-24">
       <Reveal>
-        <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-10 md:p-16 text-center shadow-elevated">
-          <div className="absolute inset-0 bg-aurora opacity-70 pointer-events-none" aria-hidden />
-          <div className="relative">
-            <h2 className="mx-auto max-w-3xl font-display text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl text-gradient">
+        <div className="relative overflow-hidden rounded-3xl border border-primary/25 bg-[#08080a] p-10 md:p-16 text-center shadow-elevated">
+          <img
+            src={ctaBgV2}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-55 select-none"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#08080a]/90 via-[#08080a]/55 to-[#08080a]/75 pointer-events-none" aria-hidden />
+          <div className="relative z-10">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#9187F2]">
+              Where Intelligence Meets Innovation.
+            </p>
+            <h2 className="mx-auto mt-4 max-w-3xl font-display text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl text-white">
               Have an idea? Let&apos;s build something real.
             </h2>
-            <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-              Whether you need a website, a custom web app, or mentorship — start a conversation.
+            <p className="mx-auto mt-4 max-w-xl text-[#ECECF2]/75">
+              Whether you need a website, custom software, AI automation, or cybersecurity support — start a conversation.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <CtaLink to="/contact" variant="primary">
+              <CtaLink to="/contact" variant="primary" className="bg-[#9187F2] text-[#08080A] hover:bg-[#a69ef5]">
                 Start a project
               </CtaLink>
+              {WHATSAPP_URL && (
+                <CtaLink
+                  href={WHATSAPP_URL}
+                  external
+                  variant="secondary"
+                  className="border-white/20 bg-white/10 text-white hover:bg-white/15 hover:border-[#9187F2]/60"
+                  icon={false}
+                >
+                  <MessageCircle className="h-4 w-4 text-[#9187F2]" />
+                  WhatsApp Us
+                </CtaLink>
+              )}
               <CtaLink
                 href="mailto:ghostcodedynamics@gmail.com"
                 external
                 variant="secondary"
+                className="border-white/20 bg-white/5 text-[#ECECF2] hover:bg-white/10"
                 icon={false}
               >
                 ghostcodedynamics@gmail.com

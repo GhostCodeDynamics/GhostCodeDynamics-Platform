@@ -17,6 +17,45 @@ import { Seo } from "../components/Seo";
 import { webPageSchema, breadcrumbSchema, servicesSchema } from "../lib/seo";
 import { motion } from "framer-motion";
 import { fadeUp, stagger } from "../utils/motion";
+import svcWebImg from "../assets/brand/svc-web.jpg";
+import svcMobileImg from "../assets/brand/svc-mobile.jpg";
+import svcSoftwareImg from "../assets/brand/svc-software.jpg";
+import svcSecurityImg from "../assets/brand/svc-security.jpg";
+import svcMarketingImg from "../assets/brand/svc-marketing.jpg";
+import svcBpoImg from "../assets/brand/svc-bpo.jpg";
+
+const CAPABILITY_VISUALS = [
+  {
+    title: "Full Stack Web",
+    tag: "React · Next.js · Node",
+    image: svcWebImg,
+  },
+  {
+    title: "Mobile Apps",
+    tag: "React Native · Cross-Platform",
+    image: svcMobileImg,
+  },
+  {
+    title: "Custom Software",
+    tag: "CRM · Billing · Dashboards",
+    image: svcSoftwareImg,
+  },
+  {
+    title: "Cybersecurity",
+    tag: "SIEM · Assessments · Hardening",
+    image: svcSecurityImg,
+  },
+  {
+    title: "Digital Marketing & SEO",
+    tag: "Local SEO · Growth · Visibility",
+    image: svcMarketingImg,
+  },
+  {
+    title: "AI & Automation",
+    tag: "Workflows · Voice AI · BPO",
+    image: svcBpoImg,
+  },
+];
 
 const DIGITAL = [
   {
@@ -138,6 +177,45 @@ export default function Services() {
         </div>
       </PageHero>
 
+      <section className="container-prose py-10 md:py-16">
+        <motion.div
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.1 }}
+          variants={stagger}
+          className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+        >
+          {CAPABILITY_VISUALS.map((cap) => (
+            <motion.div
+              key={cap.title}
+              variants={fadeUp}
+              whileHover={{ y: -5 }}
+              transition={{ type: "spring", stiffness: 280, damping: 22 }}
+              className="group relative aspect-[16/10] overflow-hidden rounded-2xl border border-border bg-[#08080a] shadow-elevated transition-colors hover:border-primary/50"
+            >
+              <img
+                src={cap.image}
+                alt={cap.title}
+                loading="lazy"
+                className="h-full w-full object-cover opacity-80 transition-transform duration-700 ease-out group-hover:scale-105 group-hover:opacity-95"
+              />
+              <div
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08080a]/95 via-[#08080a]/35 to-transparent"
+                aria-hidden
+              />
+              <div className="absolute inset-x-0 bottom-0 p-5">
+                <p className="font-mono text-[10px] uppercase tracking-widest text-[#9187F2]">
+                  {cap.tag}
+                </p>
+                <h3 className="mt-1 font-display text-lg font-semibold text-white">
+                  {cap.title}
+                </h3>
+              </div>
+            </motion.div>
+          ))}
+        </motion.div>
+      </section>
+
       <ServiceGroup
         eyebrow="01 · For businesses"
         title="Digital Solutions"
@@ -189,7 +267,7 @@ function ServiceGroup({ eyebrow, title, description, services }) {
       <motion.div
         initial="hidden"
         whileInView="show"
-        viewport={{ once: true, margin: "-80px" }}
+        viewport={{ once: true, amount: 0.1 }}
         variants={stagger}
         className="mt-12 grid gap-5 md:grid-cols-2"
       >

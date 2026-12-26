@@ -49,9 +49,9 @@ export function Navbar() {
           : "border-b border-transparent bg-transparent",
       )}
     >
-      <nav className="container-prose flex h-16 items-center justify-between">
-        <Link to="/" className="group" aria-label="GhostCode Dynamics home">
-          <Logo />
+      <nav className="container-prose flex h-[72px] items-center justify-between">
+        <Link to="/" className="group shrink-0" aria-label="GhostCode Dynamics home">
+          <Logo height={38} />
         </Link>
 
         <ul className="hidden lg:flex items-center gap-1">

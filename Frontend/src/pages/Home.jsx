@@ -88,7 +88,7 @@ function Hero() {
       <div className="absolute inset-0 bg-aurora opacity-75 pointer-events-none" aria-hidden />
       <div className="absolute inset-0 bg-grid pointer-events-none" aria-hidden />
 
-      <div className="container-prose relative grid gap-12 lg:grid-cols-12 lg:gap-8 items-center">
+      <div className="container-prose relative grid gap-10 lg:grid-cols-12 lg:gap-12 items-center">
         <div className="lg:col-span-7">
           <motion.div
             initial="hidden"
@@ -106,18 +106,18 @@ function Hero() {
 
             <motion.h1
               variants={fadeUp}
-              className="mt-6 font-display text-4xl font-semibold leading-[1.03] tracking-tight sm:text-5xl md:text-6xl lg:text-7xl"
+              className="mt-6 font-display text-4xl font-semibold leading-[1.04] tracking-tight sm:text-5xl md:text-6xl xl:text-[4.25rem]"
             >
               <span className="text-gradient block">Engineering Digital</span>
               <span className="text-gradient-primary block">Solutions &amp; AI.</span>
-              <span className="block text-foreground/75 mt-1.5 text-2xl sm:text-3xl md:text-4xl lg:text-[2.75rem]">
+              <span className="block text-foreground/75 mt-2 text-2xl sm:text-3xl md:text-4xl xl:text-[2.6rem]">
                 Built for Security &amp; Scale.
               </span>
             </motion.h1>
 
             <motion.p
               variants={fadeUp}
-              className="mt-7 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg"
+              className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg"
             >
               GhostCode Dynamics builds custom software, web &amp; mobile applications, AI
               automation, and cybersecurity-focused platforms for ambitious businesses across India.

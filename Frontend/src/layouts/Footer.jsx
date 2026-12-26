@@ -9,10 +9,13 @@ export function Footer() {
       <div className="container-prose py-16">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
-            <Logo height={56} />
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">
-              Building digital solutions for businesses while empowering the next generation of tech
-              professionals.
+            <Logo height={48} />
+            <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.18em] text-primary">
+              Where Intelligence Meets Innovation.
+            </p>
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
+              Building custom software, web &amp; mobile apps, AI automation, and cybersecurity
+              solutions for growing businesses.
             </p>
             <div className="mt-6 flex items-center gap-2">
               <SocialLink

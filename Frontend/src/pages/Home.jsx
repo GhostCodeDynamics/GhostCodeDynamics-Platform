@@ -1,34 +1,34 @@
 import { Link } from "react-router";
-import { useEffect, useRef, useState } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
-  Code2,
-  GraduationCap,
+  ArrowUpRight,
+  ExternalLink,
+  MessageCircle,
+  Globe,
+  LayoutDashboard,
+  Terminal,
   ShieldCheck,
-  Layers,
-  Zap,
-  Heart,
-  Landmark,
   Lock,
   Cpu,
-  MessageCircle,
+  Landmark,
 } from "lucide-react";
-import { Reveal, SectionHeader } from "../components/Section";
+import { Reveal } from "../components/Section";
 import { CtaLink } from "../components/CtaButton";
 import { fadeUp, stagger } from "../utils/motion";
 import { cn } from "../utils/cn";
 import { Seo } from "../components/Seo";
 import { SITE, webPageSchema, breadcrumbSchema, servicesSchema } from "../lib/seo";
 import { WHATSAPP_URL } from "../lib/site";
-import heroOrb from "../assets/hero-orb.webp";
 import founderImg from "../assets/founder.webp";
 import msmeLogo from "../assets/msme-logo.webp";
-import heroBgV2 from "../assets/brand/hero-bg-v2.jpg";
-import ctaBgV2 from "../assets/brand/cta-bg-v2.jpg";
+import shushrutamImg from "../assets/brand/shushrutamved-care.png";
 import svcWebImg from "../assets/brand/svc-web.jpg";
+import svcMobileImg from "../assets/brand/svc-mobile.jpg";
 import svcSoftwareImg from "../assets/brand/svc-software.jpg";
 import svcSecurityImg from "../assets/brand/svc-security.jpg";
+import svcMarketingImg from "../assets/brand/svc-marketing.jpg";
 import svcBpoImg from "../assets/brand/svc-bpo.jpg";
 
 export default function Home() {
@@ -45,387 +45,465 @@ export default function Home() {
           servicesSchema(),
         ]}
       />
-      <Hero />
-      <ServicesBento />
-      <WhyChooseUs />
-      <FeaturedProjects />
-      <WhyChoose />
-      <FounderSpotlight />
+      <FlagshipHero />
+      <CapabilitiesIndex />
+      <SelectedClientWork />
+      <EngineeringStandards />
       <DeliveryProcess />
-      <FutureVision />
-      <ContactCta />
+      <FounderEditorial />
+      <ClosingCta />
     </>
   );
 }
 
-/* -------------------- Hero -------------------- */
-function Hero() {
-  const heroRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
-  const orbY = useTransform(scrollYProgress, [0, 1], [0, 48]);
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
+/* -------------------- 1. Flagship Interactive Hero -------------------- */
+const SHOWCASE_TABS = [
+  { id: "web", label: "Web Platform", icon: Globe },
+  { id: "admin", label: "Admin Panel", icon: LayoutDashboard },
+  { id: "security", label: "API & Security", icon: Terminal },
+];
+
+function FlagshipHero() {
+  const [activeTab, setActiveTab] = useState("web");
 
   return (
-    <section
-      ref={heroRef}
-      className="relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24"
-    >
-      {/* Obsidian smoked-glass V2 backdrop (dark mode only for crisp light-mode contrast) */}
-      <motion.img
-        src={heroBgV2}
-        alt=""
-        aria-hidden="true"
-        style={{ scale: bgScale }}
-        className="pointer-events-none hidden dark:block absolute inset-0 h-full w-full object-cover opacity-35 select-none"
-      />
+    <section className="relative overflow-hidden border-b border-border/70 pt-28 pb-20 md:pt-36 md:pb-28">
+      {/* Subtle architectural hairline grid */}
+      <div className="pointer-events-none absolute inset-0 bg-grid opacity-55" aria-hidden />
       <div
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/50 via-background/35 to-background"
+        className="pointer-events-none absolute -top-40 right-[-10%] h-[520px] w-[520px] rounded-full bg-primary/10 blur-[120px]"
         aria-hidden
       />
-      <div className="absolute inset-0 bg-aurora opacity-75 pointer-events-none" aria-hidden />
-      <div className="absolute inset-0 bg-grid pointer-events-none" aria-hidden />
 
-      <div className="container-prose relative grid gap-10 lg:grid-cols-12 lg:gap-12 items-center">
-        <div className="lg:col-span-7">
+      <div className="container-prose relative">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-10 items-center">
+          {/* Left: Bold Editorial Statement */}
           <motion.div
             initial="hidden"
             animate="show"
             variants={stagger}
-            className="flex flex-col items-start"
+            className="lg:col-span-6"
           >
-            <motion.div
+            <motion.p
               variants={fadeUp}
-              className="inline-flex items-center gap-2 rounded-full border border-primary/25 glass px-3.5 py-1.5 text-xs font-medium text-foreground/90"
+              className="font-mono text-[11px] uppercase tracking-[0.22em] text-primary"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse-glow" />
               Where Intelligence Meets Innovation.
-            </motion.div>
+            </motion.p>
 
             <motion.h1
               variants={fadeUp}
-              className="mt-6 font-display text-4xl font-semibold leading-[1.04] tracking-tight sm:text-5xl md:text-6xl xl:text-[4.25rem]"
+              className="mt-5 font-display text-4xl font-semibold leading-[1.03] tracking-[-0.035em] text-foreground sm:text-5xl md:text-6xl xl:text-[4.15rem]"
             >
-              <span className="text-gradient block">Engineering Digital</span>
-              <span className="text-gradient-primary block">Solutions &amp; AI.</span>
-              <span className="block text-foreground/75 mt-2 text-2xl sm:text-3xl md:text-4xl xl:text-[2.6rem]">
-                Built for Security &amp; Scale.
-              </span>
+              Software, Web &amp; AI
+              <span className="block text-muted-foreground">engineered for</span>
+              <span className="block text-foreground">real business scale.</span>
             </motion.h1>
 
             <motion.p
               variants={fadeUp}
-              className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg"
+              className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg"
             >
-              GhostCode Dynamics builds custom software, web &amp; mobile applications, AI
-              automation, and cybersecurity-focused platforms for ambitious businesses across India.
+              GhostCode Dynamics designs and builds custom software, high-converting websites,
+              mobile apps, AI automation, and security-conscious platforms for businesses across
+              India.
             </motion.p>
 
             <motion.div variants={fadeUp} className="mt-9 flex flex-wrap items-center gap-3">
-              <CtaLink to="/contact" variant="primary">
-                Start Your Project
+              <CtaLink to="/contact" variant="primary" className="px-6 py-3">
+                Start a Project
               </CtaLink>
-              <CtaLink to="/portfolio" variant="secondary">
-                View Our Work
+              <CtaLink to="/portfolio" variant="secondary" className="px-6 py-3">
+                View Client Work
               </CtaLink>
             </motion.div>
 
             <motion.div
               variants={fadeUp}
-              className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-muted-foreground"
+              className="mt-10 grid max-w-lg grid-cols-3 gap-6 border-t border-border/70 pt-6"
             >
-              <Badge>Custom Software</Badge>
-              <Badge>AI &amp; Automation</Badge>
-              <Badge>Cybersecurity</Badge>
-              <Badge>MERN Stack</Badge>
+              <div>
+                <p className="font-display text-sm font-semibold text-foreground">Full Stack</p>
+                <p className="mt-0.5 text-xs text-muted-foreground">Web &amp; Mobile</p>
+              </div>
+              <div>
+                <p className="font-display text-sm font-semibold text-foreground">AI &amp; Systems</p>
+                <p className="mt-0.5 text-xs text-muted-foreground">Workflows &amp; APIs</p>
+              </div>
+              <div>
+                <p className="font-display text-sm font-semibold text-foreground">Security-First</p>
+                <p className="mt-0.5 text-xs text-muted-foreground">Hardened Builds</p>
+              </div>
             </motion.div>
           </motion.div>
-        </div>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.92 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          style={{ y: orbY }}
-          className="lg:col-span-5 relative"
-        >
-          <div className="relative aspect-square w-full max-w-[500px] mx-auto">
-            <div
-              className="absolute inset-0 rounded-[2rem] bg-aurora opacity-90 blur-2xl"
-              aria-hidden
-            />
-            <div className="relative h-full w-full rounded-[2rem] overflow-hidden bg-[#0c0c12] dark:bg-transparent glass-strong ring-glow animate-float-slow">
-              <img
-                src={heroOrb}
-                alt="Glowing ghost mark — GhostCode Dynamics brand visual"
-                className="h-full w-full object-cover opacity-95 mix-blend-screen"
-                width={1024}
-                height={1024}
-                fetchPriority="high"
-              />
-            </div>
-            <FloatingChip className="absolute -left-4 top-12 hidden sm:flex" delay={0.4}>
-              <Code2 className="h-3.5 w-3.5 text-primary" />
-              Full Stack
-            </FloatingChip>
-
-            <FloatingChip className="absolute -right-2 top-1/3 hidden sm:flex" delay={0.6}>
-              <ShieldCheck className="h-3.5 w-3.5 text-primary" />
-              Cybersecurity
-            </FloatingChip>
-
-            <FloatingChip className="absolute left-6 -bottom-2 hidden sm:flex" delay={0.8}>
-              <Cpu className="h-3.5 w-3.5 text-primary" />
-              AI &amp; Automation
-            </FloatingChip>
-          </div>
-        </motion.div>
-      </div>
-    </section>
-  );
-}
-
-function Badge({ children }) {
-  return (
-    <span className="inline-flex items-center gap-1.5 text-muted-foreground">
-      <span className="h-1 w-1 rounded-full bg-primary/70" />
-      {children}
-    </span>
-  );
-}
-
-function FloatingChip({ children, className, delay = 0 }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay, duration: 0.6 }}
-      className={cn(
-        "inline-flex items-center gap-1.5 rounded-full glass px-3 py-1.5 text-xs font-medium text-foreground shadow-elevated",
-        className,
-      )}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-/* -------------------- Services Bento -------------------- */
-function ServicesBento() {
-  return (
-    <section className="container-prose py-20 md:py-32">
-      <SectionHeader
-        eyebrow="What we do"
-        title={
-          <>
-            Practical solutions, <span className="text-gradient-primary">thoughtfully built.</span>
-          </>
-        }
-        description="From shipping production apps for businesses to mentoring students through real projects — focused work, no fluff."
-      />
-
-      <motion.div
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.1 }}
-        variants={stagger}
-        className="mt-14 grid gap-4 md:grid-cols-6 md:grid-rows-2"
-      >
-        <BentoCard
-          icon={<Code2 className="h-5 w-5" />}
-          title="Digital & Web Solutions"
-          desc="Business websites, portfolios, landing pages and full-stack web apps — built with MERN and engineered for speed and conversion."
-          className="md:col-span-4 md:row-span-1"
-          image={svcWebImg}
-          accent
-        />
-        <BentoCard
-          icon={<Cpu className="h-5 w-5" />}
-          title="AI & Automation"
-          desc="Intelligent workflows, voice AI prototypes, BPO automation tools, and custom operational dashboards tailored to your team."
-          className="md:col-span-2 md:row-span-2"
-          image={svcBpoImg}
-        />
-        <BentoCard
-          icon={<ShieldCheck className="h-5 w-5" />}
-          title="Cybersecurity"
-          desc="Security assessments, phishing awareness, SIEM projects & hardened API practices."
-          className="md:col-span-2"
-          image={svcSecurityImg}
-        />
-        <BentoCard
-          icon={<Layers className="h-5 w-5" />}
-          title="Custom Software"
-          desc="Billing systems, CRMs, admin panels and scalable business software."
-          className="md:col-span-2"
-          image={svcSoftwareImg}
-        />
-      </motion.div>
-
-      <Reveal className="mt-10">
-        <Link
-          to="/services"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground hover:text-primary transition-colors"
-        >
-          Explore all services <ArrowRight className="h-4 w-4" />
-        </Link>
-      </Reveal>
-    </section>
-  );
-}
-
-function BentoCard({ icon, title, desc, className, image, accent = false }) {
-  return (
-    <motion.div
-      variants={fadeUp}
-      whileHover={{ y: -5 }}
-      transition={{ type: "spring", stiffness: 280, damping: 22 }}
-      className={cn(
-        "group relative min-h-[210px] overflow-hidden rounded-2xl border border-border bg-card p-6 md:p-8 transition-all hover:border-primary/50 hover:shadow-[0_20px_50px_-20px_rgba(145,135,242,0.3)]",
-        className,
-      )}
-    >
-      {image && (
-        <>
-          <img
-            src={image}
-            alt=""
-            aria-hidden="true"
-            loading="lazy"
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-15 dark:opacity-35 transition-transform duration-700 ease-out group-hover:scale-105"
-          />
-          <div
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-card via-card/85 to-card/55 dark:from-background dark:via-background/80 dark:to-background/45"
-            aria-hidden
-          />
-        </>
-      )}
-      {accent && (
-        <div className="absolute inset-0 bg-aurora opacity-35 pointer-events-none" aria-hidden />
-      )}
-      <div className="relative z-10 flex h-full flex-col justify-end">
-        <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-surface-elevated/90 text-primary ring-1 ring-primary/25 backdrop-blur">
-          {icon}
-        </div>
-        <h3 className="mt-5 font-display text-xl font-semibold text-foreground">{title}</h3>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{desc}</p>
-      </div>
-    </motion.div>
-  );
-}
-
-/* -------------------- Why Choose Us (trust) -------------------- */
-function WhyChooseUs() {
-  const items = [
-    {
-      title: "MSME Registered Entity",
-      desc: "Officially registered under India's MSME framework.",
-      icon: <Landmark className="h-5 w-5" />,
-      watermark: true,
-    },
-    {
-      title: "Secure Development Practices",
-      desc: "Security-focused development and coding standards.",
-      icon: <ShieldCheck className="h-5 w-5" />,
-    },
-    {
-      title: "Data Privacy Focused",
-      desc: "Committed to responsible data protection practices.",
-      icon: <Lock className="h-5 w-5" />,
-    },
-    {
-      title: "Modern Technology Stack",
-      desc: "Built with modern web and software technologies.",
-      icon: <Cpu className="h-5 w-5" />,
-    },
-  ];
-  return (
-    <section id="why-choose-us" className="container-prose py-20 md:py-28 scroll-mt-24">
-      <SectionHeader
-        eyebrow="Why choose us"
-        title={<>Why Choose Us</>}
-        description="Built on trust, security, and modern development standards."
-      />
-      <motion.div
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.1 }}
-        variants={stagger}
-        className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
-      >
-        {items.map((it) => (
+          {/* Right: Live Switchable Product Preview Frame */}
           <motion.div
-            key={it.title}
-            variants={fadeUp}
-            whileHover={{ y: -4 }}
-            transition={{ type: "spring", stiffness: 300, damping: 20 }}
-            className="group relative overflow-hidden rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/40"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-6"
           >
-            {it.watermark && (
-              <img
-                src={msmeLogo}
-                alt=""
-                aria-hidden="true"
-                className="pointer-events-none absolute right-3 bottom-3 h-25 w-25 select-none object-contain opacity-[0.50] rotate-[-10deg]"
-              />
-            )}
-
-            <div className="relative z-10">
-              <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-surface-elevated text-primary ring-1 ring-border">
-                {it.icon}
+            <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-elevated">
+              {/* Top Window Bar + Tabs */}
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-surface px-4 py-2.5">
+                <div className="flex items-center gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-full bg-border" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-border" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-border" />
+                </div>
+                <div className="flex items-center gap-1">
+                  {SHOWCASE_TABS.map((tab) => {
+                    const Icon = tab.icon;
+                    const active = activeTab === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => setActiveTab(tab.id)}
+                        className={cn(
+                          "relative inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[11px] font-medium transition",
+                          active
+                            ? "text-foreground"
+                            : "text-muted-foreground hover:text-foreground",
+                        )}
+                      >
+                        {active && (
+                          <motion.span
+                            layoutId="hero-tab-bg"
+                            transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                            className="absolute inset-0 rounded-md bg-muted border border-border"
+                          />
+                        )}
+                        <Icon className="relative z-10 h-3 w-3 text-primary" />
+                        <span className="relative z-10 hidden sm:inline">{tab.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
-              <h3 className="mt-4 font-display text-base font-semibold text-foreground">
-                {it.title}
-              </h3>
+              {/* Tab Content Area */}
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface-elevated">
+                <AnimatePresence mode="wait">
+                  {activeTab === "web" && (
+                    <motion.div
+                      key="web"
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      transition={{ duration: 0.25 }}
+                      className="relative h-full w-full"
+                    >
+                      <img
+                        src={shushrutamImg}
+                        alt="ShushrutamVed Care live client website"
+                        className="h-full w-full object-cover object-top"
+                      />
+                      <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/85 via-black/45 to-transparent px-4 py-3 text-white">
+                        <div>
+                          <p className="font-mono text-[10px] uppercase tracking-widest text-[#9187F2]">
+                            Live Client Build
+                          </p>
+                          <p className="text-xs font-semibold">ShushrutamVed Care</p>
+                        </div>
+                        <a
+                          href="https://shushrutam-ved.vercel.app/"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-medium backdrop-blur transition hover:bg-white/25"
+                        >
+                          Live <ExternalLink className="h-2.5 w-2.5" />
+                        </a>
+                      </div>
+                    </motion.div>
+                  )}
 
-              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{it.desc}</p>
+                  {activeTab === "admin" && (
+                    <motion.div
+                      key="admin"
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      transition={{ duration: 0.25 }}
+                      className="flex h-full flex-col justify-between p-5"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between border-b border-border pb-3">
+                          <div>
+                            <p className="font-mono text-[10px] uppercase tracking-widest text-primary">
+                              Conceptual Interface
+                            </p>
+                            <p className="text-sm font-semibold text-foreground">
+                              Admin Lead &amp; Operations Panel
+                            </p>
+                          </div>
+                          <span className="rounded-full border border-border bg-surface px-2.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+                            CSV Export
+                          </span>
+                        </div>
+                        <div className="mt-3 grid grid-cols-3 gap-2.5">
+                          {["New", "Shortlisted", "Hired"].map((stage) => (
+                            <div
+                              key={stage}
+                              className="rounded-lg border border-border bg-card p-2.5"
+                            >
+                              <p className="font-mono text-[10px] text-muted-foreground">{stage}</p>
+                              <p className="mt-1 font-display text-sm font-semibold text-foreground">
+                                Filterable
+                              </p>
+                            </div>
+                          ))}
+                        </div>
+                        <div className="mt-3 space-y-2">
+                          {[
+                            { name: "Candidate Pipeline", role: "6-stage status flow" },
+                            { name: "Location Filters", role: "State & city search" },
+                            { name: "Role-Safe Auth", role: "JWT + httpOnly cookie" },
+                          ].map((row) => (
+                            <div
+                              key={row.name}
+                              className="flex items-center justify-between rounded-lg border border-border/70 bg-card/80 px-3 py-2 text-xs"
+                            >
+                              <span className="font-medium text-foreground">{row.name}</span>
+                              <span className="font-mono text-[10px] text-primary">{row.role}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+
+                  {activeTab === "security" && (
+                    <motion.div
+                      key="security"
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      transition={{ duration: 0.25 }}
+                      className="flex h-full flex-col justify-center bg-[#08080a] p-6 font-mono text-xs text-[#ececf2]"
+                    >
+                      <p className="text-[#9187F2]">$ curl -s https://api.ghostcode/health</p>
+                      <div className="mt-3 space-y-1.5 text-[11px] leading-relaxed text-[#a4a7b5]">
+                        <p>
+                          <span className="text-emerald-400">200 OK</span> &middot; TLS 1.3 &middot;
+                          HTTPS Enforced
+                        </p>
+                        <p>
+                          Headers: <span className="text-white">Helmet</span> &middot; Strict CORS
+                          Allow-List
+                        </p>
+                        <p>
+                          Sanitize: <span className="text-white">mongo-sanitize</span> + Rate Limit
+                        </p>
+                        <p>
+                          Auth: <span className="text-white">bcrypt</span> + Rotating Refresh Token
+                        </p>
+                        <p>
+                          Stack: <span className="text-[#9187F2]">React · Node · Express · MongoDB</span>
+                        </p>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
             </div>
           </motion.div>
-        ))}
-      </motion.div>
+        </div>
+      </div>
     </section>
   );
 }
 
-/* -------------------- Featured Projects -------------------- */
-function FeaturedProjects() {
-  const [projects, setProjects] = useState([]);
+/* -------------------- 2. Editorial Capabilities Index -------------------- */
+const CAPABILITIES = [
+  {
+    num: "01",
+    title: "Full Stack Web Development",
+    meta: "React · Next.js · Node.js · MongoDB",
+    desc: "Fast, responsive business sites, e-commerce stores, and production web applications built for clarity and conversion.",
+    image: svcWebImg,
+  },
+  {
+    num: "02",
+    title: "Custom Business Software",
+    meta: "Admin Panels · CRM · Billing · Dashboards",
+    desc: "Tailored internal tools and SaaS workflows that centralize operations and eliminate repetitive spreadsheet work.",
+    image: svcSoftwareImg,
+  },
+  {
+    num: "03",
+    title: "Mobile App Development",
+    meta: "React Native · Expo · REST APIs",
+    desc: "Cross-platform Android and iOS experiences designed around smooth navigation and clean backend integrations.",
+    image: svcMobileImg,
+  },
+  {
+    num: "04",
+    title: "AI & Workflow Automation",
+    meta: "Voice AI · Smart Assistants · BPO Tools",
+    desc: "Practical AI prototypes and automated pipelines that streamline enquiries, operations, and repetitive tasks.",
+    image: svcBpoImg,
+  },
+  {
+    num: "05",
+    title: "Cybersecurity Solutions",
+    meta: "Hardening · SIEM Labs · Phishing Defense",
+    desc: "Security-conscious development practices, authentication architecture, vulnerability awareness, and monitoring.",
+    image: svcSecurityImg,
+  },
+  {
+    num: "06",
+    title: "Digital Growth & SEO",
+    meta: "Technical SEO · Local SEO · Social Setup",
+    desc: "Search-friendly structure, Google Business Profile optimization, Open Graph previews, and clean launch kits.",
+    image: svcMarketingImg,
+  },
+];
 
-  useEffect(() => {
-    let live = true;
-    fetch(`${import.meta.env.VITE_API_BASE_URL || "/api"}/projects`)
-      .then((r) => r.json())
-      .then((res) => {
-        if (!live) return;
-        const data = res?.data;
-        if (Array.isArray(data)) setProjects(data.slice(0, 3));
-      })
-      .catch(() => {});
-    return () => {
-      live = false;
-    };
-  }, []);
+function CapabilitiesIndex() {
+  const [hovered, setHovered] = useState(CAPABILITIES[0]);
 
   return (
-    <section className="relative border-y border-border/60 bg-surface/20">
-      <div className="container-prose py-20 md:py-28">
+    <section className="container-prose py-20 md:py-28">
+      <div className="flex flex-wrap items-end justify-between gap-6 border-b border-border pb-8">
+        <div>
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-primary">
+            Capabilities
+          </p>
+          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl md:text-5xl">
+            What we engineer.
+          </h2>
+        </div>
+        <Link
+          to="/services"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition hover:text-primary"
+        >
+          Explore full services <ArrowRight className="h-4 w-4" />
+        </Link>
+      </div>
+
+      <div className="grid gap-10 pt-4 lg:grid-cols-12 lg:items-start">
+        <div className="lg:col-span-7 divide-y divide-border/80">
+          {CAPABILITIES.map((cap) => {
+            const active = hovered.num === cap.num;
+            return (
+              <Link
+                key={cap.num}
+                to="/services"
+                onMouseEnter={() => setHovered(cap)}
+                onFocus={() => setHovered(cap)}
+                className="group flex flex-col gap-2 py-5 transition-colors sm:flex-row sm:items-center sm:justify-between"
+              >
+                <div className="flex items-baseline gap-4">
+                  <span
+                    className={cn(
+                      "font-mono text-xs transition-colors",
+                      active ? "text-primary" : "text-muted-foreground",
+                    )}
+                  >
+                    {cap.num}
+                  </span>
+                  <div>
+                    <h3
+                      className={cn(
+                        "font-display text-lg font-semibold tracking-tight transition-colors sm:text-xl",
+                        active ? "text-foreground" : "text-foreground/75 group-hover:text-foreground",
+                      )}
+                    >
+                      {cap.title}
+                    </h3>
+                    <p className="mt-0.5 text-xs text-muted-foreground">{cap.meta}</p>
+                  </div>
+                </div>
+                <ArrowUpRight
+                  className={cn(
+                    "h-4 w-4 shrink-0 transition-transform",
+                    active
+                      ? "translate-x-0.5 -translate-y-0.5 text-primary"
+                      : "text-muted-foreground",
+                  )}
+                />
+              </Link>
+            );
+          })}
+        </div>
+
+        {/* Right Live Visual Preview Panel */}
+        <div className="hidden lg:block lg:col-span-5 sticky top-24 pt-4">
+          <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-elevated">
+            <div className="relative aspect-[16/11] w-full overflow-hidden bg-surface-elevated">
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={hovered.num}
+                  src={hovered.image}
+                  alt={hovered.title}
+                  initial={{ opacity: 0, scale: 1.04 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.3 }}
+                  className="h-full w-full object-cover"
+                />
+              </AnimatePresence>
+            </div>
+            <div className="p-5">
+              <p className="font-mono text-[10px] uppercase tracking-widest text-primary">
+                {hovered.num} / {hovered.meta}
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{hovered.desc}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* -------------------- 3. Selected Client Work -------------------- */
+const CLIENT_WORK = [
+  {
+    name: "ShushrutamVed Care",
+    category: "Healthcare · Real Client Project",
+    desc: "Responsive healthcare web platform designed for patient trust, clear service discovery, and mobile speed.",
+    url: "https://shushrutam-ved.vercel.app/",
+    image: shushrutamImg,
+  },
+  {
+    name: "Namaste Darbar",
+    category: "Hospitality · Real Client Project",
+    desc: "Modern digital brand presence showcasing authentic hospitality identity and seamless mobile browsing.",
+  },
+  {
+    name: "RM Construction",
+    category: "Construction · Real Client Project",
+    desc: "Corporate showcase highlighting construction capabilities, project credibility, and direct enquiries.",
+  },
+  {
+    name: "JEVORA",
+    category: "E-Commerce · Real Client Project",
+    desc: "Clean e-commerce storefront architecture built for modern browsing and scalable product management.",
+  },
+];
+
+function SelectedClientWork() {
+  return (
+    <section className="border-y border-border/70 bg-surface/40 py-20 md:py-28">
+      <div className="container-prose">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHeader
-            eyebrow="Selected work"
-            title={<>Things we&apos;ve built.</>}
-            description="Real projects with code you can read. Live links coming soon."
-          />
-          <Reveal>
-            <Link
-              to="/portfolio"
-              className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
-            >
-              All projects <ArrowRight className="h-4 w-4" />
-            </Link>
-          </Reveal>
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-primary">
+              Selected Work
+            </p>
+            <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl md:text-5xl">
+              Real client projects.
+            </h2>
+          </div>
+          <Link
+            to="/portfolio"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition hover:text-primary"
+          >
+            View full portfolio <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
 
         <motion.div
@@ -433,273 +511,216 @@ function FeaturedProjects() {
           whileInView="show"
           viewport={{ once: true, amount: 0.1 }}
           variants={stagger}
-          className="mt-12 grid gap-5 md:grid-cols-3"
+          className="mt-12 grid gap-6 md:grid-cols-2"
         >
-          {projects.map((p) => (
+          {CLIENT_WORK.map((project, i) => (
             <motion.article
-              key={p.name}
+              key={project.name}
               variants={fadeUp}
-              whileHover={{ y: -6 }}
-              className="group relative overflow-hidden rounded-2xl border border-border bg-card p-6 transition-colors hover:border-primary/40"
+              whileHover={{ y: -4 }}
+              transition={{ type: "spring", stiffness: 280, damping: 24 }}
+              className="group overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-primary/45"
             >
-              <div className="absolute -top-20 -right-20 h-40 w-40 rounded-full bg-primary/10 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity" />
-              <p className="font-mono text-[10px] uppercase tracking-widest text-primary">
-                {p.category}
-              </p>
-              <h3 className="mt-3 font-display text-xl font-semibold text-foreground">{p.name}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.description}</p>
-              {p.tech?.length > 0 && (
-                <div className="mt-5 flex flex-wrap gap-1.5">
-                  {p.tech.map((s) => (
-                    <span
-                      key={s}
-                      className="inline-flex items-center rounded-full border border-border bg-surface-elevated px-2 py-0.5 text-[10px] font-mono text-muted-foreground"
+              <div className="relative aspect-[16/9] overflow-hidden border-b border-border bg-surface-elevated">
+                {project.image ? (
+                  <img
+                    src={project.image}
+                    alt={`${project.name} website preview`}
+                    loading="lazy"
+                    className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center bg-grid px-6">
+                    <div className="text-center">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-primary">
+                        Project 0{i + 1}
+                      </span>
+                      <p className="mt-1 font-display text-2xl font-semibold tracking-tight text-foreground">
+                        {project.name}
+                      </p>
+                    </div>
+                  </div>
+                )}
+              </div>
+              <div className="p-6">
+                <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                  {project.category}
+                </p>
+                <div className="mt-2 flex items-center justify-between gap-4">
+                  <h3 className="font-display text-xl font-semibold text-foreground">
+                    {project.name}
+                  </h3>
+                  {project.url && (
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-primary hover:underline"
                     >
-                      {s}
-                    </span>
-                  ))}
+                      Live <ExternalLink className="h-3 w-3" />
+                    </a>
+                  )}
                 </div>
-              )}
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{project.desc}</p>
+              </div>
             </motion.article>
           ))}
-          {projects.length === 0 && (
-            <p className="col-span-full text-center text-sm text-muted-foreground py-10">
-              Loading projects…
-            </p>
-          )}
         </motion.div>
       </div>
     </section>
   );
 }
 
-/* -------------------- Why choose -------------------- */
-function WhyChoose() {
+/* -------------------- 4. Engineering Standards -------------------- */
+function EngineeringStandards() {
   const items = [
     {
-      icon: <Heart className="h-5 w-5" />,
-      title: "Founder-led",
-      desc: "You talk directly to the person building it. No middle layers, no handoffs.",
+      icon: Landmark,
+      title: "MSME Registered",
+      desc: "Officially registered under India's MSME framework.",
+      watermark: true,
     },
     {
-      icon: <Zap className="h-5 w-5" />,
-      title: "Fast iteration",
-      desc: "Small, focused scope. Ship something real, review it, improve it.",
+      icon: ShieldCheck,
+      title: "Security-Conscious",
+      desc: "Authentication hygiene, validation, and safe API defaults.",
     },
     {
-      icon: <ShieldCheck className="h-5 w-5" />,
-      title: "Transparent process",
-      desc: "Honest timelines, public code, clear deliverables — no inflated promises.",
+      icon: Lock,
+      title: "Client Ownership",
+      desc: "Domain, hosting, and collected data remain in your name.",
     },
     {
-      icon: <GraduationCap className="h-5 w-5" />,
-      title: "Always learning",
-      desc: "Built by someone bridging cybersecurity, MERN and modern web together.",
+      icon: Cpu,
+      title: "Modern Stack",
+      desc: "Built on React, Node.js, Express, MongoDB, and Tailwind CSS.",
     },
   ];
   return (
-    <section className="container-prose py-20 md:py-32">
-      <SectionHeader
-        eyebrow="Why GhostCode"
-        title={<>A growing brand built on substance.</>}
-        description="GhostCode Dynamics isn't a giant agency. It's a focused founder operation — small enough to care, serious enough to deliver."
-      />
-      <motion.div
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.1 }}
-        variants={stagger}
-        className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
-      >
-        {items.map((it) => (
-          <motion.div
-            key={it.title}
-            variants={fadeUp}
-            className="rounded-2xl border border-border bg-card p-6 transition-colors hover:border-primary/40"
-          >
-            <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-surface-elevated text-primary ring-1 ring-border">
-              {it.icon}
+    <section id="why-choose-us" className="container-prose py-20 md:py-24 scroll-mt-24">
+      <div className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+        {items.map((it) => {
+          const Icon = it.icon;
+          return (
+            <div key={it.title} className="relative bg-card p-6 md:p-7">
+              {it.watermark && (
+                <img
+                  src={msmeLogo}
+                  alt=""
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-3 bottom-3 h-16 w-16 select-none object-contain opacity-30"
+                />
+              )}
+              <Icon className="h-5 w-5 text-primary" />
+              <h3 className="mt-4 font-display text-base font-semibold text-foreground">
+                {it.title}
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{it.desc}</p>
             </div>
-            <h3 className="mt-4 font-display text-lg font-semibold text-foreground">{it.title}</h3>
-            <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{it.desc}</p>
-          </motion.div>
-        ))}
-      </motion.div>
+          );
+        })}
+      </div>
     </section>
   );
 }
 
-/* -------------------- Founder Spotlight -------------------- */
-function FounderSpotlight() {
+/* -------------------- 5. 6-Step Delivery Process -------------------- */
+function DeliveryProcess() {
+  const steps = [
+    { num: "01", title: "Discovery", desc: "Goals, audience, scope boundaries, and requirements aligned." },
+    { num: "02", title: "Architecture", desc: "Data models, API structure, hosting plan, and security baseline." },
+    { num: "03", title: "UI / UX Design", desc: "Responsive brand layouts, typography, and clear user flows." },
+    { num: "04", title: "Engineering", desc: "Clean frontend, backend, database, and AI integrations." },
+    { num: "05", title: "QA & Security", desc: "Multi-device testing, validation, and performance checks." },
+    { num: "06", title: "Launch & Support", desc: "Deployment, SSL/DNS setup, handover walkthrough, and care." },
+  ];
   return (
-    <section className="relative overflow-hidden border-y border-border/60 bg-surface/20">
-      <div className="absolute inset-0 bg-aurora opacity-50 pointer-events-none" aria-hidden />
-      <div className="container-prose relative py-20 md:py-28 grid gap-10 lg:grid-cols-12 items-center">
-        <Reveal className="lg:col-span-5">
-          <div className="relative aspect-[4/5] w-full max-w-[240px] mx-auto overflow-hidden rounded-3xl glass-strong ring-glow sm:max-w-[280px] lg:max-w-[290px]">
+    <section className="container-prose pb-20 md:pb-28">
+      <Reveal>
+        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-primary">Process</p>
+        <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+          Transparent delivery, zero guesswork.
+        </h2>
+      </Reveal>
+      <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {steps.map((s) => (
+          <div key={s.num} className="border-t border-border pt-5">
+            <span className="font-mono text-xs text-primary">{s.num}</span>
+            <h3 className="mt-2 font-display text-lg font-semibold text-foreground">{s.title}</h3>
+            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* -------------------- 6. Founder Editorial -------------------- */
+function FounderEditorial() {
+  return (
+    <section className="border-y border-border/70 bg-surface/40 py-20 md:py-24">
+      <div className="container-prose grid gap-10 lg:grid-cols-12 lg:items-center">
+        <div className="lg:col-span-4">
+          <div className="mx-auto aspect-[4/5] max-w-[280px] overflow-hidden rounded-2xl border border-border bg-card shadow-elevated lg:mx-0">
             <img
               src={founderImg}
               alt="Jeet Ahirwar — Founder of GhostCode Dynamics"
               className="h-full w-full object-cover"
-              width={600}
-              height={750}
               loading="lazy"
             />
           </div>
-        </Reveal>
-
-        <div className="lg:col-span-7">
-          <Reveal>
-            <p className="font-mono text-xs uppercase tracking-widest text-primary">The founder</p>
-            <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl md:text-5xl">
-              From learner to builder.
-            </h2>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              I&apos;m <span className="text-foreground">Jeet Ahirwar</span> — an MCA graduate
-              specializing in cybersecurity and a MERN stack developer. I started GhostCode Dynamics
-              to build practical digital solutions while helping aspiring developers bridge the gap
-              between learning and real industry work.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <CtaLink to="/founder" variant="secondary">
-                Read my story
-              </CtaLink>
-              <CtaLink to="/about" variant="ghost">
-                About GhostCode
-              </CtaLink>
-            </div>
-          </Reveal>
+        </div>
+        <div className="lg:col-span-8">
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-primary">
+            Founder-Led
+          </p>
+          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            Direct collaboration. Zero agency bloat.
+          </h2>
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            I&apos;m <span className="font-medium text-foreground">Jeet Ahirwar</span> — MCA
+            (Cyber Security) graduate and MERN stack developer. When you work with GhostCode
+            Dynamics, you talk directly to the person designing, architecting, and shipping your
+            product.
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <CtaLink to="/founder" variant="secondary">
+              Founder Profile
+            </CtaLink>
+            <CtaLink to="/about" variant="ghost">
+              About GhostCode
+            </CtaLink>
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-/* -------------------- 6-Step Delivery Process -------------------- */
-function DeliveryProcess() {
-  const steps = [
-    { num: "01", title: "Discovery", desc: "Goals, audience, scope boundaries, and requirements aligned clearly." },
-    { num: "02", title: "Architecture", desc: "Clean data models, API structure, hosting plan, and security baseline." },
-    { num: "03", title: "UI / UX Design", desc: "Wireframes, responsive brand layouts, and interactive user journeys." },
-    { num: "04", title: "Engineering", desc: "Modular frontend, backend, database, and AI/automation integrations." },
-    { num: "05", title: "QA & Security", desc: "Device responsiveness, form validation, performance, and security checks." },
-    { num: "06", title: "Launch & Support", desc: "Deployment, SSL/DNS guidance, walkthrough handover, and maintenance." },
-  ];
+/* -------------------- 7. Closing CTA -------------------- */
+function ClosingCta() {
   return (
     <section className="container-prose py-20 md:py-28">
-      <SectionHeader
-        eyebrow="How we work"
-        title={
-          <>
-            Structured delivery, <span className="text-gradient-primary">zero guesswork.</span>
-          </>
-        }
-        description="A transparent six-step workflow built around clear milestones and predictable quality."
-      />
-      <motion.div
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.1 }}
-        variants={stagger}
-        className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
-      >
-        {steps.map((s) => (
-          <motion.div
-            key={s.num}
-            variants={fadeUp}
-            whileHover={{ y: -4 }}
-            transition={{ type: "spring", stiffness: 280, damping: 22 }}
-            className="group relative rounded-2xl border border-border bg-card p-6 transition-all hover:border-primary/45 hover:shadow-[0_18px_40px_-24px_rgba(145,135,242,0.35)]"
-          >
-            <span className="font-mono text-xs font-semibold tracking-widest text-primary">
-              STEP {s.num}
-            </span>
-            <h3 className="mt-3 font-display text-lg font-semibold text-foreground">{s.title}</h3>
-            <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
-          </motion.div>
-        ))}
-      </motion.div>
-    </section>
-  );
-}
-
-/* -------------------- Future vision -------------------- */
-function FutureVision() {
-  const items = [
-    "Internships",
-    "Cohort Workshops",
-    "Certificate Verification",
-    "Community & Ecosystem",
-    "Open Labs",
-  ];
-  return (
-    <section className="container-prose py-20 md:py-32">
-      <SectionHeader
-        eyebrow="What's next"
-        title={<>Built to grow — without losing its soul.</>}
-        description="The roadmap goes beyond client work. We're building an ecosystem for students, builders and learners."
-        align="center"
-      />
-      <motion.ul
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true }}
-        variants={stagger}
-        className="mt-12 flex flex-wrap justify-center gap-3"
-      >
-        {items.map((label) => (
-          <motion.li
-            key={label}
-            variants={fadeUp}
-            className="rounded-full border border-border bg-surface/60 px-4 py-2 text-sm text-muted-foreground backdrop-blur hover:border-primary/40 hover:text-foreground transition-colors"
-          >
-            {label}
-            <span className="ml-2 text-[10px] font-mono uppercase tracking-widest text-primary/80">
-              soon
-            </span>
-          </motion.li>
-        ))}
-      </motion.ul>
-    </section>
-  );
-}
-
-/* -------------------- Contact CTA -------------------- */
-function ContactCta() {
-  return (
-    <section className="container-prose pb-24">
       <Reveal>
-        <div className="relative overflow-hidden rounded-3xl border border-border bg-card dark:border-primary/25 dark:bg-[#08080a] p-10 md:p-16 text-center shadow-elevated">
-          <img
-            src={ctaBgV2}
-            alt=""
-            aria-hidden="true"
-            loading="lazy"
-            className="pointer-events-none hidden dark:block absolute inset-0 h-full w-full object-cover opacity-55 select-none"
-          />
-          <div className="absolute inset-0 bg-aurora opacity-55 dark:hidden pointer-events-none" aria-hidden />
-          <div className="absolute inset-0 hidden dark:block bg-gradient-to-t from-[#08080a]/90 via-[#08080a]/55 to-[#08080a]/75 pointer-events-none" aria-hidden />
+        <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-10 text-center md:p-16">
+          <div className="pointer-events-none absolute inset-0 bg-grid opacity-45" aria-hidden />
           <div className="relative z-10">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-primary">
-              Where Intelligence Meets Innovation.
+            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-primary">
+              Start a Conversation
             </p>
-            <h2 className="mx-auto mt-4 max-w-3xl font-display text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl text-foreground dark:text-white">
-              Have an idea? Let&apos;s build something real.
+            <h2 className="mx-auto mt-4 max-w-3xl font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl md:text-5xl">
+              Ready to build something that stands out?
             </h2>
-            <p className="mx-auto mt-4 max-w-xl text-muted-foreground dark:text-[#ECECF2]/75">
-              Whether you need a website, custom software, AI automation, or cybersecurity support — start a conversation.
+            <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+              Share your idea, timeline, or requirements — receive a clear scope, realistic
+              timeline, and transparent quotation.
             </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <CtaLink to="/contact" variant="primary" className="bg-primary text-primary-foreground hover:opacity-90">
-                Start a project
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+              <CtaLink to="/contact" variant="primary" className="px-6 py-3">
+                Build Your Scope
               </CtaLink>
               {WHATSAPP_URL && (
-                <CtaLink
-                  href={WHATSAPP_URL}
-                  external
-                  variant="secondary"
-                  icon={false}
-                >
+                <CtaLink href={WHATSAPP_URL} external variant="secondary" icon={false} className="px-6 py-3">
                   <MessageCircle className="h-4 w-4 text-primary" />
                   WhatsApp Us
                 </CtaLink>
@@ -707,7 +728,7 @@ function ContactCta() {
               <CtaLink
                 href="mailto:ghostcodedynamics@gmail.com"
                 external
-                variant="secondary"
+                variant="ghost"
                 icon={false}
               >
                 ghostcodedynamics@gmail.com

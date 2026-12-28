@@ -7,7 +7,7 @@ import {
   Heart,
   MessageSquare,
   Save,
-  Sparkles,
+  Tags,
   Trash2,
 } from "lucide-react";
 import { Badge } from "../../components/ui/Badge";
@@ -415,7 +415,7 @@ export function PostEditor() {
       {/* Classification + author */}
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>
-          <CardHeader icon={Sparkles} title="Classification" />
+          <CardHeader icon={Tags} title="Classification" />
           <CardBody className="space-y-4">
             <Input
               label="Tags (comma separated)"

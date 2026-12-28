@@ -6,7 +6,6 @@ import {
   Code2,
   GraduationCap,
   ShieldCheck,
-  Sparkles,
   Layers,
   Zap,
   Heart,
@@ -178,7 +177,7 @@ function Hero() {
             </FloatingChip>
 
             <FloatingChip className="absolute left-6 -bottom-2 hidden sm:flex" delay={0.8}>
-              <Sparkles className="h-3.5 w-3.5 text-primary" />
+              <Cpu className="h-3.5 w-3.5 text-primary" />
               AI &amp; Automation
             </FloatingChip>
           </div>
@@ -243,7 +242,7 @@ function ServicesBento() {
           accent
         />
         <BentoCard
-          icon={<Sparkles className="h-5 w-5" />}
+          icon={<Cpu className="h-5 w-5" />}
           title="AI & Automation"
           desc="Intelligent workflows, voice AI prototypes, BPO automation tools, and custom operational dashboards tailored to your team."
           className="md:col-span-2 md:row-span-2"

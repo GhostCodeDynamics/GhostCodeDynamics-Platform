@@ -1,4 +1,4 @@
-import { Eye, Target, Heart, Sprout, Shield, Sparkles } from "lucide-react";
+import { Eye, Target, Heart, Sprout, Shield, Lightbulb } from "lucide-react";
 import { motion } from "framer-motion";
 import { PageHero, Reveal, SectionHeader } from "../components/Section";
 import { CtaLink } from "../components/CtaButton";
@@ -33,7 +33,7 @@ const VALUES = [
     desc: "Tight scope. Real outcomes. No buzzwords.",
   },
   {
-    icon: <Sparkles className="h-5 w-5" />,
+    icon: <Lightbulb className="h-5 w-5" />,
     title: "Empowerment",
     desc: "We grow by helping others grow — students, peers, clients.",
   },

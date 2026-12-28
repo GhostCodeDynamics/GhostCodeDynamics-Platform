@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { MessageCircle, Sparkles, RotateCcw } from "lucide-react";
+import { MessageCircle, SlidersHorizontal, RotateCcw } from "lucide-react";
 import { WHATSAPP_URL } from "../lib/site";
 import { cn } from "../utils/cn";
 
@@ -40,7 +40,7 @@ export function ProjectEstimator() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-primary/15 text-primary ring-1 ring-primary/30">
-              <Sparkles className="h-4 w-4" />
+              <SlidersHorizontal className="h-4 w-4" />
             </span>
             <div>
               <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-primary">

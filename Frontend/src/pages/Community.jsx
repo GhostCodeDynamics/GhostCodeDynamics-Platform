@@ -2,7 +2,7 @@ import {
   MessagesSquare,
   Github,
   CalendarDays,
-  Sparkles,
+  Compass,
   LifeBuoy,
   Trophy,
   Hammer,
@@ -68,7 +68,7 @@ const PILLARS = [
     desc: "Post a repo, get real feedback on structure, naming, accessibility and security — not just style nits.",
   },
   {
-    icon: <Sparkles className="h-5 w-5" />,
+    icon: <Compass className="h-5 w-5" />,
     title: "Build in public",
     desc: "Weekly build logs where members share progress, blockers and what they shipped.",
   },

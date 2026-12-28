@@ -7,7 +7,12 @@ import { Seo } from "../components/Seo";
 import { webPageSchema, breadcrumbSchema } from "../lib/seo";
 import { apiClient } from "../services/apiClient";
 import { projectImageSrc } from "../utils/cloudinary";
+import { BrowserFrame } from "../components/BrowserFrame";
+import { SpotlightCard } from "../components/SpotlightCard";
 import shushrutamImg from "../assets/brand/shushrutamved-care.png";
+import namasteDarbarImg from "../assets/brand/namaste-darbar.png";
+import rmConstructionImg from "../assets/brand/rm-construction.png";
+import jevoraImg from "../assets/brand/jevora.png";
 
 const CLIENT_SHOWCASE = [
   {
@@ -23,28 +28,28 @@ const CLIENT_SHOWCASE = [
     name: "Namaste Darbar",
     category: "Real Client Project · Hospitality",
     summary:
-      "Brand-forward digital experience showcasing authentic dining identity, menu clarity, and mobile responsiveness.",
-    tech: ["Web Development", "Responsive UI", "SEO"],
-    liveUrl: null,
-    image: null,
+      "Royal Indian family restaurant platform with menu discovery, reviews, gallery, and direct table reservations.",
+    tech: ["React", "Responsive UI", "SEO"],
+    liveUrl: "https://namastedarbar.vercel.app/",
+    image: namasteDarbarImg,
   },
   {
     name: "RM Construction",
     category: "Real Client Project · Construction",
     summary:
-      "Structured corporate showcase highlighting construction capabilities, project trust, and direct client enquiries.",
-    tech: ["Web Development", "UI/UX", "Mobile-First"],
-    liveUrl: null,
-    image: null,
+      "Corporate construction website highlighting services, project portfolio, dark/light themes, and instant quote enquiries.",
+    tech: ["React", "UI/UX", "Mobile-First"],
+    liveUrl: "https://rm-construction-sigma.vercel.app/",
+    image: rmConstructionImg,
   },
   {
     name: "JEVORA",
     category: "Real Client Project · E-Commerce",
     summary:
-      "E-commerce platform engineered for clean product browsing, modern visual polish, and scalable catalog structure.",
+      "Full e-commerce storefront with curated categories, search, wishlist, cart, order tracking, and COD/secure payments.",
     tech: ["Full Stack", "E-Commerce", "REST API"],
-    liveUrl: null,
-    image: null,
+    liveUrl: "https://jevora.vercel.app/",
+    image: jevoraImg,
   },
 ];
 
@@ -128,67 +133,49 @@ export default function Portfolio() {
           className="grid gap-6 md:grid-cols-2"
         >
           {CLIENT_SHOWCASE.map((c) => (
-            <motion.article
-              key={c.name}
-              variants={fadeUp}
-              whileHover={{ y: -5 }}
-              transition={{ type: "spring", stiffness: 280, damping: 22 }}
-              className="group relative flex flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-elevated transition-all hover:border-primary/50"
-            >
-              <div className="relative h-48 overflow-hidden border-b border-border bg-surface-elevated dark:bg-[#08080a]">
-                {c.image ? (
-                  <img
-                    src={c.image}
-                    alt={`${c.name} desktop preview`}
-                    loading="lazy"
-                    className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
-                  />
-                ) : (
-                  <div className="flex h-full w-full items-center justify-center bg-aurora">
-                    <div className="text-center">
-                      <span className="block font-display text-xl font-semibold tracking-tight text-foreground dark:text-white/90">
-                        {c.name}
+            <motion.article key={c.name} variants={fadeUp}>
+              <SpotlightCard className="group flex h-full flex-col p-4 md:p-5 shadow-elevated">
+                <BrowserFrame
+                  src={c.image}
+                  alt={`${c.name} live website preview`}
+                  url={c.liveUrl}
+                  label={c.name}
+                  imgClassName="transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                />
+                <div className="flex flex-1 flex-col pt-5 px-1">
+                  <p className="font-mono text-[10px] uppercase tracking-widest text-primary">
+                    {c.category}
+                  </p>
+                  <h3 className="mt-2 font-display text-xl font-semibold text-foreground">
+                    {c.name}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    {c.summary}
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {c.tech.map((t) => (
+                      <span
+                        key={t}
+                        className="inline-flex items-center rounded-full border border-border bg-surface-elevated px-2.5 py-0.5 text-[10px] font-mono text-muted-foreground"
+                      >
+                        {t}
                       </span>
-                      <span className="mt-1 block font-mono text-[10px] uppercase tracking-widest text-primary">
-                        Client Case Study
-                      </span>
+                    ))}
+                  </div>
+                  {c.liveUrl && (
+                    <div className="mt-5 pt-4 border-t border-border/60">
+                      <a
+                        href={c.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline"
+                      >
+                        <ExternalLink className="h-3.5 w-3.5" /> Visit Live Website
+                      </a>
                     </div>
-                  </div>
-                )}
-              </div>
-              <div className="flex flex-1 flex-col p-6 md:p-7">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-primary">
-                  {c.category}
-                </p>
-                <h3 className="mt-2 font-display text-xl font-semibold text-foreground">
-                  {c.name}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {c.summary}
-                </p>
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                  {c.tech.map((t) => (
-                    <span
-                      key={t}
-                      className="inline-flex items-center rounded-full border border-border bg-surface-elevated px-2.5 py-0.5 text-[10px] font-mono text-muted-foreground"
-                    >
-                      {t}
-                    </span>
-                  ))}
+                  )}
                 </div>
-                {c.liveUrl && (
-                  <div className="mt-5 pt-4 border-t border-border/60">
-                    <a
-                      href={c.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline"
-                    >
-                      <ExternalLink className="h-3.5 w-3.5" /> Visit Live Website
-                    </a>
-                  </div>
-                )}
-              </div>
+              </SpotlightCard>
             </motion.article>
           ))}
         </motion.div>

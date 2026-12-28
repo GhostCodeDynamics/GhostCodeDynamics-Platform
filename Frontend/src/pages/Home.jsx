@@ -16,6 +16,8 @@ import {
 } from "lucide-react";
 import { Reveal } from "../components/Section";
 import { CtaLink } from "../components/CtaButton";
+import { BrowserFrame } from "../components/BrowserFrame";
+import { SpotlightCard } from "../components/SpotlightCard";
 import { fadeUp, stagger } from "../utils/motion";
 import { cn } from "../utils/cn";
 import { Seo } from "../components/Seo";
@@ -24,6 +26,9 @@ import { WHATSAPP_URL } from "../lib/site";
 import founderImg from "../assets/founder.webp";
 import msmeLogo from "../assets/msme-logo.webp";
 import shushrutamImg from "../assets/brand/shushrutamved-care.png";
+import namasteDarbarImg from "../assets/brand/namaste-darbar.png";
+import rmConstructionImg from "../assets/brand/rm-construction.png";
+import jevoraImg from "../assets/brand/jevora.png";
 import svcWebImg from "../assets/brand/svc-web.jpg";
 import svcMobileImg from "../assets/brand/svc-mobile.jpg";
 import svcSoftwareImg from "../assets/brand/svc-software.jpg";
@@ -471,17 +476,23 @@ const CLIENT_WORK = [
   {
     name: "Namaste Darbar",
     category: "Hospitality · Real Client Project",
-    desc: "Modern digital brand presence showcasing authentic hospitality identity and seamless mobile browsing.",
+    desc: "Royal Indian family restaurant website featuring menu discovery, gallery, reviews, and direct table reservations.",
+    url: "https://namastedarbar.vercel.app/",
+    image: namasteDarbarImg,
   },
   {
     name: "RM Construction",
     category: "Construction · Real Client Project",
-    desc: "Corporate showcase highlighting construction capabilities, project credibility, and direct enquiries.",
+    desc: "Modern construction company showcase built around trust, services, project portfolio, and instant quote enquiries.",
+    url: "https://rm-construction-sigma.vercel.app/",
+    image: rmConstructionImg,
   },
   {
     name: "JEVORA",
     category: "E-Commerce · Real Client Project",
-    desc: "Clean e-commerce storefront architecture built for modern browsing and scalable product management.",
+    desc: "Multi-category e-commerce platform with smart search, wishlist, cart, order tracking, and COD/secure checkout flows.",
+    url: "https://jevora.vercel.app/",
+    image: jevoraImg,
   },
 ];
 
@@ -513,56 +524,38 @@ function SelectedClientWork() {
           variants={stagger}
           className="mt-12 grid gap-6 md:grid-cols-2"
         >
-          {CLIENT_WORK.map((project, i) => (
-            <motion.article
-              key={project.name}
-              variants={fadeUp}
-              whileHover={{ y: -4 }}
-              transition={{ type: "spring", stiffness: 280, damping: 24 }}
-              className="group overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-primary/45"
-            >
-              <div className="relative aspect-[16/9] overflow-hidden border-b border-border bg-surface-elevated">
-                {project.image ? (
-                  <img
-                    src={project.image}
-                    alt={`${project.name} website preview`}
-                    loading="lazy"
-                    className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
-                  />
-                ) : (
-                  <div className="flex h-full w-full items-center justify-center bg-grid px-6">
-                    <div className="text-center">
-                      <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-primary">
-                        Project 0{i + 1}
-                      </span>
-                      <p className="mt-1 font-display text-2xl font-semibold tracking-tight text-foreground">
-                        {project.name}
-                      </p>
-                    </div>
+          {CLIENT_WORK.map((project) => (
+            <motion.article key={project.name} variants={fadeUp}>
+              <SpotlightCard className="group h-full p-4 md:p-5">
+                <BrowserFrame
+                  src={project.image}
+                  alt={`${project.name} live website preview`}
+                  url={project.url}
+                  label={project.name}
+                  imgClassName="transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                />
+                <div className="pt-5 px-1">
+                  <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                    {project.category}
+                  </p>
+                  <div className="mt-2 flex items-center justify-between gap-4">
+                    <h3 className="font-display text-xl font-semibold text-foreground">
+                      {project.name}
+                    </h3>
+                    {project.url && (
+                      <a
+                        href={project.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-primary hover:underline"
+                      >
+                        Live <ExternalLink className="h-3 w-3" />
+                      </a>
+                    )}
                   </div>
-                )}
-              </div>
-              <div className="p-6">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                  {project.category}
-                </p>
-                <div className="mt-2 flex items-center justify-between gap-4">
-                  <h3 className="font-display text-xl font-semibold text-foreground">
-                    {project.name}
-                  </h3>
-                  {project.url && (
-                    <a
-                      href={project.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-primary hover:underline"
-                    >
-                      Live <ExternalLink className="h-3 w-3" />
-                    </a>
-                  )}
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{project.desc}</p>
                 </div>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{project.desc}</p>
-              </div>
+              </SpotlightCard>
             </motion.article>
           ))}
         </motion.div>

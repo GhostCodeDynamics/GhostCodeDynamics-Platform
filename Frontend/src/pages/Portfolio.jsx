@@ -130,11 +130,11 @@ export default function Portfolio() {
           whileInView="show"
           viewport={{ once: true, amount: 0.1 }}
           variants={stagger}
-          className="grid gap-6 md:grid-cols-2"
+          className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
         >
           {CLIENT_SHOWCASE.map((c) => (
             <motion.article key={c.name} variants={fadeUp}>
-              <SpotlightCard className="group flex h-full flex-col p-4 md:p-5 shadow-elevated">
+              <SpotlightCard className="group flex h-full flex-col p-3.5 shadow-elevated">
                 <BrowserFrame
                   src={c.image}
                   alt={`${c.name} live website preview`}
@@ -142,35 +142,35 @@ export default function Portfolio() {
                   label={c.name}
                   imgClassName="transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
-                <div className="flex flex-1 flex-col pt-5 px-1">
-                  <p className="font-mono text-[10px] uppercase tracking-widest text-primary">
-                    {c.category}
+                <div className="flex flex-1 flex-col pt-3.5 px-0.5">
+                  <p className="font-mono text-[9.5px] uppercase tracking-widest text-primary">
+                    {c.category.replace("Real Client Project · ", "")}
                   </p>
-                  <h3 className="mt-2 font-display text-xl font-semibold text-foreground">
+                  <h3 className="mt-1 font-display text-base font-semibold text-foreground">
                     {c.name}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground line-clamp-2">
                     {c.summary}
                   </p>
-                  <div className="mt-4 flex flex-wrap gap-1.5">
+                  <div className="mt-3 flex flex-wrap gap-1">
                     {c.tech.map((t) => (
                       <span
                         key={t}
-                        className="inline-flex items-center rounded-full border border-border bg-surface-elevated px-2.5 py-0.5 text-[10px] font-mono text-muted-foreground"
+                        className="inline-flex items-center rounded-full border border-border bg-surface-elevated px-2 py-0.5 text-[9.5px] font-mono text-muted-foreground"
                       >
                         {t}
                       </span>
                     ))}
                   </div>
                   {c.liveUrl && (
-                    <div className="mt-5 pt-4 border-t border-border/60">
+                    <div className="mt-auto pt-3">
                       <a
                         href={c.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline"
+                        className="inline-flex items-center gap-1 text-[11px] font-medium text-primary hover:underline"
                       >
-                        <ExternalLink className="h-3.5 w-3.5" /> Visit Live Website
+                        <ExternalLink className="h-3 w-3" /> Visit Live
                       </a>
                     </div>
                   )}

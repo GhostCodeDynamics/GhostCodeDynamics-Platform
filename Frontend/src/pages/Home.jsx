@@ -2,9 +2,7 @@ import { Link } from "react-router";
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import {
-  ArrowRight,
   ArrowUpRight,
-  ExternalLink,
   MessageCircle,
   ShieldCheck,
   Lock,
@@ -12,8 +10,6 @@ import {
   Landmark,
 } from "lucide-react";
 import { CtaLink } from "../components/CtaButton";
-import { BrowserFrame } from "../components/BrowserFrame";
-import { SpotlightCard } from "../components/SpotlightCard";
 import { fadeUp, stagger } from "../utils/motion";
 import { cn } from "../utils/cn";
 import { Seo } from "../components/Seo";
@@ -23,10 +19,6 @@ import heroSphere from "../assets/brand/hero-sphere.jpg";
 import ctaBgV2 from "../assets/brand/cta-bg-v2.jpg";
 import founderImg from "../assets/founder.webp";
 import msmeLogo from "../assets/msme-logo.webp";
-import shushrutamImg from "../assets/brand/shushrutamved-care.png";
-import namasteDarbarImg from "../assets/brand/namaste-darbar.png";
-import rmConstructionImg from "../assets/brand/rm-construction.png";
-import jevoraImg from "../assets/brand/jevora.png";
 import svcWebImg from "../assets/brand/svc-web.jpg";
 import svcMobileImg from "../assets/brand/svc-mobile.jpg";
 import svcSoftwareImg from "../assets/brand/svc-software.jpg";
@@ -50,7 +42,6 @@ export default function Home() {
       />
       <LuxuryHero />
       <SignatureCapabilities />
-      <SelectedClientWork />
       <TrustPillars />
       <FounderFeature />
       <LuxuryClosingCta />
@@ -134,8 +125,8 @@ function LuxuryHero() {
           style={{ x: wordX }}
           className="pointer-events-none select-none absolute inset-x-0 flex items-center justify-center overflow-hidden"
         >
-          <span className="whitespace-nowrap font-display text-[17vw] sm:text-[14.5vw] lg:text-[12.2vw] font-semibold uppercase leading-none tracking-[0.04em] bg-gradient-to-b from-white/35 via-white/15 to-transparent bg-clip-text text-transparent">
-            INTELLIGENT
+          <span className="whitespace-nowrap font-display text-[17vw] sm:text-[14.5vw] lg:text-[12vw] font-semibold uppercase leading-none tracking-[0.06em] bg-gradient-to-b from-white/25 via-white/10 to-transparent bg-clip-text text-transparent">
+            GHOSTCODE
           </span>
         </motion.div>
 
@@ -351,106 +342,7 @@ function ServiceBand({ svc, reverse }) {
   );
 }
 
-/* -------------------- 3. Real Client Builds -------------------- */
-const CLIENT_WORK = [
-  {
-    name: "ShushrutamVed Care",
-    category: "Healthcare · Real Client Project",
-    desc: "Responsive healthcare web platform designed for patient trust, clear service discovery, and mobile speed.",
-    url: "https://shushrutam-ved.vercel.app/",
-    image: shushrutamImg,
-  },
-  {
-    name: "Namaste Darbar",
-    category: "Hospitality · Real Client Project",
-    desc: "Royal Indian family restaurant website featuring menu discovery, gallery, reviews, and direct table reservations.",
-    url: "https://namastedarbar.vercel.app/",
-    image: namasteDarbarImg,
-  },
-  {
-    name: "RM Construction",
-    category: "Construction · Real Client Project",
-    desc: "Modern construction company showcase built around trust, services, project portfolio, and instant quote enquiries.",
-    url: "https://rm-construction-sigma.vercel.app/",
-    image: rmConstructionImg,
-  },
-  {
-    name: "JEVORA",
-    category: "E-Commerce · Real Client Project",
-    desc: "Multi-category e-commerce platform with smart search, wishlist, cart, order tracking, and COD/secure checkout flows.",
-    url: "https://jevora.vercel.app/",
-    image: jevoraImg,
-  },
-];
-
-function SelectedClientWork() {
-  return (
-    <section className="relative bg-[#08080c] py-24 text-white md:py-32">
-      <div className="container-prose">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#9187F2]">
-              Portfolio
-            </p>
-            <h2 className="mt-4 font-display text-4xl font-semibold tracking-[-0.03em] text-white sm:text-5xl">
-              Selected client work.
-            </h2>
-          </div>
-          <Link
-            to="/portfolio"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-white/80 transition hover:text-[#9187F2]"
-          >
-            All projects <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-
-        <motion.div
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.1 }}
-          variants={stagger}
-          className="mt-14 grid gap-7 md:grid-cols-2"
-        >
-          {CLIENT_WORK.map((project) => (
-            <motion.article key={project.name} variants={fadeUp}>
-              <SpotlightCard className="group h-full border-white/10 bg-[#0d0d14] p-4 md:p-5">
-                <BrowserFrame
-                  src={project.image}
-                  alt={`${project.name} live website preview`}
-                  url={project.url}
-                  label={project.name}
-                  className="border-white/10 bg-[#09090e]"
-                  imgClassName="transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                />
-                <div className="px-1 pt-5">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#9187F2]">
-                    {project.category}
-                  </p>
-                  <div className="mt-2 flex items-center justify-between gap-4">
-                    <h3 className="font-display text-2xl font-semibold text-white">
-                      {project.name}
-                    </h3>
-                    <a
-                      href={project.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-white/80 transition hover:text-[#9187F2]"
-                    >
-                      Live <ExternalLink className="h-3 w-3" />
-                    </a>
-                  </div>
-                  <p className="mt-2 text-sm leading-relaxed text-[#a8abb8]">{project.desc}</p>
-                </div>
-              </SpotlightCard>
-            </motion.article>
-          ))}
-        </motion.div>
-      </div>
-    </section>
-  );
-}
-
-/* -------------------- 4. Trust Pillars -------------------- */
+/* -------------------- 3. Trust Pillars -------------------- */
 function TrustPillars() {
   const items = [
     {

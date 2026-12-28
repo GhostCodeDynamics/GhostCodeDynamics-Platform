@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { Mail, Linkedin, Instagram, Github, MessageCircle, CheckCircle2 } from "lucide-react";
 import { motion } from "framer-motion";
 import { PageHero, Reveal } from "../components/Section";
+import { ProjectEstimator } from "../components/ProjectEstimator";
 import { Seo } from "../components/Seo";
 import { webPageSchema, breadcrumbSchema } from "../lib/seo";
 import { SITE_EMAIL, GITHUB_ORG_URL, WHATSAPP_URL } from "../lib/site";
@@ -108,7 +109,11 @@ export default function Contact() {
         description="Tell us about your project, idea, or what you're trying to learn. Real replies from a real person — usually within a day or two."
       />
 
-      <section className="container-prose pt-16 pb-24 md:pt-20">
+      <section className="container-prose pt-12 pb-6 md:pt-14">
+        <ProjectEstimator />
+      </section>
+
+      <section className="container-prose pt-8 pb-24 md:pt-10">
         <div className="grid gap-10 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
             <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-6 md:p-10 shadow-elevated">

@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { Archive, Contact, Eye, Mail, MailOpen, Phone, Search, Trash2 } from "lucide-react";
+import { Archive, Contact, Download, Eye, Mail, MailOpen, Phone, Search, Trash2 } from "lucide-react";
 import { useAsync } from "../../hooks/useAsync";
 import { useToast } from "../../hooks/useToast";
 import { Badge } from "../../components/ui/Badge";
@@ -73,10 +73,49 @@ export function ContactsView() {
     [contactsQuery, statsQuery, toast]
   );
 
+  const handleExportCsv = useCallback(() => {
+    if (!items.length) return;
+    const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const headers = ["Name", "Email", "Phone", "Topic", "Status", "Message", "Date"];
+    const rows = items.map((c) => [
+      esc(c.name),
+      esc(c.email),
+      esc(c.phone || ""),
+      esc(c.topic || ""),
+      esc(c.status || ""),
+      esc(c.message || ""),
+      esc(c.createdAt ? formatDateTime(c.createdAt) : ""),
+    ]);
+    const csv = [headers.join(","), ...rows.map((r) => r.join(","))].join("\r\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `ghostcode-contacts-page-${page}.csv`;
+    link.click();
+    URL.revokeObjectURL(url);
+    toast(`Exported ${items.length} contacts to CSV`, { tone: "success" });
+  }, [items, page, toast]);
+
   return (
     <div className="space-y-4">
       <Card>
-        <CardHeader title="Contact Submissions" subtitle={`${meta.total} total submissions`} icon={Contact} />
+        <CardHeader
+          title="Contact Submissions"
+          subtitle={`${meta.total} total submissions`}
+          icon={Contact}
+          action={
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={handleExportCsv}
+              disabled={!items.length}
+            >
+              <Download aria-hidden="true" className="size-4" /> Export CSV
+            </Button>
+          }
+        />
         <CardBody className="space-y-4">
           {/* Stats row */}
           {statsQuery.status === "success" && (

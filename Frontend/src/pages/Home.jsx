@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import {
   ArrowUpRight,
@@ -57,16 +57,7 @@ function LuxuryHero() {
     offset: ["start start", "end start"],
   });
   const sphereY = useTransform(scrollYProgress, [0, 1], [0, 64]);
-  const sphereRotate = useTransform(scrollYProgress, [0, 1], [0, 22]);
   const wordX = useTransform(scrollYProgress, [0, 1], [0, -36]);
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
-
-  const handleSphereMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ rx: -y * 22, ry: x * 22 });
-  };
 
   return (
     <section
@@ -138,41 +129,43 @@ function LuxuryHero() {
           </span>
         </motion.div>
 
-        {/* Centered photorealistic iridescent 3D sculpture with smooth pointer tilt */}
+        {/* Centered real 3D Blender sculpture (.glb) with full 360° pointer/touch orbit */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.88 }}
+          initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
-          style={{ y: sphereY, rotate: sphereRotate, perspective: 900 }}
-          onPointerMove={handleSphereMove}
-          onPointerLeave={() => setTilt({ rx: 0, ry: 0 })}
-          className="relative z-10 w-[290px] sm:w-[390px] md:w-[460px] lg:w-[500px] aspect-square cursor-grab active:cursor-grabbing"
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          style={{ y: sphereY }}
+          className="relative z-10 w-[300px] sm:w-[400px] md:w-[480px] lg:w-[520px] aspect-square"
         >
           <div
-            className="pointer-events-none absolute inset-10 rounded-full bg-[#7c5cff]/35 blur-[70px]"
+            className="pointer-events-none absolute inset-12 rounded-full bg-[#7c5cff]/35 blur-[80px]"
             aria-hidden
           />
-          <motion.img
-            src={heroSphere}
-            alt="GhostCode Dynamics sculptural liquid-glass 3D sphere"
-            animate={{
-              y: [0, -12, 0],
-              rotateX: tilt.rx,
-              rotateY: tilt.ry,
-            }}
-            transition={{
-              y: { duration: 7, repeat: Infinity, ease: "easeInOut" },
-              rotateX: { type: "spring", stiffness: 160, damping: 18 },
-              rotateY: { type: "spring", stiffness: 160, damping: 18 },
-            }}
-            className="relative h-full w-full object-contain mix-blend-screen select-none"
+          <model-viewer
+            src="/hero-sphere.glb"
+            poster={heroSphere}
+            alt="GhostCode Dynamics 360° interactive 3D glass-chrome sculpture"
+            camera-controls
+            auto-rotate
+            auto-rotate-delay="0"
+            rotation-per-second="22deg"
+            disable-zoom
+            disable-pan
+            interaction-prompt="none"
+            environment-image="neutral"
+            exposure="1.35"
+            shadow-intensity="0"
             style={{
-              maskImage: "radial-gradient(circle at center, black 58%, transparent 74%)",
-              WebkitMaskImage: "radial-gradient(circle at center, black 58%, transparent 74%)",
-              transformStyle: "preserve-3d",
+              width: "100%",
+              height: "100%",
+              backgroundColor: "transparent",
+              position: "relative",
+              zIndex: 10,
             }}
-            fetchPriority="high"
           />
+          <span className="pointer-events-none absolute bottom-1 left-1/2 -translate-x-1/2 rounded-full border border-white/15 bg-black/50 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#dcd8ff]/85 backdrop-blur">
+            Drag to rotate 360°
+          </span>
         </motion.div>
       </div>
 

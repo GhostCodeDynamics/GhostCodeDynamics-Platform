@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import {
   ArrowUpRight,
@@ -10,12 +10,12 @@ import {
   Landmark,
 } from "lucide-react";
 import { CtaLink } from "../components/CtaButton";
-import { Interactive3DSphere } from "../components/Interactive3DSphere";
 import { fadeUp, stagger } from "../utils/motion";
 import { cn } from "../utils/cn";
 import { Seo } from "../components/Seo";
 import { SITE, webPageSchema, breadcrumbSchema, servicesSchema } from "../lib/seo";
 import { WHATSAPP_URL } from "../lib/site";
+import heroSphere from "../assets/brand/hero-sphere.jpg";
 import ctaBgV2 from "../assets/brand/cta-bg-v2.jpg";
 import founderImg from "../assets/founder.webp";
 import msmeLogo from "../assets/msme-logo.webp";
@@ -57,7 +57,16 @@ function LuxuryHero() {
     offset: ["start start", "end start"],
   });
   const sphereY = useTransform(scrollYProgress, [0, 1], [0, 64]);
+  const sphereRotate = useTransform(scrollYProgress, [0, 1], [0, 22]);
   const wordX = useTransform(scrollYProgress, [0, 1], [0, -36]);
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+
+  const handleSphereMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({ rx: -y * 22, ry: x * 22 });
+  };
 
   return (
     <section
@@ -129,15 +138,41 @@ function LuxuryHero() {
           </span>
         </motion.div>
 
-        {/* Centered interactive 360° rotatable 3D vector SVG sphere */}
+        {/* Centered photorealistic iridescent 3D sculpture with smooth pointer tilt */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
+          initial={{ opacity: 0, scale: 0.88 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          style={{ y: sphereY }}
-          className="relative z-10 w-[300px] sm:w-[400px] md:w-[460px] lg:w-[500px] aspect-square"
+          transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
+          style={{ y: sphereY, rotate: sphereRotate, perspective: 900 }}
+          onPointerMove={handleSphereMove}
+          onPointerLeave={() => setTilt({ rx: 0, ry: 0 })}
+          className="relative z-10 w-[290px] sm:w-[390px] md:w-[460px] lg:w-[500px] aspect-square cursor-grab active:cursor-grabbing"
         >
-          <Interactive3DSphere />
+          <div
+            className="pointer-events-none absolute inset-10 rounded-full bg-[#7c5cff]/35 blur-[70px]"
+            aria-hidden
+          />
+          <motion.img
+            src={heroSphere}
+            alt="GhostCode Dynamics sculptural liquid-glass 3D sphere"
+            animate={{
+              y: [0, -12, 0],
+              rotateX: tilt.rx,
+              rotateY: tilt.ry,
+            }}
+            transition={{
+              y: { duration: 7, repeat: Infinity, ease: "easeInOut" },
+              rotateX: { type: "spring", stiffness: 160, damping: 18 },
+              rotateY: { type: "spring", stiffness: 160, damping: 18 },
+            }}
+            className="relative h-full w-full object-contain mix-blend-screen select-none"
+            style={{
+              maskImage: "radial-gradient(circle at center, black 58%, transparent 74%)",
+              WebkitMaskImage: "radial-gradient(circle at center, black 58%, transparent 74%)",
+              transformStyle: "preserve-3d",
+            }}
+            fetchPriority="high"
+          />
         </motion.div>
       </div>
 

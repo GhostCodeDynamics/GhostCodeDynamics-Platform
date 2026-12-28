@@ -33,9 +33,9 @@ export function ProjectEstimator() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-      className="relative overflow-hidden rounded-3xl border border-primary/25 bg-[#08080a] p-6 md:p-8 shadow-elevated"
+      className="relative overflow-hidden rounded-3xl border border-border bg-card dark:border-primary/25 dark:bg-[#08080a] p-6 md:p-8 shadow-elevated"
     >
-      <div className="pointer-events-none absolute inset-0 bg-aurora opacity-40" aria-hidden />
+      <div className="pointer-events-none absolute inset-0 bg-aurora opacity-35 dark:opacity-40" aria-hidden />
       <div className="relative z-10">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
@@ -46,7 +46,7 @@ export function ProjectEstimator() {
               <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-primary">
                 Quick Scope Builder
               </p>
-              <h2 className="font-display text-lg font-semibold text-white">
+              <h2 className="font-display text-lg font-semibold text-foreground">
                 Share your project brief in 10 seconds
               </h2>
             </div>
@@ -58,7 +58,7 @@ export function ProjectEstimator() {
               setTimeline(TIMELINES[1]);
               setBudget(BUDGETS[0]);
             }}
-            className="inline-flex items-center gap-1 text-xs text-muted-foreground transition hover:text-white"
+            className="inline-flex items-center gap-1 text-xs text-muted-foreground transition hover:text-foreground"
           >
             <RotateCcw className="h-3.5 w-3.5" /> Reset
           </button>
@@ -70,17 +70,17 @@ export function ProjectEstimator() {
           <OptionGroup label="3. Approx. Budget" options={BUDGETS} value={budget} onChange={setBudget} />
         </div>
 
-        <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="text-xs leading-relaxed text-[#ECECF2]/85">
+        <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-border bg-surface/80 dark:border-white/10 dark:bg-white/[0.04] p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="text-xs leading-relaxed text-muted-foreground">
             <span className="font-mono uppercase tracking-wider text-primary">Summary: </span>
-            <strong className="text-white">{service}</strong> &bull; {timeline} &bull; {budget}
+            <strong className="text-foreground">{service}</strong> &bull; {timeline} &bull; {budget}
           </div>
           {waHref && (
             <a
               href={waHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#9187F2] px-5 py-2.5 text-xs font-semibold text-[#08080A] transition hover:bg-[#a69ef5]"
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-xs font-semibold text-primary-foreground transition hover:opacity-90"
             >
               <MessageCircle className="h-4 w-4" />
               Send on WhatsApp
@@ -109,8 +109,8 @@ function OptionGroup({ label, options, value, onChange }) {
               className={cn(
                 "rounded-full border px-3 py-1.5 text-xs transition",
                 active
-                  ? "border-primary bg-primary/20 text-white shadow-[0_0_20px_-8px_rgba(145,135,242,0.8)]"
-                  : "border-white/10 bg-white/[0.03] text-[#c7c9d4] hover:border-white/25 hover:text-white",
+                  ? "border-primary bg-primary/15 font-medium text-foreground shadow-[0_0_20px_-8px_rgba(145,135,242,0.7)]"
+                  : "border-border bg-surface text-muted-foreground hover:border-primary/40 hover:text-foreground",
               )}
             >
               {opt}

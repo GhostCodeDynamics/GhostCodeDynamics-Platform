@@ -135,7 +135,7 @@ export default function Portfolio() {
               transition={{ type: "spring", stiffness: 280, damping: 22 }}
               className="group relative flex flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-elevated transition-all hover:border-primary/50"
             >
-              <div className="relative h-48 overflow-hidden border-b border-border bg-[#08080a]">
+              <div className="relative h-48 overflow-hidden border-b border-border bg-surface-elevated dark:bg-[#08080a]">
                 {c.image ? (
                   <img
                     src={c.image}
@@ -146,7 +146,7 @@ export default function Portfolio() {
                 ) : (
                   <div className="flex h-full w-full items-center justify-center bg-aurora">
                     <div className="text-center">
-                      <span className="block font-display text-xl font-semibold tracking-tight text-white/90">
+                      <span className="block font-display text-xl font-semibold tracking-tight text-foreground dark:text-white/90">
                         {c.name}
                       </span>
                       <span className="mt-1 block font-mono text-[10px] uppercase tracking-widest text-primary">

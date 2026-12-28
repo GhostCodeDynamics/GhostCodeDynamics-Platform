@@ -191,23 +191,23 @@ export default function Services() {
               variants={fadeUp}
               whileHover={{ y: -5 }}
               transition={{ type: "spring", stiffness: 280, damping: 22 }}
-              className="group relative aspect-[16/10] overflow-hidden rounded-2xl border border-border bg-[#08080a] shadow-elevated transition-colors hover:border-primary/50"
+              className="group relative aspect-[16/10] overflow-hidden rounded-2xl border border-border bg-card dark:bg-[#08080a] shadow-elevated transition-colors hover:border-primary/50"
             >
               <img
                 src={cap.image}
                 alt={cap.title}
                 loading="lazy"
-                className="h-full w-full object-cover opacity-80 transition-transform duration-700 ease-out group-hover:scale-105 group-hover:opacity-95"
+                className="h-full w-full object-cover opacity-90 dark:opacity-85 transition-transform duration-700 ease-out group-hover:scale-105 group-hover:opacity-100"
               />
               <div
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08080a]/95 via-[#08080a]/35 to-transparent"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-white/95 via-white/70 to-transparent dark:from-[#08080a]/95 dark:via-[#08080a]/45 dark:to-transparent"
                 aria-hidden
               />
               <div className="absolute inset-x-0 bottom-0 p-5">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-[#9187F2]">
+                <p className="font-mono text-[10px] uppercase tracking-widest text-primary">
                   {cap.tag}
                 </p>
-                <h3 className="mt-1 font-display text-lg font-semibold text-white">
+                <h3 className="mt-1 font-display text-lg font-semibold text-foreground dark:text-white">
                   {cap.title}
                 </h3>
               </div>

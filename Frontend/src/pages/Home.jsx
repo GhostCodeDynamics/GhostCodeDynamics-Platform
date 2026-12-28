@@ -73,13 +73,13 @@ function Hero() {
       ref={heroRef}
       className="relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24"
     >
-      {/* Obsidian smoked-glass V2 backdrop */}
+      {/* Obsidian smoked-glass V2 backdrop (dark mode only for crisp light-mode contrast) */}
       <motion.img
         src={heroBgV2}
         alt=""
         aria-hidden="true"
         style={{ scale: bgScale }}
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.18] dark:opacity-35 select-none"
+        className="pointer-events-none hidden dark:block absolute inset-0 h-full w-full object-cover opacity-35 select-none"
       />
       <div
         className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/50 via-background/35 to-background"
@@ -156,11 +156,11 @@ function Hero() {
               className="absolute inset-0 rounded-[2rem] bg-aurora opacity-90 blur-2xl"
               aria-hidden
             />
-            <div className="relative h-full w-full rounded-[2rem] overflow-hidden glass-strong bg-transparent ring-glow animate-float-slow">
+            <div className="relative h-full w-full rounded-[2rem] overflow-hidden bg-[#0c0c12] dark:bg-transparent glass-strong ring-glow animate-float-slow">
               <img
                 src={heroOrb}
                 alt="Glowing ghost mark — GhostCode Dynamics brand visual"
-                className="h-full w-full object-cover opacity-85 mix-blend-normal dark:opacity-95 dark:mix-blend-screen"
+                className="h-full w-full object-cover opacity-95 mix-blend-screen"
                 width={1024}
                 height={1024}
                 fetchPriority="high"
@@ -294,10 +294,10 @@ function BentoCard({ icon, title, desc, className, image, accent = false }) {
             alt=""
             aria-hidden="true"
             loading="lazy"
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20 dark:opacity-35 transition-transform duration-700 ease-out group-hover:scale-105"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-15 dark:opacity-35 transition-transform duration-700 ease-out group-hover:scale-105"
           />
           <div
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-background/80 to-background/45"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-card via-card/85 to-card/55 dark:from-background dark:via-background/80 dark:to-background/45"
             aria-hidden
           />
         </>
@@ -669,27 +669,28 @@ function ContactCta() {
   return (
     <section className="container-prose pb-24">
       <Reveal>
-        <div className="relative overflow-hidden rounded-3xl border border-primary/25 bg-[#08080a] p-10 md:p-16 text-center shadow-elevated">
+        <div className="relative overflow-hidden rounded-3xl border border-border bg-card dark:border-primary/25 dark:bg-[#08080a] p-10 md:p-16 text-center shadow-elevated">
           <img
             src={ctaBgV2}
             alt=""
             aria-hidden="true"
             loading="lazy"
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-55 select-none"
+            className="pointer-events-none hidden dark:block absolute inset-0 h-full w-full object-cover opacity-55 select-none"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#08080a]/90 via-[#08080a]/55 to-[#08080a]/75 pointer-events-none" aria-hidden />
+          <div className="absolute inset-0 bg-aurora opacity-55 dark:hidden pointer-events-none" aria-hidden />
+          <div className="absolute inset-0 hidden dark:block bg-gradient-to-t from-[#08080a]/90 via-[#08080a]/55 to-[#08080a]/75 pointer-events-none" aria-hidden />
           <div className="relative z-10">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#9187F2]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-primary">
               Where Intelligence Meets Innovation.
             </p>
-            <h2 className="mx-auto mt-4 max-w-3xl font-display text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl text-white">
+            <h2 className="mx-auto mt-4 max-w-3xl font-display text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl text-foreground dark:text-white">
               Have an idea? Let&apos;s build something real.
             </h2>
-            <p className="mx-auto mt-4 max-w-xl text-[#ECECF2]/75">
+            <p className="mx-auto mt-4 max-w-xl text-muted-foreground dark:text-[#ECECF2]/75">
               Whether you need a website, custom software, AI automation, or cybersecurity support — start a conversation.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <CtaLink to="/contact" variant="primary" className="bg-[#9187F2] text-[#08080A] hover:bg-[#a69ef5]">
+              <CtaLink to="/contact" variant="primary" className="bg-primary text-primary-foreground hover:opacity-90">
                 Start a project
               </CtaLink>
               {WHATSAPP_URL && (
@@ -697,10 +698,9 @@ function ContactCta() {
                   href={WHATSAPP_URL}
                   external
                   variant="secondary"
-                  className="border-white/20 bg-white/10 text-white hover:bg-white/15 hover:border-[#9187F2]/60"
                   icon={false}
                 >
-                  <MessageCircle className="h-4 w-4 text-[#9187F2]" />
+                  <MessageCircle className="h-4 w-4 text-primary" />
                   WhatsApp Us
                 </CtaLink>
               )}
@@ -708,7 +708,6 @@ function ContactCta() {
                 href="mailto:ghostcodedynamics@gmail.com"
                 external
                 variant="secondary"
-                className="border-white/20 bg-white/5 text-[#ECECF2] hover:bg-white/10"
                 icon={false}
               >
                 ghostcodedynamics@gmail.com

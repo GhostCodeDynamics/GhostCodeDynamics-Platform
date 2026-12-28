@@ -52,6 +52,7 @@ export default function Home() {
       <FeaturedProjects />
       <WhyChoose />
       <FounderSpotlight />
+      <DeliveryProcess />
       <FutureVision />
       <ContactCta />
     </>
@@ -571,6 +572,54 @@ function FounderSpotlight() {
           </Reveal>
         </div>
       </div>
+    </section>
+  );
+}
+
+/* -------------------- 6-Step Delivery Process -------------------- */
+function DeliveryProcess() {
+  const steps = [
+    { num: "01", title: "Discovery", desc: "Goals, audience, scope boundaries, and requirements aligned clearly." },
+    { num: "02", title: "Architecture", desc: "Clean data models, API structure, hosting plan, and security baseline." },
+    { num: "03", title: "UI / UX Design", desc: "Wireframes, responsive brand layouts, and interactive user journeys." },
+    { num: "04", title: "Engineering", desc: "Modular frontend, backend, database, and AI/automation integrations." },
+    { num: "05", title: "QA & Security", desc: "Device responsiveness, form validation, performance, and security checks." },
+    { num: "06", title: "Launch & Support", desc: "Deployment, SSL/DNS guidance, walkthrough handover, and maintenance." },
+  ];
+  return (
+    <section className="container-prose py-20 md:py-28">
+      <SectionHeader
+        eyebrow="How we work"
+        title={
+          <>
+            Structured delivery, <span className="text-gradient-primary">zero guesswork.</span>
+          </>
+        }
+        description="A transparent six-step workflow built around clear milestones and predictable quality."
+      />
+      <motion.div
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.1 }}
+        variants={stagger}
+        className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+      >
+        {steps.map((s) => (
+          <motion.div
+            key={s.num}
+            variants={fadeUp}
+            whileHover={{ y: -4 }}
+            transition={{ type: "spring", stiffness: 280, damping: 22 }}
+            className="group relative rounded-2xl border border-border bg-card p-6 transition-all hover:border-primary/45 hover:shadow-[0_18px_40px_-24px_rgba(145,135,242,0.35)]"
+          >
+            <span className="font-mono text-xs font-semibold tracking-widest text-primary">
+              STEP {s.num}
+            </span>
+            <h3 className="mt-3 font-display text-lg font-semibold text-foreground">{s.title}</h3>
+            <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
+          </motion.div>
+        ))}
+      </motion.div>
     </section>
   );
 }

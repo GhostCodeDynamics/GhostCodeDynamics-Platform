@@ -7,6 +7,46 @@ import { Seo } from "../components/Seo";
 import { webPageSchema, breadcrumbSchema } from "../lib/seo";
 import { apiClient } from "../services/apiClient";
 import { projectImageSrc } from "../utils/cloudinary";
+import shushrutamImg from "../assets/brand/shushrutamved-care.png";
+
+const CLIENT_SHOWCASE = [
+  {
+    name: "ShushrutamVed Care",
+    category: "Real Client Project · Healthcare",
+    summary:
+      "Modern digital presence designed for patient trust, clear service discovery, and mobile-first accessibility.",
+    tech: ["React", "Tailwind CSS", "Vercel"],
+    liveUrl: "https://shushrutam-ved.vercel.app/",
+    image: shushrutamImg,
+  },
+  {
+    name: "Namaste Darbar",
+    category: "Real Client Project · Hospitality",
+    summary:
+      "Brand-forward digital experience showcasing authentic dining identity, menu clarity, and mobile responsiveness.",
+    tech: ["Web Development", "Responsive UI", "SEO"],
+    liveUrl: null,
+    image: null,
+  },
+  {
+    name: "RM Construction",
+    category: "Real Client Project · Construction",
+    summary:
+      "Structured corporate showcase highlighting construction capabilities, project trust, and direct client enquiries.",
+    tech: ["Web Development", "UI/UX", "Mobile-First"],
+    liveUrl: null,
+    image: null,
+  },
+  {
+    name: "JEVORA",
+    category: "Real Client Project · E-Commerce",
+    summary:
+      "E-commerce platform engineered for clean product browsing, modern visual polish, and scalable catalog structure.",
+    tech: ["Full Stack", "E-Commerce", "REST API"],
+    liveUrl: null,
+    image: null,
+  },
+];
 
 export default function Portfolio() {
   const title = "Portfolio - GhostCode Dynamics";
@@ -63,7 +103,106 @@ export default function Portfolio() {
         description="A growing collection of real projects across full-stack development and cybersecurity. Code-first, polished, documented."
       />
 
-      <section className="container-prose pt-16 pb-24 md:pt-20">
+      <section className="container-prose pt-12 pb-8 md:pt-16">
+        <Reveal>
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-primary">
+                Selected Client Work
+              </p>
+              <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+                Trusted Client Projects &amp; Digital Solutions
+              </h2>
+            </div>
+            <span className="rounded-full border border-primary/25 bg-surface px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-primary">
+              4 Real Client Projects
+            </span>
+          </div>
+        </Reveal>
+
+        <motion.div
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.1 }}
+          variants={stagger}
+          className="grid gap-6 md:grid-cols-2"
+        >
+          {CLIENT_SHOWCASE.map((c) => (
+            <motion.article
+              key={c.name}
+              variants={fadeUp}
+              whileHover={{ y: -5 }}
+              transition={{ type: "spring", stiffness: 280, damping: 22 }}
+              className="group relative flex flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-elevated transition-all hover:border-primary/50"
+            >
+              <div className="relative h-48 overflow-hidden border-b border-border bg-[#08080a]">
+                {c.image ? (
+                  <img
+                    src={c.image}
+                    alt={`${c.name} desktop preview`}
+                    loading="lazy"
+                    className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center bg-aurora">
+                    <div className="text-center">
+                      <span className="block font-display text-xl font-semibold tracking-tight text-white/90">
+                        {c.name}
+                      </span>
+                      <span className="mt-1 block font-mono text-[10px] uppercase tracking-widest text-primary">
+                        Client Case Study
+                      </span>
+                    </div>
+                  </div>
+                )}
+              </div>
+              <div className="flex flex-1 flex-col p-6 md:p-7">
+                <p className="font-mono text-[10px] uppercase tracking-widest text-primary">
+                  {c.category}
+                </p>
+                <h3 className="mt-2 font-display text-xl font-semibold text-foreground">
+                  {c.name}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {c.summary}
+                </p>
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {c.tech.map((t) => (
+                    <span
+                      key={t}
+                      className="inline-flex items-center rounded-full border border-border bg-surface-elevated px-2.5 py-0.5 text-[10px] font-mono text-muted-foreground"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+                {c.liveUrl && (
+                  <div className="mt-5 pt-4 border-t border-border/60">
+                    <a
+                      href={c.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline"
+                    >
+                      <ExternalLink className="h-3.5 w-3.5" /> Visit Live Website
+                    </a>
+                  </div>
+                )}
+              </div>
+            </motion.article>
+          ))}
+        </motion.div>
+      </section>
+
+      <section className="container-prose pt-10 pb-24 md:pt-14">
+        <Reveal className="mb-8">
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+            Engineering Labs &amp; CMS Archive
+          </p>
+          <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-foreground">
+            Additional Builds &amp; Initiatives
+          </h2>
+        </Reveal>
         {status === "loading" && (
           <div
             className="flex min-h-48 items-center justify-center"
@@ -100,7 +239,7 @@ export default function Portfolio() {
           <motion.div
             initial="hidden"
             whileInView="show"
-            viewport={{ once: true, margin: "-80px" }}
+            viewport={{ once: true, amount: 0.1 }}
             variants={stagger}
             className="grid gap-6 lg:grid-cols-2"
           >

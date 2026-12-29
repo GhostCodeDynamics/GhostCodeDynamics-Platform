@@ -271,11 +271,26 @@
 .animate-pulse-glow {
   animation: pulse-glow 4s ease-in-out infinite;
 }
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee-scroll 34s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
 
 /* Respect reduced-motion preferences for decorative animations. */
 @media (prefers-reduced-motion: reduce) {
   .animate-float-slow,
-  .animate-pulse-glow {
+  .animate-pulse-glow,
+  .animate-marquee {
     animation: none;
   }
   html {

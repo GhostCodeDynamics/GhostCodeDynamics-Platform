@@ -1,11 +1,12 @@
-import { MotionConfig } from "framer-motion";
-import { Outlet } from "react-router";
+import { AnimatePresence, motion, MotionConfig } from "framer-motion";
+import { Outlet, useLocation } from "react-router";
 import { ThemeProvider } from "../components/ThemeProvider";
 import { ScrollProgress } from "../components/ScrollProgress";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
 
 export function RootLayout() {
+  const { pathname } = useLocation();
   return (
     <MotionConfig reducedMotion="user">
       <ThemeProvider>
@@ -19,7 +20,17 @@ export function RootLayout() {
           </a>
           <Navbar />
           <main id="main" className="flex-1">
-            <Outlet />
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={pathname}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <Outlet />
+              </motion.div>
+            </AnimatePresence>
           </main>
           <Footer />
         </div>

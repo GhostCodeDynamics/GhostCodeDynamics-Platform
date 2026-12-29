@@ -15,9 +15,7 @@ import { cn } from "../utils/cn";
 import { Seo } from "../components/Seo";
 import { SITE, webPageSchema, breadcrumbSchema, servicesSchema } from "../lib/seo";
 import { WHATSAPP_URL } from "../lib/site";
-import heroBgV2 from "../assets/brand/hero-bg-v2.jpg";
 import heroBgLight from "../assets/brand/hero-bg-light.jpg";
-import ctaBgV2 from "../assets/brand/cta-bg-v2.jpg";
 import ctaBgLight from "../assets/brand/cta-bg-light.jpg";
 import founderImg from "../assets/founder.webp";
 import msmeLogo from "../assets/msme-logo.webp";
@@ -68,21 +66,13 @@ function LuxuryHero() {
       ref={ref}
       className="relative flex min-h-[88vh] items-center overflow-hidden bg-white text-[#08080a] dark:bg-[#050507] dark:text-white"
     >
-      {/* Light Mode: brushed titanium & frosted pearl glass (full clarity) */}
+      {/* Single unified artwork: exact same geometry in BOTH Light and Dark themes */}
       <motion.img
         src={heroBgLight}
         alt=""
         aria-hidden="true"
         style={{ scale: bgScale, y: bgY }}
-        className="pointer-events-none block dark:hidden absolute inset-0 h-full w-full object-cover opacity-100 select-none"
-      />
-      {/* Dark Mode: dramatic obsidian smoked-glass (full clarity) */}
-      <motion.img
-        src={heroBgV2}
-        alt=""
-        aria-hidden="true"
-        style={{ scale: bgScale, y: bgY }}
-        className="pointer-events-none hidden dark:block absolute inset-0 h-full w-full object-cover opacity-100 select-none"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-100 select-none transition-[filter] duration-500 dark:invert dark:hue-rotate-180 dark:brightness-[0.85] dark:contrast-[1.18]"
       />
 
       {/* Light scrims so BOTH Dark & Light graphics stay bold and clearly visible */}
@@ -446,21 +436,13 @@ function FounderFeature() {
 function LuxuryClosingCta() {
   return (
     <section className="relative overflow-hidden bg-white py-28 text-center text-[#08080a] dark:bg-[#050507] dark:text-white md:py-36">
-      {/* Light Mode: silky pearl waves (full clarity) */}
+      {/* Single unified artwork: exact same wave geometry in BOTH Light and Dark themes */}
       <img
         src={ctaBgLight}
         alt=""
         aria-hidden="true"
         loading="lazy"
-        className="pointer-events-none block dark:hidden absolute inset-0 h-full w-full object-cover opacity-100 select-none"
-      />
-      {/* Dark Mode: obsidian waves (full clarity) */}
-      <img
-        src={ctaBgV2}
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        className="pointer-events-none hidden dark:block absolute inset-0 h-full w-full object-cover opacity-90 select-none"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-100 select-none transition-[filter] duration-500 dark:invert dark:hue-rotate-180 dark:brightness-[0.82] dark:contrast-[1.15]"
       />
       <div
         className="pointer-events-none block dark:hidden absolute inset-0 bg-gradient-to-t from-white/75 via-white/10 to-white/40"

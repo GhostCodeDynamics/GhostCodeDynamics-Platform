@@ -53,17 +53,15 @@ export function Hero() {
       {/* Foreground Typography & CTAs */}
       <div className="container-prose relative z-10 py-16 lg:py-24">
         <div className="max-w-xl">
-          <motion.div
+          <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="inline-flex items-center gap-2.5 rounded-full border border-white/[0.16] bg-[#111116]/80 px-4 py-1.5 backdrop-blur-md"
+            className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.26em] text-[#9187F2]"
           >
-            <span className="h-2 w-2 rounded-full bg-[#9187F2] shadow-[0_0_10px_#9187F2]" />
-            <span className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-white/90">
-              Where Intelligence Meets Innovation.
-            </span>
-          </motion.div>
+            <span className="h-px w-6 bg-[#9187F2]" aria-hidden="true" />
+            Where Intelligence Meets Innovation.
+          </motion.p>
 
           <motion.h1
             initial={{ opacity: 0, y: 18 }}

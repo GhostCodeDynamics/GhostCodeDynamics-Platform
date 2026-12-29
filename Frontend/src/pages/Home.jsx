@@ -10,12 +10,12 @@ import {
   Landmark,
 } from "lucide-react";
 import { CtaLink } from "../components/CtaButton";
+import { HeroNeuralField } from "../components/HeroNeuralField";
 import { fadeUp, stagger } from "../utils/motion";
 import { cn } from "../utils/cn";
 import { Seo } from "../components/Seo";
 import { SITE, webPageSchema, breadcrumbSchema, servicesSchema } from "../lib/seo";
 import { WHATSAPP_URL } from "../lib/site";
-import heroBgLight from "../assets/brand/hero-bg-light.jpg";
 import ctaBgLight from "../assets/brand/cta-bg-light.jpg";
 import founderImg from "../assets/founder.webp";
 import msmeLogo from "../assets/msme-logo.webp";
@@ -57,43 +57,22 @@ function LuxuryHero() {
     target: ref,
     offset: ["start start", "end start"],
   });
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.09]);
-  const bgY = useTransform(scrollYProgress, [0, 1], [0, 72]);
   const textY = useTransform(scrollYProgress, [0, 1], [0, 36]);
 
   return (
     <section
       ref={ref}
-      className="relative flex min-h-[88vh] items-center overflow-hidden bg-white text-[#08080a] dark:bg-[#050507] dark:text-white"
+      className="relative flex min-h-[88vh] items-center overflow-hidden bg-[#fafafd] text-[#08080a] dark:bg-[#050507] dark:text-white"
     >
-      {/* Single unified artwork: exact same geometry in BOTH Light and Dark themes */}
-      <motion.img
-        src={heroBgLight}
-        alt=""
-        aria-hidden="true"
-        style={{ scale: bgScale, y: bgY }}
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-100 select-none transition-[filter] duration-500 dark:invert dark:hue-rotate-180 dark:brightness-[0.85] dark:contrast-[1.18]"
-      />
+      {/* Creative live interactive constellation field — adapts smoothly to Light & Dark themes */}
+      <HeroNeuralField />
 
-      {/* Light scrims so BOTH Dark & Light graphics stay bold and clearly visible */}
-      <div
-        className="pointer-events-none block dark:hidden absolute inset-0 bg-gradient-to-r from-white/55 via-white/15 to-transparent"
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none block dark:hidden absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white to-transparent"
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none hidden dark:block absolute inset-0 bg-gradient-to-r from-[#050507]/62 via-[#050507]/20 to-transparent"
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none hidden dark:block absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#050507] to-transparent"
-        aria-hidden
-      />
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent"
+        aria-hidden
+      />
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background to-transparent dark:from-[#050507]"
         aria-hidden
       />
 
@@ -141,6 +120,13 @@ function LuxuryHero() {
               Explore Client Work
             </CtaLink>
           </motion.div>
+
+          <motion.p
+            variants={fadeUp}
+            className="mt-10 font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground/75"
+          >
+            Move cursor or click anywhere to interact
+          </motion.p>
         </motion.div>
       </motion.div>
     </section>

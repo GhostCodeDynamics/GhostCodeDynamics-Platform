@@ -18,6 +18,8 @@ const Founder = lazy(() => import("./pages/Founder"));
 const Internships = lazy(() => import("./pages/Internships"));
 const Labs = lazy(() => import("./pages/Labs"));
 const Verify = lazy(() => import("./pages/Verify"));
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const Terms = lazy(() => import("./pages/Terms"));
 
 function RouteFallback() {
   return (
@@ -60,6 +62,8 @@ export default function App() {
                 <Route path="internships" element={<Internships />} />
                 <Route path="labs" element={<Labs />} />
                 <Route path="verify" element={<Verify />} />
+                <Route path="privacy-policy" element={<PrivacyPolicy />} />
+                <Route path="terms" element={<Terms />} />
                 <Route path="*" element={<NotFound />} />
               </Route>
             </Routes>

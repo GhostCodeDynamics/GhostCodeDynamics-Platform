@@ -77,7 +77,7 @@ export function Navbar() {
           <ThemeToggle />
           <Link
             to="/contact"
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background transition hover:opacity-90"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#9187F2] px-4 py-2 text-sm font-semibold text-[#08080A] transition hover:bg-[#a39af6]"
           >
             Start a Project
             <ArrowUpRight className="h-3.5 w-3.5" />

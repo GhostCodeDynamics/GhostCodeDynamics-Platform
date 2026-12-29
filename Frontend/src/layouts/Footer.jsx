@@ -5,17 +5,17 @@ import { SITE_EMAIL, GITHUB_ORG_URL } from "../lib/site";
 
 export function Footer() {
   return (
-    <footer className="relative border-t border-border/60 bg-surface/30">
+    <footer className="relative border-t border-border/60 bg-surface/30 dark:bg-[#08080A]">
       <div className="container-prose py-16">
-        <div className="grid gap-12 md:grid-cols-12">
-          <div className="md:col-span-5">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-12">
+          <div className="lg:col-span-4">
             <Logo height={48} />
-            <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.18em] text-primary">
+            <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.18em] text-[#9187F2]">
               Where Intelligence Meets Innovation.
             </p>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
-              Building custom software, web &amp; mobile apps, AI automation, and cybersecurity
-              solutions for growing businesses.
+              Building custom software, web &amp; mobile applications, cybersecurity solutions, and
+              digital growth systems for ambitious businesses.
             </p>
             <div className="mt-6 flex items-center gap-2">
               <SocialLink
@@ -36,34 +36,46 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="md:col-span-3">
+          <div className="lg:col-span-2">
             <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               Explore
             </h4>
             <ul className="mt-4 space-y-2.5 text-sm">
-              <FooterLink to="/services">Services</FooterLink>
+              <FooterLink to="/">Home</FooterLink>
               <FooterLink to="/portfolio">Portfolio</FooterLink>
+              <FooterLink to="/blog">Insights</FooterLink>
               <FooterLink to="/about">About</FooterLink>
               <FooterLink to="/founder">Founder</FooterLink>
-              <FooterLink to="/" hash="why-choose-us">
-                Why Choose Us
-              </FooterLink>
               <FooterLink to="/contact">Contact</FooterLink>
             </ul>
           </div>
 
-          <div className="md:col-span-4">
+          <div className="lg:col-span-3">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Services
+            </h4>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              <FooterLink to="/services">Web Development</FooterLink>
+              <FooterLink to="/services">Mobile App Development</FooterLink>
+              <FooterLink to="/services">Custom Software</FooterLink>
+              <FooterLink to="/services">Cybersecurity Solutions</FooterLink>
+              <FooterLink to="/services">API &amp; Backend Systems</FooterLink>
+              <FooterLink to="/services">SEO &amp; Digital Growth</FooterLink>
+            </ul>
+          </div>
+
+          <div className="lg:col-span-3">
             <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               Get in touch
             </h4>
             <a
               href={`mailto:${SITE_EMAIL}`}
-              className="mt-4 block text-sm text-foreground hover:text-primary transition-colors"
+              className="mt-4 block text-sm text-foreground transition-colors hover:text-[#9187F2]"
             >
               {SITE_EMAIL}
             </a>
             <p className="mt-2 text-sm text-muted-foreground">
-              For project inquiries, mentorship & collaborations.
+              For project inquiries, collaborations &amp; technical consulting.
             </p>
           </div>
         </div>
@@ -72,9 +84,14 @@ export function Footer() {
           <p className="text-xs text-muted-foreground">
             © {new Date().getFullYear()} GhostCode Dynamics. All rights reserved.
           </p>
-          <p className="text-xs text-muted-foreground">
-            Built with passion by <span className="text-foreground">GhostCode Dynamics</span>.
-          </p>
+          <div className="flex flex-wrap items-center gap-5 text-xs text-muted-foreground">
+            <Link to="/privacy-policy" className="transition hover:text-foreground">
+              Privacy Policy
+            </Link>
+            <Link to="/terms" className="transition hover:text-foreground">
+              Terms &amp; Conditions
+            </Link>
+          </div>
         </div>
       </div>
     </footer>
@@ -88,7 +105,7 @@ function SocialLink({ href, label, children }) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface/60 text-muted-foreground transition hover:text-foreground hover:border-primary/40"
+      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface/60 text-muted-foreground transition hover:border-[#9187F2]/50 hover:text-foreground"
     >
       {children}
     </a>
@@ -99,10 +116,7 @@ function FooterLink({ to, hash, children }) {
   const href = hash ? `/${to.replace(/^\//, "")}#${hash}` : to;
   return (
     <li>
-      <Link
-        to={href}
-        className="text-muted-foreground transition-colors hover:text-foreground"
-      >
+      <Link to={href} className="text-muted-foreground transition-colors hover:text-foreground">
         {children}
       </Link>
     </li>

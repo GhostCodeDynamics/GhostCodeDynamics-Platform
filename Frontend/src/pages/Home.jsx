@@ -31,6 +31,7 @@ import projChatImg from "../assets/brand/proj-chat.jpg";
 import projJevionImg from "../assets/brand/proj-jevion.jpg";
 import projPhishGhostImg from "../assets/brand/proj-phishghost.jpg";
 import svcWebImg from "../assets/brand/svc-web.jpg";
+import ctaBgImg from "../assets/brand/cta-bg-v2.jpg";
 
 export default function Home() {
   const pageTitle = "GhostCode Dynamics — Where Intelligence Meets Innovation.";
@@ -688,14 +689,17 @@ function ProcessAndInsightsLightBand() {
 function FinalCtaDarkBand() {
   return (
     <section className="relative overflow-hidden bg-[#08080A] py-20 text-center text-white sm:py-24">
-      {/* Subtle curved purple glow arcs */}
-      <div
+      {/* Original dark purple wave graphic */}
+      <img
+        src={ctaBgImg}
+        alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute -left-24 -bottom-24 h-72 w-72 rounded-full bg-[#9187F2]/28 blur-[80px]"
+        loading="lazy"
+        className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover opacity-85"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -bottom-24 h-72 w-72 rounded-full bg-[#9187F2]/22 blur-[80px]"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08080A]/80 via-[#08080A]/35 to-[#08080A]/65"
       />
 
       <div className="container-prose relative z-10">

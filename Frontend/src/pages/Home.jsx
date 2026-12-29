@@ -92,7 +92,7 @@ function LuxuryHero() {
             variants={fadeUp}
             className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#9187F2]"
           >
-            GhostCode Dynamics &middot; Where Intelligence Meets Innovation.
+            Where Intelligence Meets Innovation.
           </motion.p>
 
           <motion.h1

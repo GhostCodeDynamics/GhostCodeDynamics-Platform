@@ -10,6 +10,7 @@ import {
   Landmark,
 } from "lucide-react";
 import { CtaLink } from "../components/CtaButton";
+import { Turntable360Viewer } from "../components/Turntable360Viewer";
 import { fadeUp, stagger } from "../utils/motion";
 import { cn } from "../utils/cn";
 import { Seo } from "../components/Seo";
@@ -129,7 +130,7 @@ function LuxuryHero() {
           </span>
         </motion.div>
 
-        {/* Centered real 3D Blender sculpture (.glb) with full 360° pointer/touch orbit */}
+        {/* Centered Apple-style 360° Blender Cycles liquid-glass turntable */}
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -141,31 +142,7 @@ function LuxuryHero() {
             className="pointer-events-none absolute inset-12 rounded-full bg-[#7c5cff]/35 blur-[80px]"
             aria-hidden
           />
-          <model-viewer
-            src="/hero-sphere.glb"
-            poster={heroSphere}
-            alt="GhostCode Dynamics 360° interactive 3D glass-chrome sculpture"
-            camera-controls
-            auto-rotate
-            auto-rotate-delay="0"
-            rotation-per-second="22deg"
-            disable-zoom
-            disable-pan
-            interaction-prompt="none"
-            environment-image="neutral"
-            exposure="1.35"
-            shadow-intensity="0"
-            style={{
-              width: "100%",
-              height: "100%",
-              backgroundColor: "transparent",
-              position: "relative",
-              zIndex: 10,
-            }}
-          />
-          <span className="pointer-events-none absolute bottom-1 left-1/2 -translate-x-1/2 rounded-full border border-white/15 bg-black/50 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#dcd8ff]/85 backdrop-blur">
-            Drag to rotate 360°
-          </span>
+          <Turntable360Viewer poster={heroSphere} />
         </motion.div>
       </div>
 

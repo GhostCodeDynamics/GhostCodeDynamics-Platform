@@ -1,30 +1,32 @@
+import { useState } from "react";
 import { Link } from "react-router";
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   ArrowUpRight,
-  MessageCircle,
+  Code2,
   ShieldCheck,
-  Lock,
+  Layers,
   Cpu,
-  Landmark,
+  Handshake,
+  RefreshCw,
+  Mail,
+  MessageCircle,
+  ExternalLink,
 } from "lucide-react";
-import { CtaLink } from "../components/CtaButton";
-import { HeroLiquidShader } from "../components/HeroLiquidShader";
-import { fadeUp, stagger } from "../utils/motion";
-import { cn } from "../utils/cn";
+import { Hero } from "../components/hero/Hero";
+import { CapabilityEmblem } from "../components/CapabilityEmblem";
+import { QuickContactForm } from "../components/QuickContactForm";
+import { BrowserFrame } from "../components/BrowserFrame";
+import { SpotlightCard } from "../components/SpotlightCard";
 import { Seo } from "../components/Seo";
 import { SITE, webPageSchema, breadcrumbSchema, servicesSchema } from "../lib/seo";
-import { WHATSAPP_URL } from "../lib/site";
-import ctaBgLight from "../assets/brand/cta-bg-light.jpg";
-import founderImg from "../assets/founder.webp";
+import { SITE_EMAIL, WHATSAPP_URL } from "../lib/site";
+import { fadeUp, stagger } from "../utils/motion";
+import shushrutamImg from "../assets/brand/shushrutamved-care.png";
+import namasteDarbarImg from "../assets/brand/namaste-darbar.png";
+import rmConstructionImg from "../assets/brand/rm-construction.png";
+import jevoraImg from "../assets/brand/jevora.png";
 import msmeLogo from "../assets/msme-logo.webp";
-import svcWebImg from "../assets/brand/svc-web.jpg";
-import svcMobileImg from "../assets/brand/svc-mobile.jpg";
-import svcSoftwareImg from "../assets/brand/svc-software.jpg";
-import svcSecurityImg from "../assets/brand/svc-security.jpg";
-import svcMarketingImg from "../assets/brand/svc-marketing.jpg";
-import svcBpoImg from "../assets/brand/svc-bpo.jpg";
 
 export default function Home() {
   const pageTitle = "GhostCode Dynamics — Where Intelligence Meets Innovation.";
@@ -40,435 +42,572 @@ export default function Home() {
           servicesSchema(),
         ]}
       />
-      <LuxuryHero />
-      <TechMarquee />
-      <SignatureCapabilities />
-      <TrustPillars />
-      <FounderFeature />
-      <LuxuryClosingCta />
+      {/* Section 01 — Generative 3D Digital Sculpture + Holographic Intelligence Hero */}
+      <Hero />
+
+      {/* Section 02 — Introduction */}
+      <IntroductionSection />
+
+      {/* Section 03 — Capabilities */}
+      <CapabilitiesSection />
+
+      {/* Section 04 — Selected Projects (Verified Real Client Work) */}
+      <SelectedProjectsSection />
+
+      {/* Section 05 — Our Approach (Interactive Timeline) */}
+      <ApproachSection />
+
+      {/* Section 06 — Why GhostCode Dynamics */}
+      <WhyUsSection />
+
+      {/* Section 07 — Contact / CTA (with live validated form) */}
+      <ContactSection />
     </>
   );
 }
 
-/* -------------------- 1. Full-Bleed Dual-Theme Luxury Hero -------------------- */
-function LuxuryHero() {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start start", "end start"],
-  });
-  const textY = useTransform(scrollYProgress, [0, 1], [0, 36]);
-
+/* -------------------- Section 02: Introduction -------------------- */
+function IntroductionSection() {
   return (
     <section
-      ref={ref}
-      className="relative flex min-h-[88vh] items-center overflow-hidden bg-[#fafafd] text-[#08080a] dark:bg-[#050507] dark:text-white"
+      id="introduction"
+      className="relative border-t border-border bg-[#f4f4f8] py-24 text-[#08080A] dark:border-white/[0.08] dark:bg-[#111116] dark:text-white md:py-32 scroll-mt-20"
     >
-      {/* Real-time WebGL liquid silk shader — Stripe / Raycast style, smooth Dark & Light morphing */}
-      <HeroLiquidShader />
-
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent"
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background to-transparent dark:from-[#050507]"
-        aria-hidden
-      />
-
-      <motion.div style={{ y: textY }} className="container-prose relative z-10 py-32 md:py-40">
-        <motion.div initial="hidden" animate="show" variants={stagger} className="max-w-4xl">
-          <motion.p
-            variants={fadeUp}
-            className="font-mono text-[11px] uppercase tracking-[0.28em] text-primary"
-          >
-            Where Intelligence Meets Innovation.
-          </motion.p>
-
-          <motion.h1
-            variants={fadeUp}
-            className="mt-6 font-display text-5xl font-semibold leading-[0.98] tracking-[-0.035em] text-[#08080a] dark:text-white sm:text-6xl md:text-7xl lg:text-[5.5rem]"
-          >
-            Built for the
-            <span className="block text-[#08080a]/55 dark:text-white/60">next era of</span>
-            <span className="block bg-gradient-to-r from-[#08080a] via-[#5b4fd6] to-[#9187F2] dark:from-white dark:via-[#d6d2fb] dark:to-[#9187F2] bg-clip-text text-transparent">
-              digital power.
-            </span>
-          </motion.h1>
-
-          <motion.p
-            variants={fadeUp}
-            className="mt-8 max-w-2xl text-base leading-relaxed text-[#30343b] dark:text-[#c9cbd6] sm:text-lg md:text-xl"
-          >
-            Custom software, web &amp; mobile platforms, AI automation, and security-conscious
-            engineering — crafted with luxury precision for ambitious businesses.
-          </motion.p>
-
-          <motion.div variants={fadeUp} className="mt-10 flex flex-wrap items-center gap-4">
-            <CtaLink
-              to="/contact"
-              variant="primary"
-              className="bg-[#08080a] px-7 py-3.5 text-white hover:opacity-90 dark:bg-white dark:text-[#08080a]"
-            >
-              Start a Project
-            </CtaLink>
-            <CtaLink
-              to="/portfolio"
-              variant="secondary"
-              className="border-black/15 bg-white/75 px-7 py-3.5 text-[#08080a] backdrop-blur hover:border-primary/60 dark:border-white/25 dark:bg-white/5 dark:text-white dark:hover:bg-white/10"
-            >
-              Explore Client Work
-            </CtaLink>
-          </motion.div>
-
-          <motion.p
-            variants={fadeUp}
-            className="mt-10 font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground/75"
-          >
-            Move cursor or click anywhere to interact
-          </motion.p>
-        </motion.div>
-      </motion.div>
-    </section>
-  );
-}
-
-/* -------------------- 2. Quiet Tech Marquee Band -------------------- */
-const MARQUEE_ITEMS = [
-  "React & Next.js",
-  "Node.js & Express",
-  "MongoDB",
-  "React Native",
-  "AI & Automation",
-  "Cybersecurity",
-  "REST APIs",
-  "Technical SEO",
-  "Cloud Deployment",
-  "Custom Software",
-];
-
-function TechMarquee() {
-  const repeated = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
-  return (
-    <div
-      className="relative overflow-hidden border-y border-border bg-surface/60 py-4 dark:bg-[#08080c]"
-      aria-label="Core technologies and capabilities"
-    >
-      <div className="flex w-max animate-marquee items-center gap-10 whitespace-nowrap">
-        {repeated.map((item, idx) => (
-          <span
-            key={`${item}-${idx}`}
-            className="inline-flex items-center gap-10 font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground"
-          >
-            <span>{item}</span>
-            <span className="h-1 w-1 rounded-full bg-primary/70" aria-hidden />
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/* -------------------- 3. Full-Width Cinematic Service Showcases -------------------- */
-const SERVICES_SHOWCASE = [
-  {
-    num: "01",
-    eyebrow: "Web Platforms",
-    title: "Full Stack Web Development",
-    desc: "High-converting corporate websites, modern web applications, and scalable e-commerce platforms engineered with React, Next.js, Node.js, and MongoDB.",
-    tags: ["React & Next.js", "Node.js APIs", "Performance-First"],
-    image: svcWebImg,
-  },
-  {
-    num: "02",
-    eyebrow: "Custom Systems",
-    title: "Enterprise & Business Software",
-    desc: "Bespoke admin panels, CRM workflows, billing systems, and internal dashboards designed to eliminate manual chaos and give you complete data ownership.",
-    tags: ["Admin Panels", "CRM & Billing", "MongoDB"],
-    image: svcSoftwareImg,
-  },
-  {
-    num: "03",
-    eyebrow: "Mobile Engineering",
-    title: "Mobile App Development",
-    desc: "Fluid Android and cross-platform applications crafted in React Native with crisp interfaces, real-time updates, and secure REST API integration.",
-    tags: ["React Native", "Cross-Platform", "API Sync"],
-    image: svcMobileImg,
-  },
-  {
-    num: "04",
-    eyebrow: "Intelligent Operations",
-    title: "AI & Workflow Automation",
-    desc: "Practical AI integrations, voice AI prototypes, and automated business workflows that save team hours and modernize customer operations.",
-    tags: ["AI Workflows", "BPO Tools", "Automation"],
-    image: svcBpoImg,
-  },
-  {
-    num: "05",
-    eyebrow: "Defense & Trust",
-    title: "Cybersecurity Solutions",
-    desc: "Security-first architecture, hardened authentication, vulnerability awareness, phishing defense research, and SIEM monitoring practices.",
-    tags: ["API Hardening", "SIEM & Splunk", "Auth Security"],
-    image: svcSecurityImg,
-  },
-  {
-    num: "06",
-    eyebrow: "Organic Visibility",
-    title: "Digital Growth & SEO",
-    desc: "Technical SEO foundations, Google Business Profile optimization, Open Graph launch kits, and strategic digital presence across key channels.",
-    tags: ["Technical SEO", "Local SEO", "Social Strategy"],
-    image: svcMarketingImg,
-  },
-];
-
-function SignatureCapabilities() {
-  return (
-    <section className="bg-background text-foreground dark:bg-[#050507] dark:text-white">
-      <div className="container-prose pt-24 pb-12 md:pt-32">
-        <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-primary">
-          Our Capabilities
-        </p>
-        <h2 className="mt-4 max-w-3xl font-display text-4xl font-semibold tracking-[-0.03em] text-foreground dark:text-white sm:text-5xl md:text-6xl">
-          Six disciplines. One luxury standard.
-        </h2>
-      </div>
-
-      <div className="divide-y divide-border border-y border-border dark:divide-white/[0.08] dark:border-white/[0.08]">
-        {SERVICES_SHOWCASE.map((svc, idx) => (
-          <ServiceBand key={svc.num} svc={svc} reverse={idx % 2 === 1} />
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function ServiceBand({ svc, reverse }) {
-  const bandRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: bandRef,
-    offset: ["start end", "end start"],
-  });
-  const imgY = useTransform(scrollYProgress, [0, 1], [-18, 18]);
-
-  return (
-    <div ref={bandRef} className="container-prose py-16 md:py-24">
-      <motion.div
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.15 }}
-        variants={stagger}
-        className="grid gap-10 lg:grid-cols-12 lg:gap-14 items-center"
-      >
+      <div className="container-prose grid gap-12 lg:grid-cols-12 lg:items-end">
         <motion.div
-          variants={fadeUp}
-          className={cn("lg:col-span-7", reverse && "lg:order-2")}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.25 }}
+          variants={stagger}
+          className="lg:col-span-7"
         >
-          <div className="group relative aspect-[16/10] overflow-hidden rounded-3xl border border-border bg-surface-elevated shadow-elevated dark:border-white/10">
-            <motion.img
-              src={svc.image}
-              alt={svc.title}
-              loading="lazy"
-              style={{ y: imgY, scale: 1.08 }}
-              className="h-full w-full object-cover transition-transform duration-700 ease-out"
-            />
-            <div
-              className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#050507]/35 via-transparent to-white/[0.06]"
-              aria-hidden
-            />
-          </div>
+          <motion.p
+            variants={fadeUp}
+            className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#9187F2]"
+          >
+            01 · Philosophy
+          </motion.p>
+          <motion.h2
+            variants={fadeUp}
+            className="mt-5 font-display text-3xl font-semibold leading-[1.06] tracking-[-0.03em] sm:text-5xl md:text-6xl"
+          >
+            Technology Should Move You Forward.
+          </motion.h2>
         </motion.div>
 
         <motion.div
-          variants={fadeUp}
-          className={cn("lg:col-span-5", reverse && "lg:order-1")}
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-5"
         >
-          <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em]">
-            <span className="text-primary">{svc.num}</span>
-            <span className="h-px w-8 bg-border dark:bg-white/20" />
-            <span className="text-muted-foreground">{svc.eyebrow}</span>
-          </div>
-          <h3 className="mt-5 font-display text-3xl font-semibold tracking-[-0.025em] text-foreground dark:text-white sm:text-4xl">
-            {svc.title}
-          </h3>
-          <p className="mt-4 text-base leading-relaxed text-muted-foreground dark:text-[#a8abb8]">
-            {svc.desc}
+          <p className="text-base leading-relaxed text-[#30343B] dark:text-[#b4b7c5] sm:text-lg">
+            At GhostCode Dynamics, we engineer digital systems designed for clarity, longevity, and
+            security. Every architecture decision — from data modeling to interface craft — serves a
+            practical business outcome rather than chasing hype.
           </p>
-          <div className="mt-6 flex flex-wrap gap-2">
-            {svc.tags.map((tag) => (
-              <span
-                key={tag}
-                className="rounded-full border border-border bg-surface px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-foreground/80 dark:border-white/15 dark:bg-white/[0.04] dark:text-white/80"
-              >
-                {tag}
-              </span>
-            ))}
+          <div className="mt-7 flex flex-wrap items-center gap-6 border-t border-border pt-6 dark:border-white/[0.1]">
+            <Link
+              to="/about"
+              className="group inline-flex items-center gap-2 text-sm font-medium text-foreground transition hover:text-[#9187F2] dark:text-white"
+            >
+              About GhostCode Dynamics
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
+            <Link
+              to="/founder"
+              className="text-sm text-muted-foreground transition hover:text-foreground dark:hover:text-white"
+            >
+              Meet the Founder
+            </Link>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+/* -------------------- Section 03: Capabilities -------------------- */
+const CAPABILITIES = [
+  {
+    id: "software",
+    num: "01",
+    title: "Custom Software Development",
+    desc: "Tailored internal tools, admin dashboards, billing workflows, and operational platforms engineered around your exact processes.",
+    tags: ["Architecture", "APIs", "MongoDB"],
+  },
+  {
+    id: "web",
+    num: "02",
+    title: "Web Development",
+    desc: "Fast, accessible websites, full-stack web applications, and e-commerce storefronts built with React, Node.js, and modern standards.",
+    tags: ["React", "Full-Stack", "Performance"],
+  },
+  {
+    id: "mobile",
+    num: "03",
+    title: "Mobile Application Development",
+    desc: "Cross-platform Android and mobile experiences crafted in React Native with clean interfaces and reliable backend sync.",
+    tags: ["React Native", "Android", "REST API"],
+  },
+  {
+    id: "security",
+    num: "04",
+    title: "Cybersecurity Solutions",
+    desc: "Security-conscious development practices, authentication hygiene, input hardening, and threat awareness across web systems.",
+    tags: ["Auth Hygiene", "API Security", "SIEM"],
+  },
+  {
+    id: "ai",
+    num: "05",
+    title: "AI & Intelligent Systems",
+    desc: "Practical automation workflows, intelligent assistant integrations, and data-driven interfaces that reduce manual overhead.",
+    tags: ["Automation", "Workflows", "Integrations"],
+  },
+  {
+    id: "innovation",
+    num: "06",
+    title: "Digital Innovation",
+    desc: "Interactive product prototypes, technical SEO foundations, and strategic digital launches tailored for growing brands.",
+    tags: ["Prototyping", "Technical SEO", "Launch"],
+  },
+];
+
+function CapabilitiesSection() {
+  return (
+    <section
+      id="capabilities"
+      className="border-t border-border bg-background py-24 text-foreground dark:border-white/[0.08] dark:bg-[#08080A] dark:text-white md:py-32 scroll-mt-20"
+    >
+      <div className="container-prose">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#9187F2]">
+              02 · Capabilities
+            </p>
+            <h2 className="mt-4 max-w-2xl font-display text-3xl font-semibold tracking-[-0.03em] sm:text-5xl">
+              Six disciplines. One engineering standard.
+            </h2>
           </div>
           <Link
             to="/services"
-            className="group mt-8 inline-flex items-center gap-2 text-sm font-medium text-foreground transition hover:text-primary dark:text-white dark:hover:text-[#9187F2]"
+            className="group inline-flex shrink-0 items-center gap-2 text-sm font-medium text-foreground transition hover:text-[#9187F2] dark:text-white"
           >
-            View service details
+            Explore all services
             <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
+        </div>
+
+        <motion.div
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.1 }}
+          variants={stagger}
+          className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+        >
+          {CAPABILITIES.map((cap) => (
+            <motion.div key={cap.id} variants={fadeUp}>
+              <SpotlightCard className="group flex h-full flex-col justify-between border-border bg-card p-7 transition-colors hover:border-[#9187F2]/45 dark:border-white/[0.09] dark:bg-[#17171D]">
+                <div>
+                  <div className="flex items-start justify-between">
+                    <CapabilityEmblem id={cap.id} />
+                    <span className="font-mono text-[11px] tracking-[0.2em] text-muted-foreground">
+                      {cap.num}
+                    </span>
+                  </div>
+                  <h3 className="mt-6 font-display text-xl font-semibold tracking-[-0.02em] text-foreground dark:text-white">
+                    {cap.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground dark:text-[#a7aab8]">
+                    {cap.desc}
+                  </p>
+                </div>
+
+                <div className="mt-7 flex flex-col gap-5">
+                  <div className="flex flex-wrap gap-1.5">
+                    {cap.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full border border-border bg-surface px-2.5 py-0.5 font-mono text-[9.5px] uppercase tracking-wider text-muted-foreground dark:border-white/[0.1] dark:bg-white/[0.03]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  <Link
+                    to="/services"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground transition group-hover:text-[#9187F2] dark:text-white/90"
+                  >
+                    Explore service
+                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </Link>
+                </div>
+              </SpotlightCard>
+            </motion.div>
+          ))}
         </motion.div>
-      </motion.div>
-    </div>
+      </div>
+    </section>
   );
 }
 
-/* -------------------- 4. Trust Pillars -------------------- */
-function TrustPillars() {
-  const items = [
-    {
-      icon: Landmark,
-      title: "MSME Registered",
-      desc: "Officially registered under India's MSME framework.",
-      watermark: true,
-    },
-    {
-      icon: ShieldCheck,
-      title: "Security-First Builds",
-      desc: "Auth hygiene, input validation, and hardened API defaults.",
-    },
-    {
-      icon: Lock,
-      title: "100% Ownership",
-      desc: "Domain, hosting, and collected data remain under your name.",
-    },
-    {
-      icon: Cpu,
-      title: "Modern Architecture",
-      desc: "Clean React, Node.js, Express, MongoDB, and Tailwind CSS.",
-    },
-  ];
+/* -------------------- Section 04: Selected Projects -------------------- */
+const SELECTED_PROJECTS = [
+  {
+    name: "ShushrutamVed Care",
+    category: "Healthcare",
+    desc: "Digital presence built for patient clarity, accessible service discovery, and mobile-first browsing.",
+    tech: ["React", "Tailwind CSS", "Vercel"],
+    liveUrl: "https://shushrutam-ved.vercel.app/",
+    image: shushrutamImg,
+  },
+  {
+    name: "Namaste Darbar",
+    category: "Hospitality",
+    desc: "Restaurant web platform with menu exploration, visual gallery, and direct table enquiry flow.",
+    tech: ["React", "Responsive UI", "SEO"],
+    liveUrl: "https://namastedarbar.vercel.app/",
+    image: namasteDarbarImg,
+  },
+  {
+    name: "RM Construction",
+    category: "Construction",
+    desc: "Corporate website highlighting services, project showcase, dark/light themes, and quote enquiries.",
+    tech: ["React", "UI/UX", "Mobile-First"],
+    liveUrl: "https://rm-construction-sigma.vercel.app/",
+    image: rmConstructionImg,
+  },
+  {
+    name: "JEVORA",
+    category: "E-Commerce",
+    desc: "Modern e-commerce storefront featuring category browsing, search, wishlist, cart, and order tracking.",
+    tech: ["Full-Stack", "REST API", "E-Commerce"],
+    liveUrl: "https://jevora.vercel.app/",
+    image: jevoraImg,
+  },
+];
+
+function SelectedProjectsSection() {
+  return (
+    <section
+      id="projects"
+      className="border-t border-border bg-[#f4f4f8] py-24 text-[#08080A] dark:border-white/[0.08] dark:bg-[#111116] dark:text-white md:py-32 scroll-mt-20"
+    >
+      <div className="container-prose">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#9187F2]">
+              03 · Selected Work
+            </p>
+            <h2 className="mt-4 max-w-2xl font-display text-3xl font-semibold tracking-[-0.03em] sm:text-5xl">
+              Real client builds, shipped live.
+            </h2>
+          </div>
+          <Link
+            to="/portfolio"
+            className="group inline-flex shrink-0 items-center gap-2 text-sm font-medium text-foreground transition hover:text-[#9187F2] dark:text-white"
+          >
+            View full portfolio
+            <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </Link>
+        </div>
+
+        <motion.div
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.1 }}
+          variants={stagger}
+          className="mt-14 grid gap-6 sm:grid-cols-2"
+        >
+          {SELECTED_PROJECTS.map((project) => (
+            <motion.article key={project.name} variants={fadeUp}>
+              <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card p-4 transition-colors hover:border-[#9187F2]/45 dark:border-white/[0.09] dark:bg-[#17171D]">
+                <BrowserFrame
+                  src={project.image}
+                  alt={`${project.name} live website preview`}
+                  url={project.liveUrl}
+                />
+                <div className="mt-5 flex flex-1 flex-col justify-between px-1 pb-1">
+                  <div>
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#9187F2]">
+                        {project.category}
+                      </span>
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground transition hover:text-[#9187F2]"
+                      >
+                        Live Demo
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                    </div>
+                    <h3 className="mt-2 font-display text-xl font-semibold tracking-[-0.02em] text-foreground dark:text-white">
+                      {project.name}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground dark:text-[#a7aab8]">
+                      {project.desc}
+                    </p>
+                  </div>
+
+                  <div className="mt-5 flex flex-wrap gap-1.5">
+                    {project.tech.map((t) => (
+                      <span
+                        key={t}
+                        className="rounded-full border border-border bg-surface px-2.5 py-0.5 font-mono text-[9.5px] uppercase tracking-wider text-muted-foreground dark:border-white/[0.1] dark:bg-white/[0.04]"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </motion.article>
+          ))}
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+/* -------------------- Section 05: Our Approach -------------------- */
+const APPROACH_STEPS = [
+  {
+    num: "01",
+    title: "Discover",
+    summary: "Understand business context, users, constraints, and real operational bottlenecks before writing a single line of code.",
+  },
+  {
+    num: "02",
+    title: "Strategize",
+    summary: "Define clear project scope, architecture, data structures, milestones, and security requirements with zero guesswork.",
+  },
+  {
+    num: "03",
+    title: "Design",
+    summary: "Craft responsive layouts, purposeful motion, and clear visual hierarchy focused on usability and brand credibility.",
+  },
+  {
+    num: "04",
+    title: "Engineer",
+    summary: "Build modular frontends, hardened APIs, and maintainable databases with clean code reviews and thorough QA.",
+  },
+  {
+    num: "05",
+    title: "Deploy & Evolve",
+    summary: "Ship cleanly to production, verify performance and SEO, hand over ownership, and support iterative improvements.",
+  },
+];
+
+function ApproachSection() {
+  const [active, setActive] = useState(0);
+
+  return (
+    <section
+      id="approach"
+      className="border-t border-border bg-background py-24 text-foreground dark:border-white/[0.08] dark:bg-[#08080A] dark:text-white md:py-32 scroll-mt-20"
+    >
+      <div className="container-prose">
+        <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#9187F2]">
+          04 · Our Approach
+        </p>
+        <h2 className="mt-4 max-w-2xl font-display text-3xl font-semibold tracking-[-0.03em] sm:text-5xl">
+          Structured execution from idea to launch.
+        </h2>
+
+        <div className="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          {APPROACH_STEPS.map((step, idx) => {
+            const isSelected = idx === active;
+            return (
+              <button
+                key={step.num}
+                type="button"
+                onClick={() => setActive(idx)}
+                className={`group relative rounded-2xl border p-5 text-left transition-all ${
+                  isSelected
+                    ? "border-[#9187F2]/60 bg-[#9187F2]/[0.08] dark:bg-[#17171D]"
+                    : "border-border bg-card hover:border-[#9187F2]/30 dark:border-white/[0.08] dark:bg-[#111116]"
+                }`}
+              >
+                <span
+                  className={`font-mono text-[11px] tracking-[0.2em] ${
+                    isSelected ? "text-[#9187F2]" : "text-muted-foreground"
+                  }`}
+                >
+                  {step.num}
+                </span>
+                <h3 className="mt-3 font-display text-lg font-semibold text-foreground dark:text-white">
+                  {step.title}
+                </h3>
+                {isSelected && (
+                  <motion.span
+                    layoutId="approach-active-bar"
+                    className="absolute inset-x-4 bottom-0 h-0.5 rounded-full bg-[#9187F2]"
+                  />
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        <motion.div
+          key={APPROACH_STEPS[active].num}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-6 rounded-2xl border border-border bg-card p-7 dark:border-white/[0.09] dark:bg-[#17171D]"
+        >
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#9187F2]">
+            Phase {APPROACH_STEPS[active].num} — {APPROACH_STEPS[active].title}
+          </p>
+          <p className="mt-3 max-w-3xl text-base leading-relaxed text-foreground/85 dark:text-[#c7cad6] sm:text-lg">
+            {APPROACH_STEPS[active].summary}
+          </p>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+/* -------------------- Section 06: Why GhostCode Dynamics -------------------- */
+const PILLARS = [
+  {
+    icon: Code2,
+    title: "Engineering-First Mindset",
+    desc: "Clean, modular architecture built for readability, maintainability, and predictable long-term updates.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Security-Conscious Development",
+    desc: "Input validation, sound authentication hygiene, and hardened API defaults considered from day one.",
+  },
+  {
+    icon: Layers,
+    title: "Scalable Architecture",
+    desc: "Systems structured cleanly so features, data volume, and integrations can grow without complete rewrites.",
+  },
+  {
+    icon: Cpu,
+    title: "Modern Technologies",
+    desc: "Proven stack across React, Node.js, Express, MongoDB, React Native, Tailwind CSS, and cloud hosting.",
+  },
+  {
+    icon: Handshake,
+    title: "Transparent Collaboration",
+    desc: "Direct founder-led communication, honest scope breakdowns, realistic timelines, and clear ownership.",
+  },
+  {
+    icon: RefreshCw,
+    title: "Continuous Improvement",
+    desc: "Iterative testing, performance refinement, and practical post-launch maintenance as your needs evolve.",
+  },
+];
+
+function WhyUsSection() {
   return (
     <section
       id="why-choose-us"
-      className="border-y border-border bg-surface/40 py-20 text-foreground dark:border-white/[0.08] dark:bg-[#050507] dark:text-white scroll-mt-24"
+      className="border-t border-border bg-[#f4f4f8] py-24 text-[#08080A] dark:border-white/[0.08] dark:bg-[#111116] dark:text-white md:py-32 scroll-mt-20"
     >
-      <div className="container-prose grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {items.map((it) => {
-          const Icon = it.icon;
-          return (
-            <div
-              key={it.title}
-              className="relative overflow-hidden rounded-2xl border border-border bg-card p-6 transition-colors hover:border-primary/40 dark:border-white/10 dark:bg-[#0b0b10] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
-            >
-              {it.watermark && (
-                <img
-                  src={msmeLogo}
-                  alt=""
-                  aria-hidden="true"
-                  className="pointer-events-none absolute right-3 bottom-3 h-16 w-16 select-none object-contain opacity-25"
-                />
-              )}
-              <Icon className="h-5 w-5 text-primary" />
-              <h3 className="mt-4 font-display text-lg font-semibold text-foreground dark:text-white">
-                {it.title}
-              </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground dark:text-[#a8abb8]">
-                {it.desc}
-              </p>
-            </div>
-          );
-        })}
+      <div className="container-prose">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#9187F2]">
+              05 · Why GhostCode Dynamics
+            </p>
+            <h2 className="mt-4 max-w-2xl font-display text-3xl font-semibold tracking-[-0.03em] sm:text-5xl">
+              Built with discipline, not buzzwords.
+            </h2>
+          </div>
+          <div className="inline-flex items-center gap-3 rounded-full border border-border bg-card px-4 py-2 dark:border-white/[0.1] dark:bg-[#17171D]">
+            <img src={msmeLogo} alt="MSME Registered" className="h-5 w-5 object-contain opacity-90" />
+            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+              MSME Registered · India
+            </span>
+          </div>
+        </div>
+
+        <motion.div
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.1 }}
+          variants={stagger}
+          className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+        >
+          {PILLARS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <motion.div
+                key={item.title}
+                variants={fadeUp}
+                className="rounded-2xl border border-border bg-card p-6 transition-colors hover:border-[#9187F2]/40 dark:border-white/[0.08] dark:bg-[#17171D]"
+              >
+                <Icon className="h-5 w-5 text-[#9187F2]" />
+                <h3 className="mt-4 font-display text-lg font-semibold text-foreground dark:text-white">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground dark:text-[#a7aab8]">
+                  {item.desc}
+                </p>
+              </motion.div>
+            );
+          })}
+        </motion.div>
       </div>
     </section>
   );
 }
 
-/* -------------------- 5. Founder Feature -------------------- */
-function FounderFeature() {
+/* -------------------- Section 07: Contact / CTA -------------------- */
+function ContactSection() {
   return (
-    <section className="bg-background py-24 text-foreground dark:bg-[#08080c] dark:text-white md:py-28">
-      <div className="container-prose grid gap-12 lg:grid-cols-12 lg:items-center">
-        <div className="lg:col-span-4">
-          <div className="mx-auto aspect-[4/5] max-w-[290px] overflow-hidden rounded-3xl border border-border bg-card shadow-elevated dark:border-white/15 dark:bg-[#0e0e15] lg:mx-0">
-            <img
-              src={founderImg}
-              alt="Jeet Ahirwar — Founder of GhostCode Dynamics"
-              className="h-full w-full object-cover"
-              loading="lazy"
-            />
-          </div>
-        </div>
-        <div className="lg:col-span-8">
-          <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-primary">
-            Leadership
-          </p>
-          <h2 className="mt-4 font-display text-4xl font-semibold tracking-[-0.03em] text-foreground dark:text-white sm:text-5xl">
-            Direct collaboration. Zero noise.
-          </h2>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground dark:text-[#a8abb8] sm:text-lg">
-            I&apos;m <span className="font-medium text-foreground dark:text-white">Jeet Ahirwar</span> — MCA (Cyber
-            Security) graduate and MERN stack developer. Every project is personally architected,
-            reviewed, and shipped with transparent milestones.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <CtaLink to="/founder" variant="secondary">
-              Founder Profile
-            </CtaLink>
-            <CtaLink to="/about" variant="ghost">
-              About GhostCode
-            </CtaLink>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* -------------------- 6. Dual-Theme Luxury Closing CTA -------------------- */
-function LuxuryClosingCta() {
-  return (
-    <section className="relative overflow-hidden bg-white py-28 text-center text-[#08080a] dark:bg-[#050507] dark:text-white md:py-36">
-      {/* Single unified artwork: exact same wave geometry in BOTH Light and Dark themes */}
-      <img
-        src={ctaBgLight}
-        alt=""
+    <section
+      id="contact"
+      className="relative overflow-hidden border-t border-border bg-background py-24 text-foreground dark:border-white/[0.08] dark:bg-[#08080A] dark:text-white md:py-32 scroll-mt-20"
+    >
+      <div
         aria-hidden="true"
-        loading="lazy"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-100 select-none transition-[filter] duration-500 dark:invert dark:hue-rotate-180 dark:brightness-[0.82] dark:contrast-[1.15]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_at_top,rgba(145,135,242,0.14),transparent_65%)]"
       />
-      <div
-        className="pointer-events-none block dark:hidden absolute inset-0 bg-gradient-to-t from-white/75 via-white/10 to-white/40"
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none hidden dark:block absolute inset-0 bg-gradient-to-t from-[#050507]/80 via-[#050507]/22 to-[#050507]/60"
-        aria-hidden
-      />
+      <div className="container-prose relative z-10 grid gap-12 lg:grid-cols-12 lg:items-start">
+        <div className="lg:col-span-5">
+          <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#9187F2]">
+            06 · Start a Conversation
+          </p>
+          <h2 className="mt-4 font-display text-3xl font-semibold tracking-[-0.03em] sm:text-5xl">
+            Have an Idea Worth Building?
+          </h2>
+          <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground dark:text-[#b4b7c5]">
+            Let&apos;s turn your vision into a meaningful digital product. Share your goals and
+            we&apos;ll respond with clear next steps.
+          </p>
 
-      <div className="container-prose relative z-10">
-        <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-primary">
-          Where Intelligence Meets Innovation.
-        </p>
-        <h2 className="mx-auto mt-5 max-w-4xl font-display text-4xl font-semibold tracking-[-0.035em] text-[#08080a] dark:text-white sm:text-5xl md:text-6xl">
-          Let&apos;s build something unforgettable.
-        </h2>
-        <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-[#30343b] dark:text-[#c9cbd6]">
-          Share your vision — get a clear scope, realistic timeline, and transparent quotation.
-        </p>
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-          <CtaLink
-            to="/contact"
-            variant="primary"
-            className="bg-[#08080a] px-7 py-3.5 text-white hover:opacity-90 dark:bg-white dark:text-[#08080a]"
-          >
-            Start a Project
-          </CtaLink>
-          {WHATSAPP_URL && (
-            <CtaLink
-              href={WHATSAPP_URL}
-              external
-              variant="secondary"
-              icon={false}
-              className="border-black/15 bg-white/80 px-7 py-3.5 text-[#08080a] backdrop-blur hover:border-primary/60 dark:border-white/25 dark:bg-white/5 dark:text-white dark:hover:bg-white/10"
+          <div className="mt-8 space-y-3">
+            <a
+              href={`mailto:${SITE_EMAIL}`}
+              className="flex items-center gap-3 text-sm text-foreground transition hover:text-[#9187F2] dark:text-white/90"
             >
-              <MessageCircle className="h-4 w-4 text-primary" />
-              WhatsApp Us
-            </CtaLink>
-          )}
+              <Mail className="h-4 w-4 text-[#9187F2]" />
+              {SITE_EMAIL}
+            </a>
+            {WHATSAPP_URL && (
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 text-sm text-foreground transition hover:text-[#9187F2] dark:text-white/90"
+              >
+                <MessageCircle className="h-4 w-4 text-[#9187F2]" />
+                Chat on WhatsApp
+              </a>
+            )}
+          </div>
+        </div>
+
+        <div className="lg:col-span-7">
+          <QuickContactForm />
         </div>
       </div>
     </section>

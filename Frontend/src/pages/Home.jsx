@@ -17,10 +17,11 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { Hero } from "../components/hero/Hero";
+import { TechIcon } from "../components/TechIcon";
 import { Seo } from "../components/Seo";
 import { SITE, webPageSchema, breadcrumbSchema, servicesSchema } from "../lib/seo";
 import { fadeUp, stagger } from "../utils/motion";
-import aboutBannerImg from "../assets/brand/about-studio-dark.jpg";
+import aboutBannerImg from "../assets/brand/about-ghostcode-hq.jpg";
 import blogMernImg from "../assets/brand/blog-mern.jpg";
 import jevoraImg from "../assets/brand/jevora.png";
 import shushrutamImg from "../assets/brand/shushrutamved-care.png";
@@ -30,8 +31,8 @@ import projOpportunityXImg from "../assets/brand/proj-opportunityx.jpg";
 import projChatImg from "../assets/brand/proj-chat.jpg";
 import projJevionImg from "../assets/brand/proj-jevion.jpg";
 import projPhishGhostImg from "../assets/brand/proj-phishghost.jpg";
+import blogSecurityImg from "../assets/brand/blog-security.jpg";
 import svcWebImg from "../assets/brand/svc-web.jpg";
-import ctaBgImg from "../assets/brand/cta-bg-v2.jpg";
 
 export default function Home() {
   const pageTitle = "GhostCode Dynamics — Where Intelligence Meets Innovation.";
@@ -119,31 +120,37 @@ function ClientStrip() {
 /* -------------------- 3. LIGHT: Services 4/8 Split -------------------- */
 const LIGHT_SERVICES = [
   {
+    id: "web",
     icon: Globe,
     title: "Web Development",
     desc: "Modern, scalable, and high-performance websites.",
   },
   {
+    id: "mobile",
     icon: Smartphone,
     title: "Mobile App Development",
     desc: "Cross-platform mobile apps built with React Native.",
   },
   {
+    id: "software",
     icon: Code2,
     title: "Custom Software",
     desc: "Tailored internal tools and business systems.",
   },
   {
+    id: "security",
     icon: ShieldCheck,
     title: "Cybersecurity",
     desc: "Hardened APIs, auth hygiene, and security reviews.",
   },
   {
+    id: "marketing",
     icon: TrendingUp,
     title: "Digital Marketing",
     desc: "Brand setup, launch assets, and channel strategy.",
   },
   {
+    id: "seo",
     icon: Search,
     title: "SEO & Growth",
     desc: "Technical SEO and structured search visibility.",
@@ -154,7 +161,7 @@ function ServicesLightBand() {
   return (
     <section
       id="capabilities"
-      className="bg-white py-20 text-[#08080A] sm:py-24 lg:py-28 scroll-mt-20"
+      className="bg-[#f4f4fa] py-20 text-[#08080A] sm:py-24 lg:py-28 scroll-mt-20"
     >
       <div className="container-prose grid gap-12 lg:grid-cols-12 lg:items-center">
         {/* Left 4 columns */}
@@ -167,7 +174,7 @@ function ServicesLightBand() {
         >
           <motion.p
             variants={fadeUp}
-            className="flex items-center gap-2.5 font-mono text-[10.5px] uppercase tracking-[0.24em] text-[#6d62e4]"
+            className="flex items-center gap-2.5 font-mono text-[10.5px] uppercase tracking-[0.24em] text-[#7c70e8]"
           >
             <span className="h-px w-6 bg-[#9187F2]" />
             Our Services
@@ -189,7 +196,7 @@ function ServicesLightBand() {
           <motion.div variants={fadeUp} className="mt-7">
             <Link
               to="/services"
-              className="group inline-flex items-center gap-2 rounded-full bg-[#08080A] px-6 py-3 text-sm font-medium text-white transition hover:bg-[#23252b]"
+              className="group inline-flex items-center gap-2 rounded-full bg-[#08080A] px-6 py-3 text-sm font-medium text-white shadow-[0_8px_22px_rgba(8,8,10,0.16)] transition hover:bg-[#1e1e26]"
             >
               View All Services
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -197,7 +204,7 @@ function ServicesLightBand() {
           </motion.div>
         </motion.div>
 
-        {/* Right 8 columns — 3x2 crisp cards */}
+        {/* Right 8 columns — 3x2 crisp white cards with circular soft lavender icon discs */}
         <motion.div
           initial="hidden"
           whileInView="show"
@@ -210,20 +217,20 @@ function ServicesLightBand() {
             return (
               <motion.div key={svc.title} variants={fadeUp}>
                 <Link
-                  to="/services"
-                  className="group flex h-full flex-col justify-between rounded-2xl border border-[#e6e6ee] bg-[#fafafe] p-5 transition-all hover:border-[#9187F2]/60 hover:bg-white hover:shadow-[0_14px_32px_rgba(145,135,242,0.12)]"
+                  to={`/services#${svc.id}`}
+                  className="group flex h-full flex-col justify-between rounded-2xl border border-white bg-white p-5 shadow-[0_6px_26px_rgba(18,16,38,0.05)] transition-all hover:-translate-y-0.5 hover:border-[#9187F2]/45 hover:shadow-[0_14px_34px_rgba(145,135,242,0.15)]"
                 >
                   <div className="flex items-start justify-between">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#9187F2]/14 text-[#6d62e4] transition-colors group-hover:bg-[#9187F2] group-hover:text-white">
-                      <Icon className="h-5 w-5" />
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#e8e5fc] text-[#181822] transition-colors group-hover:bg-[#9187F2] group-hover:text-white">
+                      <Icon className="h-[19px] w-[19px]" strokeWidth={1.75} />
                     </span>
-                    <ArrowUpRight className="h-4 w-4 text-[#8c909c] transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#6d62e4]" />
+                    <ArrowUpRight className="h-4 w-4 text-[#5e6270] transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#7c70e8]" />
                   </div>
                   <div className="mt-5">
                     <h3 className="font-display text-[15px] font-semibold text-[#08080A]">
                       {svc.title}
                     </h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#585d68]">{svc.desc}</p>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#5e6370]">{svc.desc}</p>
                   </div>
                 </Link>
               </motion.div>
@@ -235,101 +242,112 @@ function ServicesLightBand() {
   );
 }
 
-/* -------------------- 4. DARK: About / Vision Band -------------------- */
+/* -------------------- 4. DARK: About / Vision Band (Asymmetric Full-Bleed) -------------------- */
 const VISION_PILLARS = [
-  "Innovation First",
-  "Security Always",
-  "Scalable Solutions",
-  "Long-Term Support",
+  ["Innovation", "First"],
+  ["Security", "Always"],
+  ["Scalable", "Solutions"],
+  ["Long-Term", "Support"],
 ];
 
 function AboutDarkBand() {
   return (
-    <section
-      id="about"
-      className="relative overflow-hidden rounded-[2rem] bg-[#08080A] mx-2 sm:mx-4 lg:mx-6 text-white scroll-mt-20"
-    >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_75%_50%,rgba(145,135,242,0.16),transparent_55%)]"
-      />
-      <div className="container-prose relative z-10 grid gap-10 py-14 lg:grid-cols-12 lg:items-center lg:gap-14 lg:py-20">
-        {/* Left — Real minimalist tech studio visual (no fake HQ signage) */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-6"
-        >
-          <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/[0.12] bg-[#111116]">
-            <img
-              src={aboutBannerImg}
-              alt="Minimalist architectural technology workspace"
-              loading="lazy"
-              className="h-full w-full object-cover"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#08080A]/65 via-transparent to-[#9187F2]/12"
-            />
+    <div className="bg-[#f4f4fa] py-2 sm:py-3">
+      <section
+        id="about"
+        className="relative ml-2 overflow-hidden rounded-l-[2.25rem] bg-[#08080A] text-white sm:ml-4 sm:rounded-l-[2.75rem] lg:ml-6 lg:rounded-l-[3rem] scroll-mt-20"
+      >
+        {/* Full-bleed twilight architectural building image on the left, seamlessly melting into #08080A */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          <img
+            src={aboutBannerImg}
+            alt=""
+            loading="lazy"
+            className="h-full w-full object-cover object-[28%_45%] lg:w-[64%] lg:object-[42%_46%]"
+          />
+          {/* Smooth obsidian fade starting cleanly AFTER the building sign */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#08080A]/20 via-[#08080A]/78 via-[50%] to-[#08080A] lg:from-transparent lg:from-[26%] lg:via-[#08080A]/78 lg:via-[42%] lg:to-[#08080A] lg:to-[50%]" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#08080A]/75 via-transparent to-[#08080A]/35" />
+          {/* Subtle curved dark-glass rib silhouette on the far right matching reference */}
+          <div className="pointer-events-none absolute -right-24 top-1/2 hidden h-[155%] w-[38%] -translate-y-1/2 rounded-full border border-white/[0.06] bg-[radial-gradient(circle_at_30%_50%,rgba(145,135,242,0.12),rgba(17,17,24,0.45)_55%,transparent_72%)] lg:block" />
+        </div>
+
+        <div className="container-prose relative z-10 grid min-h-[420px] gap-10 py-14 lg:min-h-[470px] lg:grid-cols-12 lg:items-center lg:gap-12 lg:py-20">
+          {/* Left column — bottom-anchored frosted "Our Vision" card */}
+          <div className="flex items-end pt-44 sm:pt-52 lg:col-span-5 lg:h-full lg:pt-0">
             <Link
               to="/about"
-              className="group absolute bottom-4 left-4 inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-[#08080A]/75 px-4 py-2 text-xs font-medium text-white backdrop-blur-md transition hover:border-[#9187F2]"
+              className="group inline-flex w-full max-w-[260px] items-center gap-4 rounded-2xl border border-white/[0.12] bg-[#0e0e16]/78 px-4 py-3.5 shadow-[0_18px_40px_rgba(0,0,0,0.55)] backdrop-blur-md transition hover:border-[#9187F2]/60"
             >
-              <span className="h-2 w-2 rounded-full bg-[#9187F2]" />
-              Our Vision
-              <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#9187F2] text-white shadow-[0_0_24px_rgba(145,135,242,0.45)] transition-transform group-hover:scale-105">
+                <ArrowUpRight className="h-5 w-5" />
+              </span>
+              <span className="min-w-0">
+                <span className="block font-display text-sm font-semibold text-white">
+                  Our Vision
+                </span>
+                <span className="mt-0.5 flex items-center gap-1 text-xs text-[#b4b7c5] transition group-hover:text-white">
+                  Explore Story
+                  <ArrowUpRight className="h-3 w-3" />
+                </span>
+              </span>
             </Link>
           </div>
-        </motion.div>
 
-        {/* Right — Headline + 4 pillars */}
-        <motion.div
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={stagger}
-          className="lg:col-span-6"
-        >
-          <motion.p
-            variants={fadeUp}
-            className="flex items-center gap-2.5 font-mono text-[10.5px] uppercase tracking-[0.24em] text-[#9187F2]"
-          >
-            <span className="h-px w-6 bg-[#9187F2]" />
-            About GhostCode Dynamics
-          </motion.p>
-          <motion.h2
-            variants={fadeUp}
-            className="mt-4 font-display text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-white sm:text-4xl lg:text-[2.7rem]"
-          >
-            Technology That Moves Businesses{" "}
-            <span className="text-[#9187F2]">Forward.</span>
-          </motion.h2>
-          <motion.p
-            variants={fadeUp}
-            className="mt-5 max-w-xl text-sm leading-relaxed text-[#b4b7c5] sm:text-base"
-          >
-            We are a forward-thinking technology company focused on building secure, scalable, and
-            innovative digital solutions. Our expertise spans software development, cybersecurity,
-            web &amp; mobile engineering, and digital transformation.
-          </motion.p>
-
+          {/* Right column — Headline + Copy + 4 pillars with hairline divider dots */}
           <motion.div
-            variants={fadeUp}
-            className="mt-8 grid grid-cols-2 gap-4 border-t border-white/[0.1] pt-6 sm:grid-cols-4"
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.2 }}
+            variants={stagger}
+            className="lg:col-span-7 lg:pl-6"
           >
-            {VISION_PILLARS.map((label) => (
-              <div key={label}>
-                <p className="font-display text-xs font-semibold leading-snug text-white sm:text-[13px]">
-                  {label}
-                </p>
+            <motion.p
+              variants={fadeUp}
+              className="flex items-center gap-2.5 font-mono text-[10.5px] uppercase tracking-[0.24em] text-[#9187F2]"
+            >
+              <span className="h-px w-6 bg-[#9187F2]" />
+              About GhostCode Dynamics
+            </motion.p>
+            <motion.h2
+              variants={fadeUp}
+              className="mt-4 font-display text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-white sm:text-4xl lg:text-[2.85rem]"
+            >
+              Technology That
+              <span className="block">
+                Moves Businesses <span className="text-[#9187F2]">Forward.</span>
+              </span>
+            </motion.h2>
+            <motion.p
+              variants={fadeUp}
+              className="mt-5 max-w-xl text-sm leading-relaxed text-[#b9bcc9] sm:text-base"
+            >
+              We are a forward-thinking technology company focused on building secure, scalable,
+              and innovative digital solutions. Our expertise spans software development,
+              cybersecurity, and digital transformation.
+            </motion.p>
+
+            {/* Hairline divider with 4 subtle violet nodes above each pillar */}
+            <motion.div variants={fadeUp} className="mt-10 border-t border-white/[0.12] pt-6">
+              <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
+                {VISION_PILLARS.map(([top, bottom]) => (
+                  <div key={top} className="relative">
+                    <span
+                      aria-hidden="true"
+                      className="absolute -top-[27px] left-0 h-1.5 w-1.5 rounded-full bg-[#9187F2]/80 shadow-[0_0_8px_#9187F2]"
+                    />
+                    <p className="font-display text-xs font-semibold leading-snug text-white sm:text-[13.5px]">
+                      {top}
+                      <span className="block">{bottom}</span>
+                    </p>
+                  </div>
+                ))}
               </div>
-            ))}
+            </motion.div>
           </motion.div>
-        </motion.div>
-      </div>
-    </section>
+        </div>
+      </section>
+    </div>
   );
 }
 
@@ -367,28 +385,28 @@ const PORTFOLIO_GRID = [
     name: "OpportunityX",
     category: "Job Portal · Internal",
     img: projOpportunityXImg,
-    url: "/portfolio",
+    url: "/portfolio#initiatives",
     external: false,
   },
   {
     name: "Real-Time Chat",
     category: "Web App · Internal",
     img: projChatImg,
-    url: "/portfolio",
+    url: "/portfolio#initiatives",
     external: false,
   },
   {
     name: "Jevion",
     category: "Voice AI · R&D",
     img: projJevionImg,
-    url: "/portfolio",
+    url: "/portfolio#initiatives",
     external: false,
   },
   {
     name: "PhishGhostAI",
     category: "Security · Internal",
     img: projPhishGhostImg,
-    url: "/portfolio",
+    url: "/portfolio#initiatives",
     external: false,
   },
 ];
@@ -397,7 +415,7 @@ function PortfolioLightBand() {
   return (
     <section
       id="portfolio"
-      className="bg-white py-20 text-[#08080A] sm:py-24 lg:py-28 scroll-mt-20"
+      className="bg-[#f4f4fa] py-20 text-[#08080A] sm:py-24 lg:py-28 scroll-mt-20"
     >
       <div className="container-prose grid gap-12 lg:grid-cols-12 lg:items-center">
         {/* Left 4 columns */}
@@ -517,10 +535,48 @@ function TechStackDarkBand() {
       id="technology"
       className="relative overflow-hidden bg-[#08080A] py-20 text-white sm:py-24 scroll-mt-20"
     >
+      {/* Subtle atmospheric left glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_left,rgba(145,135,242,0.14),transparent_50%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_left,rgba(145,135,242,0.14),transparent_52%)]"
       />
+      {/* Delicate flowing purple wireframe wave on bottom-right corner */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 600 220"
+        className="pointer-events-none absolute bottom-0 right-0 hidden h-full w-[52%] select-none opacity-65 lg:block"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M 120 220 Q 290 120 440 160 T 600 80"
+          fill="none"
+          stroke="#9187F2"
+          strokeOpacity="0.45"
+          strokeWidth="1"
+        />
+        <path
+          d="M 160 220 Q 320 140 460 176 T 600 106"
+          fill="none"
+          stroke="#9187F2"
+          strokeOpacity="0.32"
+          strokeWidth="0.9"
+        />
+        <path
+          d="M 200 220 Q 350 158 480 190 T 600 132"
+          fill="none"
+          stroke="#9187F2"
+          strokeOpacity="0.22"
+          strokeWidth="0.8"
+        />
+        <path
+          d="M 240 220 Q 380 176 500 204 T 600 158"
+          fill="none"
+          stroke="#9187F2"
+          strokeOpacity="0.16"
+          strokeWidth="0.8"
+        />
+      </svg>
+
       <div className="container-prose relative z-10 grid gap-10 lg:grid-cols-12 lg:items-center">
         <div className="lg:col-span-5">
           <p className="flex items-center gap-2.5 font-mono text-[10.5px] uppercase tracking-[0.24em] text-[#9187F2]">
@@ -539,15 +595,16 @@ function TechStackDarkBand() {
           </p>
         </div>
 
+        {/* Clean 2-row natural-width tech pills with real crisp vector brand icons */}
         <div className="flex flex-wrap gap-3 lg:col-span-7 lg:justify-end">
           {TECH_PILLS.map((tech) => (
-            <span
+            <div
               key={tech}
-              className="inline-flex items-center gap-2 rounded-full border border-white/[0.12] bg-[#14141c] px-5 py-2.5 font-display text-sm font-medium text-white/90 transition hover:border-[#9187F2]/60 hover:text-white"
+              className="inline-flex items-center gap-2.5 whitespace-nowrap rounded-full border border-white/[0.12] bg-[#14141d]/90 px-5 py-3 text-sm font-medium text-white/95 backdrop-blur transition hover:border-[#9187F2]/60 hover:bg-[#191926]"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-[#9187F2]" />
-              {tech}
-            </span>
+              <TechIcon name={tech} />
+              <span className="font-display text-[13.5px]">{tech}</span>
+            </div>
           ))}
         </div>
       </div>
@@ -568,7 +625,7 @@ const PROCESS_ROW = [
 const BLOG_CARDS = [
   {
     title: "Hardening Express APIs for Production",
-    img: projPhishGhostImg,
+    img: blogSecurityImg,
     to: "/blog/hardening-express-apis-for-production",
   },
   {
@@ -585,54 +642,69 @@ const BLOG_CARDS = [
 
 function ProcessAndInsightsLightBand() {
   return (
-    <section className="bg-white py-20 text-[#08080A] sm:py-24 lg:py-28">
+    <section className="bg-[#f4f4fa] py-20 text-[#08080A] sm:py-24 lg:py-28">
       <div className="container-prose">
-        {/* Process Row */}
+        {/* Process Row — exact dotted horizontal timeline with purple numbered discs */}
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-4">
-            <p className="flex items-center gap-2.5 font-mono text-[10.5px] uppercase tracking-[0.24em] text-[#6d62e4]">
+            <p className="flex items-center gap-2.5 font-mono text-[10.5px] uppercase tracking-[0.24em] text-[#7c70e8]">
               <span className="h-px w-6 bg-[#9187F2]" />
               Our Process
             </p>
             <h2 className="mt-4 font-display text-3xl font-semibold leading-[1.08] tracking-[-0.03em] sm:text-4xl">
-              A Thoughtful Approach to <span className="text-[#6d62e4]">Development.</span>
+              A Thoughtful Approach
+              <span className="block">
+                to <span className="text-[#8a7ef0]">Development.</span>
+              </span>
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-[#4f545f]">
-              A structured and transparent process to turn your ideas into reliable software.
+              A structured and transparent process to turn your ideas into reality.
             </p>
             <Link
               to="/about"
-              className="group mt-6 inline-flex items-center gap-2 rounded-full border border-[#d6d7e2] px-5 py-2.5 text-sm font-medium text-[#08080A] transition hover:border-[#9187F2] hover:text-[#6d62e4]"
+              className="group mt-6 inline-flex items-center gap-2 rounded-full border border-[#c9cad8] bg-white px-5 py-2.5 text-sm font-medium text-[#08080A] transition hover:border-[#9187F2] hover:text-[#7c70e8]"
             >
               Learn More
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:col-span-8 lg:grid-cols-6">
-            {PROCESS_ROW.map((step) => {
-              const Icon = step.icon;
-              return (
-                <div key={step.num} className="text-center">
-                  <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#e3e4ee] bg-[#fafafe] text-[#6d62e4]">
-                    <Icon className="h-5 w-5" />
+          <div className="relative lg:col-span-8">
+            {/* Bold dashed purple connector threading behind the 01..06 discs */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-[8%] right-[8%] top-[53px] hidden border-t-[2.5px] border-dashed border-[#9187F2]/75 lg:block"
+            />
+            <div className="grid grid-cols-2 gap-y-8 gap-x-4 sm:grid-cols-3 lg:grid-cols-6">
+              {PROCESS_ROW.map((step, idx) => {
+                const Icon = step.icon;
+                return (
+                  <div key={step.num} className="relative flex flex-col items-center text-center">
+                    <Icon className="h-7 w-7 text-[#232530]" strokeWidth={1.5} />
+                    <span className="relative z-10 mt-3.5 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#9187F2] font-mono text-[10.5px] font-semibold text-white shadow-[0_6px_16px_rgba(145,135,242,0.38)]">
+                      {step.num}
+                    </span>
+                    {/* Bold midpoint dash mark between steps */}
+                    {idx < PROCESS_ROW.length - 1 && (
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -right-3 top-[52px] z-10 hidden h-[3px] w-3.5 rounded-full bg-[#7c70e8] lg:block"
+                      />
+                    )}
+                    <p className="mt-3 font-display text-xs font-semibold leading-snug text-[#08080A]">
+                      {step.title}
+                    </p>
                   </div>
-                  <p className="mt-3 font-mono text-[10px] font-semibold text-[#6d62e4]">
-                    {step.num}
-                  </p>
-                  <p className="mt-1 font-display text-xs font-semibold leading-snug text-[#08080A]">
-                    {step.title}
-                  </p>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
         </div>
 
         {/* Insights Row */}
-        <div className="mt-20 grid gap-10 border-t border-[#ececf2] pt-20 lg:grid-cols-12 lg:items-center">
+        <div className="mt-20 grid gap-10 border-t border-[#e1e1ec] pt-20 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-4">
-            <p className="flex items-center gap-2.5 font-mono text-[10.5px] uppercase tracking-[0.24em] text-[#6d62e4]">
+            <p className="flex items-center gap-2.5 font-mono text-[10.5px] uppercase tracking-[0.24em] text-[#7c70e8]">
               <span className="h-px w-6 bg-[#9187F2]" />
               Insights
             </p>
@@ -640,12 +712,11 @@ function ProcessAndInsightsLightBand() {
               Latest Insights &amp; Ideas
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-[#4f545f]">
-              Practical engineering perspectives across software architecture, security, and modern
-              web development.
+              Explore our thoughts on technology, innovation, and digital growth.
             </p>
             <Link
               to="/blog"
-              className="group mt-6 inline-flex items-center gap-2 rounded-full border border-[#d6d7e2] px-5 py-2.5 text-sm font-medium text-[#08080A] transition hover:border-[#9187F2] hover:text-[#6d62e4]"
+              className="group mt-6 inline-flex items-center gap-2 rounded-full border border-[#c9cad8] bg-white px-5 py-2.5 text-sm font-medium text-[#08080A] transition hover:border-[#9187F2] hover:text-[#7c70e8]"
             >
               Visit Blog
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -657,9 +728,9 @@ function ProcessAndInsightsLightBand() {
               <Link
                 key={post.to}
                 to={post.to}
-                className="group overflow-hidden rounded-2xl border border-[#e6e6ee] bg-white transition-all hover:border-[#9187F2]/60 hover:shadow-[0_14px_32px_rgba(145,135,242,0.12)]"
+                className="group flex flex-col overflow-hidden rounded-2xl border border-white bg-white shadow-[0_8px_28px_rgba(18,16,38,0.06)] transition-all hover:-translate-y-0.5 hover:border-[#9187F2]/45 hover:shadow-[0_14px_34px_rgba(145,135,242,0.16)]"
               >
-                <div className="aspect-[16/10] overflow-hidden bg-[#f4f4f8]">
+                <div className="aspect-[16/8.2] overflow-hidden bg-[#0c0c14]">
                   <img
                     src={post.img}
                     alt={post.title}
@@ -667,14 +738,16 @@ function ProcessAndInsightsLightBand() {
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
-                <div className="p-4">
-                  <h3 className="font-display text-sm font-semibold leading-snug text-[#08080A] transition group-hover:text-[#6d62e4]">
+                <div className="flex flex-1 flex-col justify-between p-3.5">
+                  <h3 className="font-display text-[13px] font-semibold leading-snug text-[#08080A] transition group-hover:text-[#7c70e8]">
                     {post.title}
                   </h3>
-                  <span className="mt-3 inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-[#6d62e4]">
-                    Read More
-                    <ArrowUpRight className="h-3 w-3" />
-                  </span>
+                  <div className="mt-2.5 border-t border-[#ececf4] pt-2.5">
+                    <span className="inline-flex items-center gap-1.5 font-sans text-[11.5px] font-medium text-[#08080A] transition group-hover:text-[#7c70e8]">
+                      Read More
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </span>
+                  </div>
                 </div>
               </Link>
             ))}
@@ -688,18 +761,29 @@ function ProcessAndInsightsLightBand() {
 /* -------------------- 8. DARK: Final Curved Purple CTA Banner -------------------- */
 function FinalCtaDarkBand() {
   return (
-    <section className="relative overflow-hidden bg-[#08080A] py-20 text-center text-white sm:py-24">
-      {/* Original dark purple wave graphic */}
-      <img
-        src={ctaBgImg}
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover opacity-85"
-      />
+    <section className="relative overflow-hidden bg-[#08080A] py-20 text-center text-white sm:py-24 lg:py-28">
+      {/* Subtle top-center ambient violet atmospheric glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08080A]/80 via-[#08080A]/35 to-[#08080A]/65"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_65%_at_68%_0%,rgba(145,135,242,0.18),transparent_70%)]"
+      />
+
+      {/* Left sculptural curved purple-lit sphere arc */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-[260px] -left-[190px] h-[470px] w-[470px] rounded-full border-t border-r border-[#c8c2ff]/55 bg-[radial-gradient(circle_at_78%_18%,rgba(145,135,242,0.72)_0%,rgba(78,66,184,0.42)_34%,rgba(12,11,22,0.96)_70%,#08080A_100%)] shadow-[0_0_80px_rgba(145,135,242,0.28)] sm:-bottom-[250px] sm:-left-[150px] sm:h-[520px] sm:w-[520px]"
+      />
+
+      {/* Right lower dark-violet rim-lit horizon dome */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-[310px] -right-[140px] h-[460px] w-[480px] rounded-full border-t border-l border-[#9187F2]/45 bg-[radial-gradient(circle_at_30%_15%,rgba(145,135,242,0.34)_0%,rgba(28,26,52,0.82)_38%,#08080A_78%)] sm:-bottom-[295px] sm:-right-[90px] sm:h-[500px] sm:w-[540px]"
+      />
+
+      {/* Crisp bottom hairline separating CTA banner and footer */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-white/[0.08]"
       />
 
       <div className="container-prose relative z-10">

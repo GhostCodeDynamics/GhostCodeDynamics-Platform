@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, NavLink } from "react-router";
+import { Link, NavLink, useLocation } from "react-router";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Logo } from "../components/Logo";
 import { ThemeToggle } from "../components/ThemeToggle";
+import logoDark from "../assets/brand/logo-dark.png";
 import { cn } from "../utils/cn";
 
 const NAV_LINKS = [
@@ -17,9 +18,13 @@ const NAV_LINKS = [
 ];
 
 export function Navbar() {
+  const { pathname } = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const toggleRef = useRef(null);
+
+  // Home Hero is always dark (#08080A), so keep light nav chrome when sitting unscrolled over it
+  const overDarkHero = pathname === "/" && !scrolled && !open;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -27,6 +32,10 @@ export function Navbar() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -44,17 +53,27 @@ export function Navbar() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-        scrolled
-          ? "border-b border-border/60 bg-background/70 backdrop-blur-xl"
+        scrolled || open
+          ? "border-b border-border/60 bg-background/85 backdrop-blur-xl"
           : "border-b border-transparent bg-transparent",
       )}
     >
       <nav className="container-prose flex h-[72px] items-center justify-between">
         <Link to="/" className="group shrink-0" aria-label="GhostCode Dynamics home">
-          <Logo height={38} />
+          {overDarkHero ? (
+            <img
+              src={logoDark}
+              alt="GhostCode Dynamics"
+              draggable={false}
+              style={{ height: 38, width: "auto" }}
+              className="block select-none object-contain transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+            />
+          ) : (
+            <Logo height={38} />
+          )}
         </Link>
 
-        <ul className="hidden lg:flex items-center gap-1">
+        <ul className="hidden items-center gap-1 lg:flex">
           {NAV_LINKS.map((l) => (
             <li key={l.to}>
               <NavLink
@@ -62,22 +81,51 @@ export function Navbar() {
                 end={l.to === "/"}
                 className={({ isActive }) =>
                   cn(
-                    "relative px-3 py-2 text-sm transition-colors hover:text-foreground",
-                    isActive ? "text-foreground" : "text-muted-foreground",
+                    "group relative inline-flex px-3 py-2 text-sm transition-colors",
+                    overDarkHero
+                      ? isActive
+                        ? "font-medium text-white"
+                        : "text-white/75"
+                      : isActive
+                        ? "font-medium text-foreground"
+                        : "text-muted-foreground",
                   )
                 }
               >
-                {l.label}
+                {({ isActive }) => (
+                  <>
+                    <span className="relative inline-block overflow-hidden align-top leading-tight [perspective:400px]">
+                      <span className="block origin-top transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:[transform:translateY(-100%)_rotateX(80deg)]">
+                        {l.label}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-x-0 top-full block origin-bottom text-[#9187F2] [transform:rotateX(-80deg)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:[transform:translateY(-100%)_rotateX(0deg)]"
+                      >
+                        {l.label}
+                      </span>
+                    </span>
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-active-underline"
+                        className="absolute inset-x-3 -bottom-0.5 h-[2px] rounded-full bg-[#9187F2]"
+                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      />
+                    )}
+                  </>
+                )}
               </NavLink>
             </li>
           ))}
         </ul>
 
         <div className="flex items-center gap-2">
-          <ThemeToggle />
+          <div className={overDarkHero ? "text-white [&_button]:border-white/20 [&_button]:bg-white/10 [&_button]:text-white hover:[&_button]:bg-white/20" : undefined}>
+            <ThemeToggle />
+          </div>
           <Link
             to="/contact"
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#9187F2] px-4 py-2 text-sm font-semibold text-[#08080A] transition hover:bg-[#a39af6]"
+            className="hidden items-center gap-1.5 rounded-full bg-[#9187F2] px-4 py-2 text-sm font-semibold text-[#08080A] transition hover:bg-[#a39af6] sm:inline-flex"
           >
             Start a Project
             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -86,7 +134,12 @@ export function Navbar() {
             ref={toggleRef}
             type="button"
             onClick={() => setOpen((o) => !o)}
-            className="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface/60 text-foreground"
+            className={cn(
+              "inline-flex h-9 w-9 items-center justify-center rounded-full border lg:hidden transition-colors",
+              overDarkHero
+                ? "border-white/25 bg-white/10 text-white hover:bg-white/20"
+                : "border-border bg-surface/60 text-foreground",
+            )}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -100,13 +153,13 @@ export function Navbar() {
         {open && (
           <motion.div
             id="mobile-menu"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="lg:hidden overflow-hidden border-t border-border/60 bg-background/95 backdrop-blur-xl"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="flex min-h-[calc(100dvh-72px)] flex-col justify-between border-t border-border/60 bg-background/98 px-5 py-6 backdrop-blur-2xl lg:hidden"
           >
-            <ul className="container-prose py-4 flex flex-col gap-1">
+            <ul className="flex flex-col gap-1.5">
               {NAV_LINKS.map((l) => (
                 <li key={l.to}>
                   <NavLink
@@ -115,16 +168,33 @@ export function Navbar() {
                     onClick={() => setOpen(false)}
                     className={({ isActive }) =>
                       cn(
-                        "block rounded-md px-3 py-2.5 text-base hover:bg-accent hover:text-foreground",
-                        isActive ? "text-foreground bg-accent/60" : "text-muted-foreground",
+                        "flex items-center justify-between rounded-xl px-4 py-3 text-base font-medium transition-colors",
+                        isActive
+                          ? "bg-[#9187F2]/14 text-[#9187F2]"
+                          : "text-foreground/80 hover:bg-accent hover:text-foreground",
                       )
                     }
                   >
-                    {l.label}
+                    <span>{l.label}</span>
+                    <ArrowUpRight className="h-4 w-4 opacity-50" />
                   </NavLink>
                 </li>
               ))}
             </ul>
+
+            <div className="border-t border-border/60 pt-5 pb-4">
+              <Link
+                to="/contact"
+                onClick={() => setOpen(false)}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#9187F2] px-6 py-3.5 text-sm font-semibold text-[#08080A] shadow-[0_8px_28px_rgba(145,135,242,0.28)] transition hover:bg-[#a39af6]"
+              >
+                Start a Project
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+              <p className="mt-4 text-center font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+                Where Intelligence Meets Innovation.
+              </p>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

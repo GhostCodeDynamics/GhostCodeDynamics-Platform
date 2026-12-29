@@ -32,6 +32,8 @@ export default function Contact() {
       name: String(formData.get("name") || ""),
       email: String(formData.get("email") || ""),
       phone: String(formData.get("phone") || ""),
+      company: String(formData.get("company") || ""),
+      service: String(formData.get("service") || ""),
       topic: String(formData.get("topic") || "project"),
       message: String(formData.get("message") || ""),
     };
@@ -58,12 +60,22 @@ export default function Contact() {
     setIsSending(true);
 
     try {
+      const metaPrefix = [
+        values.company.trim() ? `Company: ${values.company.trim()}` : null,
+        values.service.trim() ? `Service: ${values.service.trim()}` : null,
+      ]
+        .filter(Boolean)
+        .join(" | ");
+      const composedMessage = metaPrefix
+        ? `[${metaPrefix}]\n\n${values.message.trim()}`
+        : values.message.trim();
+
       await apiClient.post("/contact", {
         name: values.name.trim(),
         email: values.email.trim(),
         phone: values.phone.trim(),
         topic: values.topic,
-        message: values.message.trim(),
+        message: composedMessage,
       });
       setSubmittedData(values);
       setSubmitted(true);
@@ -187,6 +199,35 @@ export default function Contact() {
                           autoComplete="tel"
                         />
                       </Field>
+                      <Field id="contact-company" label="Company (Optional)">
+                        <input
+                          id="contact-company"
+                          name="company"
+                          type="text"
+                          maxLength={100}
+                          className={inputCls(false)}
+                          placeholder="Your business or brand"
+                          autoComplete="organization"
+                        />
+                      </Field>
+                      <div className="sm:col-span-2">
+                        <Field id="contact-service" label="Service Required (Optional)">
+                          <select
+                            id="contact-service"
+                            name="service"
+                            defaultValue=""
+                            className={inputCls(false) + " py-2.5 leading-normal"}
+                          >
+                            <option value="">Select a service…</option>
+                            <option value="Web Development">Web Development</option>
+                            <option value="Mobile App Development">Mobile App Development</option>
+                            <option value="Custom Software Development">Custom Software Development</option>
+                            <option value="Cybersecurity Solutions">Cybersecurity Solutions</option>
+                            <option value="Digital Marketing & SEO">Digital Marketing &amp; SEO</option>
+                            <option value="Other / Consultation">Other / Consultation</option>
+                          </select>
+                        </Field>
+                      </div>
                     </div>
 
                     <Field label="What can we help with?">

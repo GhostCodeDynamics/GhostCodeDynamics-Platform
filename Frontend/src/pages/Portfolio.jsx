@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useLocation } from "react-router";
 import { Github, ExternalLink, ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { PageHero, Reveal } from "../components/Section";
@@ -13,6 +14,45 @@ import shushrutamImg from "../assets/brand/shushrutamved-care.png";
 import namasteDarbarImg from "../assets/brand/namaste-darbar.png";
 import rmConstructionImg from "../assets/brand/rm-construction.png";
 import jevoraImg from "../assets/brand/jevora.png";
+import projOpportunityXImg from "../assets/brand/proj-opportunityx.jpg";
+import projChatImg from "../assets/brand/proj-chat.jpg";
+import projJevionImg from "../assets/brand/proj-jevion.jpg";
+import projPhishGhostImg from "../assets/brand/proj-phishghost.jpg";
+
+const INTERNAL_INITIATIVES = [
+  {
+    name: "OpportunityX — Job Portal",
+    category: "Recruitment Platform",
+    status: "In Development",
+    summary:
+      "Career and recruitment portal initiative exploring structured listings, candidate registration, and pipeline workflows.",
+    image: projOpportunityXImg,
+  },
+  {
+    name: "Real-Time Chat Application",
+    category: "Communication Software",
+    status: "Internal Project",
+    summary:
+      "Web messaging platform exploring Socket.IO real-time events, presence states, and responsive conversation UI.",
+    image: projChatImg,
+  },
+  {
+    name: "Jevion — Voice AI Model",
+    category: "Artificial Intelligence",
+    status: "R&D Prototype",
+    summary:
+      "Research and experimentation initiative focused on custom voice AI workflows and conversational interfaces.",
+    image: projJevionImg,
+  },
+  {
+    name: "PhishGhostAI",
+    category: "Cybersecurity",
+    status: "Internal Project",
+    summary:
+      "Phishing email awareness and detection concept designed to support safer inbox inspection and threat literacy.",
+    image: projPhishGhostImg,
+  },
+];
 
 const CLIENT_SHOWCASE = [
   {
@@ -54,11 +94,18 @@ const CLIENT_SHOWCASE = [
 ];
 
 export default function Portfolio() {
+  const { hash } = useLocation();
   const title = "Portfolio - GhostCode Dynamics";
   const description =
     "Selected GhostCode Dynamics projects across MERN web applications and cybersecurity labs, built end-to-end and documented.";
   const [projects, setProjects] = useState([]);
   const [status, setStatus] = useState("loading"); // loading | ready | error
+
+  useEffect(() => {
+    if (!hash) return;
+    const el = document.getElementById(hash.replace("#", ""));
+    if (el) window.setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
+  }, [hash]);
 
   function loadProjects() {
     setStatus("loading");
@@ -181,6 +228,65 @@ export default function Portfolio() {
         </motion.div>
       </section>
 
+      <section id="initiatives" className="container-prose scroll-mt-24 pt-12 pb-6 md:pt-16">
+        <Reveal>
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-primary">
+                Internal Software &amp; R&amp;D
+              </p>
+              <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+                Product Initiatives &amp; Engineering Labs
+              </h2>
+            </div>
+            <span className="rounded-full border border-border bg-surface px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+              Company Initiatives
+            </span>
+          </div>
+        </Reveal>
+
+        <motion.div
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.1 }}
+          variants={stagger}
+          className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
+        >
+          {INTERNAL_INITIATIVES.map((item) => (
+            <motion.article
+              key={item.name}
+              variants={fadeUp}
+              className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-elevated"
+            >
+              <div className="aspect-[16/10] overflow-hidden bg-[#0b0b12]">
+                <img
+                  src={item.image}
+                  alt={`${item.name} conceptual visual`}
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <div className="flex flex-1 flex-col p-4">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[9.5px] uppercase tracking-wider text-muted-foreground">
+                    {item.category}
+                  </span>
+                  <span className="rounded-full border border-[#9187F2]/30 bg-[#9187F2]/10 px-2 py-0.5 font-mono text-[8.5px] uppercase tracking-wider text-[#9187F2]">
+                    {item.status}
+                  </span>
+                </div>
+                <h3 className="mt-2 font-display text-base font-semibold text-foreground">
+                  {item.name}
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                  {item.summary}
+                </p>
+              </div>
+            </motion.article>
+          ))}
+        </motion.div>
+      </section>
+
       <section className="container-prose pt-10 pb-24 md:pt-14">
         <Reveal className="mb-8">
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
@@ -243,7 +349,7 @@ export default function Portfolio() {
                 />
 
                 <div className="relative -mx-6 md:-mx-8 -mt-6 md:-mt-8 mb-6 h-44 overflow-hidden rounded-t-3xl border-b border-border bg-aurora">
-                  <ProjectCover image={p.image} index={i} />
+                  <ProjectCover image={p.image} name={p.name} index={i} />
                 </div>
 
                 <p className="font-mono text-[10px] uppercase tracking-widest text-primary">
@@ -332,7 +438,7 @@ function Block({ label, text }) {
   );
 }
 
-function ProjectCover({ image, index }) {
+function ProjectCover({ image, name, index }) {
   const [failed, setFailed] = useState(false);
   if (!image || failed) {
     return (
@@ -349,7 +455,7 @@ function ProjectCover({ image, index }) {
   return (
     <img
       src={projectImageSrc(image)}
-      alt=""
+      alt={name ? `${name} project preview` : "Project preview"}
       loading="lazy"
       onError={() => setFailed(true)}
       className="h-full w-full object-cover"

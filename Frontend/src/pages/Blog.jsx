@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router";
+import { ChevronDown } from "lucide-react";
 import { PageHero, Reveal, SectionHeader } from "../components/Section";
 import { PostCard } from "../features/blog/components/PostCard";
 import { NewsletterCard } from "../features/blog/components/NewsletterCard";
@@ -157,18 +158,24 @@ export default function Blog()
             >
               Sort
             </label>
-            <select
-              id="sort"
-              value={sort}
-              onChange={(e) => setSort(e.target.value)}
-              className="h-11 flex-1 rounded-full border border-border bg-surface/60 px-4 text-sm outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/20"
-            >
-              {SORTS.map((s) => (
-                <option key={s.key} value={s.key}>
-                  {s.label}
-                </option>
-              ))}
-            </select>
+            <div className="relative flex-1">
+              <select
+                id="sort"
+                value={sort}
+                onChange={(e) => setSort(e.target.value)}
+                className="h-11 w-full appearance-none rounded-full border border-border bg-surface/60 pl-4 pr-10 text-sm text-foreground outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/20"
+              >
+                {SORTS.map((s) => (
+                  <option key={s.key} value={s.key}>
+                    {s.label}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown
+                aria-hidden="true"
+                className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+              />
+            </div>
           </div>
         </div>
         <div className="mt-5">
@@ -304,26 +311,28 @@ export default function Blog()
         )}
       </section>
 
-      <section className="container-prose mt-20">
-        <SectionHeader eyebrow="Tags" title="Browse by topic" />
-        <div className="flex flex-wrap gap-2 mt-8">
-          {tags.map((t) => (
-            <button
-              key={t}
-              type="button"
-              onClick={() => setTag(tag === t ? null : t)}
-              className={cn(
-                "rounded-full border px-3 py-1 text-xs transition",
-                tag === t
-                  ? "border-primary/40 bg-primary/10 text-primary"
-                  : "border-border bg-surface/60 text-muted-foreground hover:text-foreground",
-              )}
-            >
-              #{t}
-            </button>
-          ))}
-        </div>
-      </section>
+      {tags.length > 0 && (
+        <section className="container-prose mt-20">
+          <SectionHeader eyebrow="Tags" title="Browse by topic" />
+          <div className="mt-8 flex flex-wrap gap-2">
+            {tags.map((t) => (
+              <button
+                key={t}
+                type="button"
+                onClick={() => setTag(tag === t ? null : t)}
+                className={cn(
+                  "rounded-full border px-3 py-1 text-xs transition",
+                  tag === t
+                    ? "border-primary/40 bg-primary/10 text-primary"
+                    : "border-border bg-surface/60 text-muted-foreground hover:text-foreground",
+                )}
+              >
+                #{t}
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="container-prose mt-20 mb-20 grid gap-6 lg:grid-cols-[1.2fr_1fr]">
         <NewsletterCard />

@@ -95,8 +95,9 @@ export default function Founder() {
               <Prose>
                 <p>
                   I&apos;m Jeet — a developer who took the long, quiet route into tech. My
-                  postgraduate work in <span className="text-foreground">MCA (Cyber Security)</span>
-                  taught me to look at software not just as features, but as systems with people on
+                  postgraduate work in{" "}
+                  <span className="text-foreground">MCA (Cyber Security)</span> taught me to look at
+                  software not just as features, but as systems with people on
                   the other end.
                 </p>
                 <p>

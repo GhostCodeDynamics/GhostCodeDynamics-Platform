@@ -68,38 +68,38 @@ function LuxuryHero() {
       ref={ref}
       className="relative flex min-h-[88vh] items-center overflow-hidden bg-white text-[#08080a] dark:bg-[#050507] dark:text-white"
     >
-      {/* Light Mode: brushed titanium & frosted pearl glass */}
+      {/* Light Mode: brushed titanium & frosted pearl glass (full clarity) */}
       <motion.img
         src={heroBgLight}
         alt=""
         aria-hidden="true"
         style={{ scale: bgScale, y: bgY }}
-        className="pointer-events-none block dark:hidden absolute inset-0 h-full w-full object-cover opacity-95 select-none"
+        className="pointer-events-none block dark:hidden absolute inset-0 h-full w-full object-cover opacity-100 select-none"
       />
-      {/* Dark Mode: dramatic obsidian smoked-glass */}
+      {/* Dark Mode: dramatic obsidian smoked-glass (full clarity) */}
       <motion.img
         src={heroBgV2}
         alt=""
         aria-hidden="true"
         style={{ scale: bgScale, y: bgY }}
-        className="pointer-events-none hidden dark:block absolute inset-0 h-full w-full object-cover opacity-80 select-none"
+        className="pointer-events-none hidden dark:block absolute inset-0 h-full w-full object-cover opacity-100 select-none"
       />
 
-      {/* Theme-aware cinematic vignette */}
+      {/* Light scrims so BOTH Dark & Light graphics stay bold and clearly visible */}
       <div
-        className="pointer-events-none block dark:hidden absolute inset-0 bg-gradient-to-r from-white/90 via-white/55 to-transparent"
+        className="pointer-events-none block dark:hidden absolute inset-0 bg-gradient-to-r from-white/55 via-white/15 to-transparent"
         aria-hidden
       />
       <div
-        className="pointer-events-none block dark:hidden absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-white to-transparent"
+        className="pointer-events-none block dark:hidden absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white to-transparent"
         aria-hidden
       />
       <div
-        className="pointer-events-none hidden dark:block absolute inset-0 bg-gradient-to-b from-[#050507]/75 via-[#050507]/45 to-[#050507]"
+        className="pointer-events-none hidden dark:block absolute inset-0 bg-gradient-to-r from-[#050507]/62 via-[#050507]/20 to-transparent"
         aria-hidden
       />
       <div
-        className="pointer-events-none hidden dark:block absolute inset-0 bg-gradient-to-r from-[#050507]/85 via-[#050507]/35 to-transparent"
+        className="pointer-events-none hidden dark:block absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#050507] to-transparent"
         aria-hidden
       />
       <div
@@ -446,28 +446,28 @@ function FounderFeature() {
 function LuxuryClosingCta() {
   return (
     <section className="relative overflow-hidden bg-white py-28 text-center text-[#08080a] dark:bg-[#050507] dark:text-white md:py-36">
-      {/* Light Mode: silky pearl waves */}
+      {/* Light Mode: silky pearl waves (full clarity) */}
       <img
         src={ctaBgLight}
         alt=""
         aria-hidden="true"
         loading="lazy"
-        className="pointer-events-none block dark:hidden absolute inset-0 h-full w-full object-cover opacity-90 select-none"
+        className="pointer-events-none block dark:hidden absolute inset-0 h-full w-full object-cover opacity-100 select-none"
       />
-      {/* Dark Mode: obsidian waves */}
+      {/* Dark Mode: obsidian waves (full clarity) */}
       <img
         src={ctaBgV2}
         alt=""
         aria-hidden="true"
         loading="lazy"
-        className="pointer-events-none hidden dark:block absolute inset-0 h-full w-full object-cover opacity-50 select-none"
+        className="pointer-events-none hidden dark:block absolute inset-0 h-full w-full object-cover opacity-90 select-none"
       />
       <div
-        className="pointer-events-none block dark:hidden absolute inset-0 bg-gradient-to-t from-white via-white/35 to-white/75"
+        className="pointer-events-none block dark:hidden absolute inset-0 bg-gradient-to-t from-white/75 via-white/10 to-white/40"
         aria-hidden
       />
       <div
-        className="pointer-events-none hidden dark:block absolute inset-0 bg-gradient-to-t from-[#050507] via-[#050507]/60 to-[#050507]"
+        className="pointer-events-none hidden dark:block absolute inset-0 bg-gradient-to-t from-[#050507]/80 via-[#050507]/22 to-[#050507]/60"
         aria-hidden
       />
 

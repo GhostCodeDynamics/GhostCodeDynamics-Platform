@@ -10,7 +10,7 @@ import {
   Landmark,
 } from "lucide-react";
 import { CtaLink } from "../components/CtaButton";
-import { HeroNeuralField } from "../components/HeroNeuralField";
+import { HeroLiquidShader } from "../components/HeroLiquidShader";
 import { fadeUp, stagger } from "../utils/motion";
 import { cn } from "../utils/cn";
 import { Seo } from "../components/Seo";
@@ -64,8 +64,8 @@ function LuxuryHero() {
       ref={ref}
       className="relative flex min-h-[88vh] items-center overflow-hidden bg-[#fafafd] text-[#08080a] dark:bg-[#050507] dark:text-white"
     >
-      {/* Creative live interactive constellation field — adapts smoothly to Light & Dark themes */}
-      <HeroNeuralField />
+      {/* Real-time WebGL liquid silk shader — Stripe / Raycast style, smooth Dark & Light morphing */}
+      <HeroLiquidShader />
 
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent"

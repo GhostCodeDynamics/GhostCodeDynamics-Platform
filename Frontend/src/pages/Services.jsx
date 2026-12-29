@@ -23,6 +23,7 @@ import svcSoftwareImg from "../assets/brand/svc-software.jpg";
 import svcSecurityImg from "../assets/brand/svc-security.jpg";
 import svcMarketingImg from "../assets/brand/svc-marketing.jpg";
 import svcBpoImg from "../assets/brand/svc-bpo.jpg";
+import servicesHeroImg from "../assets/brand/services-hero.jpg";
 
 const CAPABILITY_VISUALS = [
   {
@@ -176,6 +177,33 @@ export default function Services() {
           </CtaLink>
         </div>
       </PageHero>
+
+      <section className="container-prose pt-8 pb-6">
+        <Reveal>
+          <div className="grid gap-8 items-center overflow-hidden rounded-3xl border border-border bg-card p-6 md:grid-cols-12 md:p-8 shadow-elevated">
+            <div className="md:col-span-5">
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary">
+                Crafted End-to-End
+              </p>
+              <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-foreground">
+                Strategy, design &amp; engineering under one roof.
+              </h2>
+              <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
+                From initial scoping to secure production deployment, every capability is built
+                around practical business outcomes.
+              </p>
+            </div>
+            <div className="md:col-span-7 overflow-hidden rounded-2xl border border-border bg-surface-elevated">
+              <img
+                src={servicesHeroImg}
+                alt="Minimalist digital product design tools flat-lay"
+                loading="lazy"
+                className="aspect-[16/9] w-full object-cover"
+              />
+            </div>
+          </div>
+        </Reveal>
+      </section>
 
       <section className="container-prose py-10 md:py-16">
         <motion.div

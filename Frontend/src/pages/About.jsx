@@ -5,6 +5,7 @@ import { CtaLink } from "../components/CtaButton";
 import { fadeUp, stagger } from "../utils/motion";
 import { Seo } from "../components/Seo";
 import { webPageSchema, breadcrumbSchema } from "../lib/seo";
+import aboutBanner from "../assets/brand/about-banner.jpg";
 
 const VALUES = [
   {
@@ -62,6 +63,19 @@ export default function About() {
         title="A founder-led tech brand."
         description="GhostCode Dynamics is built on a simple belief — practical work and continuous learning create real impact."
       />
+
+      <section className="container-prose pb-8">
+        <Reveal>
+          <div className="overflow-hidden rounded-3xl border border-border bg-surface-elevated shadow-elevated">
+            <img
+              src={aboutBanner}
+              alt="Minimalist GhostCode Dynamics technology studio aesthetic"
+              loading="lazy"
+              className="aspect-[21/9] w-full object-cover"
+            />
+          </div>
+        </Reveal>
+      </section>
 
       <section className="container-prose py-16 md:py-24">
         <div className="grid gap-12 lg:grid-cols-12">

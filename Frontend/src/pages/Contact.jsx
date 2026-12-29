@@ -7,6 +7,7 @@ import { Seo } from "../components/Seo";
 import { webPageSchema, breadcrumbSchema } from "../lib/seo";
 import { SITE_EMAIL, GITHUB_ORG_URL, WHATSAPP_URL } from "../lib/site";
 import { apiClient, apiErrorMessage } from "../services/apiClient";
+import contactVisual from "../assets/brand/contact-visual.jpg";
 
 const TOPICS = [
   ["project", "Project"],
@@ -294,6 +295,14 @@ export default function Contact() {
                   value="Available on request"
                 />
               )}
+            </div>
+            <div className="mt-6 overflow-hidden rounded-2xl border border-border bg-surface-elevated shadow-elevated">
+              <img
+                src={contactVisual}
+                alt="Sculptural glass ring and brushed silver sphere"
+                loading="lazy"
+                className="aspect-[16/10] w-full object-cover"
+              />
             </div>
           </Reveal>
         </div>

@@ -287,7 +287,7 @@ function ServiceBand({ svc, reverse }) {
           variants={fadeUp}
           className={cn("lg:col-span-7", reverse && "lg:order-2")}
         >
-          <div className="group relative aspect-[16/10] overflow-hidden rounded-3xl border border-border bg-[#0b0b10] shadow-elevated dark:border-white/10 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_30px_80px_-24px_rgba(0,0,0,0.85)]">
+          <div className="group relative aspect-[16/10] overflow-hidden rounded-3xl border border-border bg-surface-elevated shadow-elevated dark:border-white/10">
             <motion.img
               src={svc.image}
               alt={svc.title}

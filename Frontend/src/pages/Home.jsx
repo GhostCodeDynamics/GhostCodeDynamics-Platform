@@ -20,17 +20,17 @@ import { Hero } from "../components/hero/Hero";
 import { Seo } from "../components/Seo";
 import { SITE, webPageSchema, breadcrumbSchema, servicesSchema } from "../lib/seo";
 import { fadeUp, stagger } from "../utils/motion";
-import aboutBannerImg from "../assets/brand/about-banner.jpg";
-import servicesHeroImg from "../assets/brand/services-hero.jpg";
+import aboutBannerImg from "../assets/brand/about-studio-dark.jpg";
+import blogMernImg from "../assets/brand/blog-mern.jpg";
 import jevoraImg from "../assets/brand/jevora.png";
 import shushrutamImg from "../assets/brand/shushrutamved-care.png";
 import namasteDarbarImg from "../assets/brand/namaste-darbar.png";
 import rmConstructionImg from "../assets/brand/rm-construction.png";
+import projOpportunityXImg from "../assets/brand/proj-opportunityx.jpg";
+import projChatImg from "../assets/brand/proj-chat.jpg";
+import projJevionImg from "../assets/brand/proj-jevion.jpg";
+import projPhishGhostImg from "../assets/brand/proj-phishghost.jpg";
 import svcWebImg from "../assets/brand/svc-web.jpg";
-import svcSoftwareImg from "../assets/brand/svc-software.jpg";
-import svcBpoImg from "../assets/brand/svc-bpo.jpg";
-import svcSecurityImg from "../assets/brand/svc-security.jpg";
-import svcMarketingImg from "../assets/brand/svc-marketing.jpg";
 
 export default function Home() {
   const pageTitle = "GhostCode Dynamics — Where Intelligence Meets Innovation.";
@@ -365,28 +365,28 @@ const PORTFOLIO_GRID = [
   {
     name: "OpportunityX",
     category: "Job Portal · Internal",
-    img: svcWebImg,
+    img: projOpportunityXImg,
     url: "/portfolio",
     external: false,
   },
   {
     name: "Real-Time Chat",
     category: "Web App · Internal",
-    img: svcSoftwareImg,
+    img: projChatImg,
     url: "/portfolio",
     external: false,
   },
   {
     name: "Jevion",
     category: "Voice AI · R&D",
-    img: svcBpoImg,
+    img: projJevionImg,
     url: "/portfolio",
     external: false,
   },
   {
     name: "PhishGhostAI",
     category: "Security · Internal",
-    img: svcSecurityImg,
+    img: projPhishGhostImg,
     url: "/portfolio",
     external: false,
   },
@@ -567,17 +567,17 @@ const PROCESS_ROW = [
 const BLOG_CARDS = [
   {
     title: "Hardening Express APIs for Production",
-    img: svcSecurityImg,
+    img: projPhishGhostImg,
     to: "/blog/hardening-express-apis-for-production",
   },
   {
     title: "React Server State vs Client State",
-    img: svcMarketingImg,
+    img: svcWebImg,
     to: "/blog/react-server-state-vs-client-state",
   },
   {
     title: "Designing Scalable MERN Architecture",
-    img: servicesHeroImg,
+    img: blogMernImg,
     to: "/blog/designing-scalable-mern-architecture",
   },
 ];

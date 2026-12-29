@@ -10,13 +10,12 @@ import {
   Landmark,
 } from "lucide-react";
 import { CtaLink } from "../components/CtaButton";
-import { Turntable360Viewer } from "../components/Turntable360Viewer";
 import { fadeUp, stagger } from "../utils/motion";
 import { cn } from "../utils/cn";
 import { Seo } from "../components/Seo";
 import { SITE, webPageSchema, breadcrumbSchema, servicesSchema } from "../lib/seo";
 import { WHATSAPP_URL } from "../lib/site";
-import heroSphere from "../assets/brand/hero-sphere.jpg";
+import heroBgV2 from "../assets/brand/hero-bg-v2.jpg";
 import ctaBgV2 from "../assets/brand/cta-bg-v2.jpg";
 import founderImg from "../assets/founder.webp";
 import msmeLogo from "../assets/msme-logo.webp";
@@ -50,144 +49,89 @@ export default function Home() {
   );
 }
 
-/* -------------------- 1. Centered Sculptural 3D Glass Hero -------------------- */
+/* -------------------- 1. Full-Bleed Cinematic Luxury Hero -------------------- */
 function LuxuryHero() {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end start"],
   });
-  const sphereY = useTransform(scrollYProgress, [0, 1], [0, 64]);
-  const wordX = useTransform(scrollYProgress, [0, 1], [0, -36]);
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.1]);
+  const bgY = useTransform(scrollYProgress, [0, 1], [0, 80]);
+  const textY = useTransform(scrollYProgress, [0, 1], [0, 40]);
 
   return (
     <section
       ref={ref}
-      className="relative flex min-h-[96vh] flex-col justify-between overflow-hidden bg-[#06040d] text-white pt-28 pb-14 md:pt-32 md:pb-16"
+      className="relative flex min-h-[90vh] items-center overflow-hidden bg-[#050507] text-white"
     >
-      {/* Rich radial obsidian-violet ambient lighting */}
+      {/* Full-bleed dramatic obsidian smoked-glass artwork */}
+      <motion.img
+        src={heroBgV2}
+        alt=""
+        aria-hidden="true"
+        style={{ scale: bgScale, y: bgY }}
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-80 select-none"
+      />
       <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(60% 55% at 50% 48%, rgba(124,92,255,0.28) 0%, rgba(145,135,242,0.12) 38%, rgba(6,4,13,0) 72%), radial-gradient(45% 45% at 15% 40%, rgba(107,78,255,0.24) 0%, transparent 70%), radial-gradient(40% 45% at 88% 30%, rgba(145,135,242,0.18) 0%, transparent 70%)",
-        }}
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#050507]/75 via-[#050507]/45 to-[#050507]"
         aria-hidden
       />
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#9187F2]/55 to-transparent"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#050507]/85 via-[#050507]/35 to-transparent"
         aria-hidden
       />
       <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#050507] to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#9187F2]/50 to-transparent"
         aria-hidden
       />
 
-      {/* Top row: subtle pill left + sleek hairline callouts right */}
-      <div className="container-prose relative z-20 flex flex-wrap items-start justify-between gap-6 pt-4">
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-2 rounded-full border border-[#9187F2]/35 bg-white/[0.05] px-4 py-1.5 text-[11px] font-medium tracking-wide text-[#dcd8ff] backdrop-blur-md"
-        >
-          <span className="h-1.5 w-1.5 rounded-full bg-[#9187F2]" />
-          Where Intelligence Meets Innovation.
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, delay: 0.1 }}
-          className="hidden sm:flex flex-col gap-3 text-right"
-        >
-          <Link
-            to="/services"
-            className="group flex items-center justify-end gap-3 border-b border-white/15 pb-2 text-xs text-white/80 transition hover:border-[#9187F2]/60 hover:text-white"
+      <motion.div style={{ y: textY }} className="container-prose relative z-10 py-32 md:py-40">
+        <motion.div initial="hidden" animate="show" variants={stagger} className="max-w-4xl">
+          <motion.p
+            variants={fadeUp}
+            className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#9187F2]"
           >
-            <span>Security-First Engineering</span>
-            <ArrowUpRight className="h-3.5 w-3.5 text-[#9187F2] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </Link>
-          <Link
-            to="/founder"
-            className="group flex items-center justify-end gap-3 border-b border-white/15 pb-2 text-xs text-white/80 transition hover:border-[#9187F2]/60 hover:text-white"
+            GhostCode Dynamics &middot; Where Intelligence Meets Innovation.
+          </motion.p>
+
+          <motion.h1
+            variants={fadeUp}
+            className="mt-6 font-display text-5xl font-semibold leading-[0.98] tracking-[-0.035em] text-white sm:text-6xl md:text-7xl lg:text-[5.5rem]"
           >
-            <span>Direct Founder Delivery</span>
-            <ArrowUpRight className="h-3.5 w-3.5 text-[#9187F2] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </Link>
-        </motion.div>
-      </div>
+            Built for the
+            <span className="block text-white/60">next era of</span>
+            <span className="block bg-gradient-to-r from-white via-[#d6d2fb] to-[#9187F2] bg-clip-text text-transparent">
+              digital power.
+            </span>
+          </motion.h1>
 
-      {/* Center stage: GIANT watermark typography behind floating 3D liquid-glass sphere */}
-      <div className="relative flex flex-1 items-center justify-center py-6 md:py-0">
-        <motion.div
-          aria-hidden="true"
-          style={{ x: wordX }}
-          className="pointer-events-none select-none absolute inset-x-0 flex items-center justify-center overflow-hidden"
-        >
-          <span className="whitespace-nowrap font-display text-[17vw] sm:text-[14.5vw] lg:text-[12vw] font-semibold uppercase leading-none tracking-[0.06em] bg-gradient-to-b from-white/25 via-white/10 to-transparent bg-clip-text text-transparent">
-            GHOSTCODE
-          </span>
-        </motion.div>
+          <motion.p
+            variants={fadeUp}
+            className="mt-8 max-w-2xl text-base leading-relaxed text-[#c9cbd6] sm:text-lg md:text-xl"
+          >
+            Custom software, web &amp; mobile platforms, AI automation, and security-conscious
+            engineering — crafted with luxury precision for ambitious businesses.
+          </motion.p>
 
-        {/* Centered Apple-style 360° Blender Cycles liquid-glass turntable */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          style={{ y: sphereY }}
-          className="relative z-10 w-[300px] sm:w-[400px] md:w-[480px] lg:w-[520px] aspect-square"
-        >
-          <div
-            className="pointer-events-none absolute inset-12 rounded-full bg-[#7c5cff]/35 blur-[80px]"
-            aria-hidden
-          />
-          <Turntable360Viewer poster={heroSphere} />
-        </motion.div>
-      </div>
-
-      {/* Bottom editorial bar: headline left + summary & purple CTA right */}
-      <div className="container-prose relative z-20 grid gap-8 md:grid-cols-12 md:items-end">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.15 }}
-          className="md:col-span-6"
-        >
-          <h1 className="font-display text-3xl font-semibold leading-[1.06] tracking-[-0.03em] text-white sm:text-4xl lg:text-[2.85rem]">
-            Engineering Digital
-            <span className="block text-[#9187F2]">Power &amp; AI.</span>
-          </h1>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.22 }}
-          className="flex flex-col items-start gap-5 md:col-span-6 md:items-end md:text-right"
-        >
-          <p className="max-w-md text-sm leading-relaxed text-[#c9cbd6] sm:text-base">
-            Custom software, web &amp; mobile platforms, AI automation, and cybersecurity-focused
-            systems built for businesses across India.
-          </p>
-          <div className="flex flex-wrap items-center gap-3 md:justify-end">
+          <motion.div variants={fadeUp} className="mt-10 flex flex-wrap items-center gap-4">
             <CtaLink
               to="/contact"
               variant="primary"
-              className="bg-gradient-to-r from-[#7c5cff] to-[#9187F2] px-7 py-3 text-white shadow-[0_12px_36px_-10px_rgba(145,135,242,0.75)] hover:opacity-95"
+              className="bg-white px-7 py-3.5 text-[#08080A] hover:bg-[#ececf2]"
             >
               Start a Project
             </CtaLink>
             <CtaLink
               to="/portfolio"
               variant="secondary"
-              className="border-white/20 bg-white/[0.06] px-6 py-3 text-white backdrop-blur hover:border-[#9187F2]/60 hover:bg-white/10"
+              className="border-white/25 bg-white/5 px-7 py-3.5 text-white backdrop-blur hover:border-[#9187F2]/60 hover:bg-white/10"
             >
-              View Work
+              Explore Client Work
             </CtaLink>
-          </div>
+          </motion.div>
         </motion.div>
-      </div>
+      </motion.div>
     </section>
   );
 }

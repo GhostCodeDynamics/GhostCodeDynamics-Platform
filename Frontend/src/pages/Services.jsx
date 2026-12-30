@@ -22,13 +22,13 @@ import { Seo } from "../components/Seo";
 import { webPageSchema, breadcrumbSchema, servicesSchema } from "../lib/seo";
 import { motion } from "framer-motion";
 import { fadeUp, stagger } from "../utils/motion";
-import svcWebImg from "../assets/brand/svc-web.jpg";
-import svcMobileImg from "../assets/brand/svc-mobile.jpg";
-import svcSoftwareImg from "../assets/brand/svc-software.jpg";
-import svcSecurityImg from "../assets/brand/svc-security.jpg";
-import svcMarketingImg from "../assets/brand/svc-marketing.jpg";
-import svcBpoImg from "../assets/brand/svc-bpo.jpg";
-import servicesHeroImg from "../assets/brand/hero-bg-v2.jpg";
+import svcWebImg from "../assets/brand/svc-web.webp";
+import svcMobileImg from "../assets/brand/svc-mobile.webp";
+import svcSoftwareImg from "../assets/brand/svc-software.webp";
+import svcSecurityImg from "../assets/brand/svc-security.webp";
+import svcMarketingImg from "../assets/brand/svc-marketing.webp";
+import svcBpoImg from "../assets/brand/svc-bpo.webp";
+import servicesHeroImg from "../assets/brand/hero-bg-v2.webp";
 
 const CAPABILITY_VISUALS = [
   { id: "web", title: "Full Stack Web", tag: "React · Next.js · Node", image: svcWebImg },

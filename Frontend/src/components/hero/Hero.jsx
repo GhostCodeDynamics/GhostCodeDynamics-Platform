@@ -2,53 +2,71 @@ import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Code2, ShieldCheck, Cloud, TrendingUp } from "lucide-react";
 import { Link } from "react-router";
-import heroStudioImg from "../../assets/brand/hero-studio-laptop.jpg";
+import heroStudioImg from "../../assets/brand/hero-studio-laptop.webp";
 import iconDark from "../../assets/brand/icon-dark.png";
 
-// Source dimensions of hero-studio-laptop.jpg (exact 16:9)
+// Source dimensions of hero-studio-laptop.webp (exact 16:9)
 const IMG_W = 1344;
 const IMG_H = 756;
 
 // Exact projective homography computed from the 4 measured inner display corners
-// of hero-studio-laptop.jpg:
+// of hero-studio-laptop.webp:
 //   TL (865.59, 319.45), TR (1189.84, 308.82), BR (1158.44, 553.54), BL (829.87, 524.46)
 // Maps a crisp 640x400 virtual dashboard box onto those 4 corners with 0.0000 px error.
 const SCREEN_MATRIX3D =
   "matrix3d(0.21119602, -0.09328656, 0, -0.00024830, -0.14811249, 0.47535365, 0, -0.00007086, 0, 0, 1, 0, 865.59312265, 319.45190208, 0, 1)";
 
+// Fixed 1344x756 virtual-stage coordinates so all 4 floating cards stay pixel-locked
+// to the exact outer laptop bezel anchors across 1280px -> 2560px viewports.
 const HERO_CARDS = [
   {
+    id: "software",
     icon: Code2,
     title: "Custom",
     sub: "Software Development",
-    pos: "left-[50.5%] top-[27%]",
+    chip: "Custom Software",
+    left: 652,
+    top: 186,
+    width: 146,
     delay: 0.45,
     floatY: [0, -4, 0],
     dur: 5.5,
   },
   {
+    id: "security",
     icon: ShieldCheck,
     title: "Cybersecurity",
     sub: "Solutions",
-    pos: "left-[47.5%] top-[53%]",
+    chip: "Cybersecurity",
+    left: 632,
+    top: 386,
+    width: 142,
     delay: 0.6,
     floatY: [0, 4, 0],
     dur: 6.2,
   },
   {
+    id: "api",
     icon: Cloud,
     title: "Cloud & DevOps",
     sub: "Solutions",
-    pos: "left-[81.5%] top-[21%]",
+    chip: "Cloud & DevOps",
+    left: 1094,
+    top: 142,
+    width: 148,
     delay: 0.52,
     floatY: [0, -4, 0],
     dur: 5.8,
   },
   {
+    id: "marketing",
     icon: TrendingUp,
     title: "Digital Marketing",
     sub: "& IT Consulting",
-    pos: "left-[88.6%] top-[53%]",
+    chip: "Digital Marketing",
+    left: 1196,
+    top: 386,
+    width: 134,
     delay: 0.68,
     floatY: [0, 4, 0],
     dur: 6.6,
@@ -98,6 +116,10 @@ export function Hero() {
             <img
               src={heroStudioImg}
               alt=""
+              width={IMG_W}
+              height={IMG_H}
+              fetchPriority="high"
+              decoding="async"
               className="h-full w-full object-cover object-[74%_52%] lg:object-fill"
             />
 
@@ -105,7 +127,7 @@ export function Hero() {
             <div className="absolute inset-0 bg-gradient-to-r from-[#08080A] via-[#08080A]/78 via-[40%] to-transparent" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#08080A] via-transparent to-[#08080A]/38" />
 
-            {/* Layer 3: Scaled 1344x756 virtual coordinate plane for EXACT projective screen fit */}
+            {/* Layer 3: Scaled 1344x756 virtual coordinate plane for EXACT projective screen, trace & card lock */}
             <div
               className="pointer-events-none absolute left-0 top-0 z-10 hidden origin-top-left lg:block"
               style={{
@@ -272,61 +294,68 @@ export function Hero() {
                 }}
                 className="pointer-events-none rounded-[7px] bg-[linear-gradient(122deg,rgba(255,255,255,0.08)_0%,rgba(255,255,255,0.02)_26%,transparent_48%)]"
               />
+
+              {/* 4 delicate connector traces anchored inside the exact 1344x756 virtual plane */}
+              <svg
+                viewBox={`0 0 ${IMG_W} ${IMG_H}`}
+                width={IMG_W}
+                height={IMG_H}
+                className="pointer-events-none absolute left-0 top-0 hidden xl:block"
+              >
+                <g fill="none" stroke="#9187F2" strokeOpacity="0.65" strokeWidth="1.5">
+                  {/* Top-Left: Custom Software -> outer lid top-left */}
+                  <path d="M 798 242 L 830 242 L 858 314" />
+                  {/* Bottom-Left: Cybersecurity -> outer lid left bezel */}
+                  <path d="M 774 434 L 837 434" />
+                  {/* Top-Right: Cloud & DevOps -> outer lid top bezel */}
+                  <path d="M 1146 238 L 1116 300" />
+                  {/* Bottom-Right: Digital Marketing -> outer lid right bezel */}
+                  <path d="M 1196 434 L 1182 434" />
+                </g>
+                <g fill="#c9c3ff">
+                  <circle cx="858" cy="314" r="3.4" />
+                  <circle cx="837" cy="434" r="3.4" />
+                  <circle cx="1116" cy="300" r="3.4" />
+                  <circle cx="1182" cy="434" r="3.4" />
+                </g>
+                <g fill="#9187F2" fillOpacity="0.35">
+                  <circle cx="858" cy="314" r="8" />
+                  <circle cx="837" cy="434" r="8" />
+                  <circle cx="1116" cy="300" r="8" />
+                  <circle cx="1182" cy="434" r="8" />
+                </g>
+              </svg>
+
+              {/* Four crisp floating smoked-glass cards locked inside the same 1344x756 stage */}
+              {HERO_CARDS.map((card) => {
+                const Icon = card.icon;
+                return (
+                  <motion.div
+                    key={card.title}
+                    initial={{ opacity: 0, scale: 0.94 }}
+                    animate={{ opacity: 1, scale: 1, y: card.floatY }}
+                    transition={{
+                      opacity: { duration: 0.65, delay: card.delay, ease: [0.22, 1, 0.36, 1] },
+                      scale: { duration: 0.65, delay: card.delay, ease: [0.22, 1, 0.36, 1] },
+                      y: { duration: card.dur, repeat: Infinity, ease: "easeInOut", delay: card.delay },
+                    }}
+                    style={{
+                      left: `${card.left}px`,
+                      top: `${card.top}px`,
+                      width: `${card.width}px`,
+                    }}
+                    className="pointer-events-none absolute z-20 hidden rounded-xl border border-[#9187F2]/35 bg-[#11101d]/84 px-3 py-2.5 shadow-[0_16px_36px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-md xl:block"
+                  >
+                    <Icon className="h-4 w-4 text-[#b8b0fc]" strokeWidth={1.7} />
+                    <p className="mt-2 font-display text-[11px] font-medium leading-tight text-white">
+                      {card.title}
+                    </p>
+                    <p className="font-sans text-[10px] leading-tight text-white/75">{card.sub}</p>
+                    <span className="mt-2 block h-[2px] w-6 rounded-full bg-[#9187F2]/85" />
+                  </motion.div>
+                );
+              })}
             </div>
-
-            {/* Layer 4: 4 delicate connector traces anchored to the exact outer bezel coordinates */}
-            <svg
-              viewBox={`0 0 ${IMG_W} ${IMG_H}`}
-              className="pointer-events-none absolute inset-0 z-10 hidden h-full w-full xl:block"
-            >
-              <g fill="none" stroke="#9187F2" strokeOpacity="0.62" strokeWidth="1.5">
-                {/* Top-Left: Custom Software -> outer lid top-left */}
-                <path d="M 796 276 L 832 276 L 858 314" />
-                {/* Bottom-Left: Cybersecurity -> outer lid left bezel */}
-                <path d="M 768 434 L 837 434" />
-                {/* Top-Right: Cloud & DevOps -> outer lid top bezel */}
-                <path d="M 1148 228 L 1116 300" />
-                {/* Bottom-Right: Digital Marketing -> outer lid right bezel */}
-                <path d="M 1192 434 L 1180 434" />
-              </g>
-              <g fill="#c9c3ff">
-                <circle cx="858" cy="314" r="3.4" />
-                <circle cx="837" cy="434" r="3.4" />
-                <circle cx="1116" cy="300" r="3.4" />
-                <circle cx="1180" cy="434" r="3.4" />
-              </g>
-              <g fill="#9187F2" fillOpacity="0.35">
-                <circle cx="858" cy="314" r="8" />
-                <circle cx="837" cy="434" r="8" />
-                <circle cx="1116" cy="300" r="8" />
-                <circle cx="1180" cy="434" r="8" />
-              </g>
-            </svg>
-
-            {/* Layer 5: Four crisp floating smoked-glass cards ABOVE the scrim */}
-            {HERO_CARDS.map((card) => {
-              const Icon = card.icon;
-              return (
-                <motion.div
-                  key={card.title}
-                  initial={{ opacity: 0, scale: 0.94 }}
-                  animate={{ opacity: 1, scale: 1, y: card.floatY }}
-                  transition={{
-                    opacity: { duration: 0.65, delay: card.delay, ease: [0.22, 1, 0.36, 1] },
-                    scale: { duration: 0.65, delay: card.delay, ease: [0.22, 1, 0.36, 1] },
-                    y: { duration: card.dur, repeat: Infinity, ease: "easeInOut", delay: card.delay },
-                  }}
-                  className={`pointer-events-none absolute z-20 hidden w-[10.8%] min-w-[122px] max-w-[152px] rounded-xl border border-[#9187F2]/35 bg-[#11101d]/82 px-3 py-2.5 shadow-[0_16px_36px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-md xl:block ${card.pos}`}
-                >
-                  <Icon className="h-4 w-4 text-[#b8b0fc]" strokeWidth={1.7} />
-                  <p className="mt-2 font-display text-[11px] font-medium leading-tight text-white">
-                    {card.title}
-                  </p>
-                  <p className="font-sans text-[10px] leading-tight text-white/75">{card.sub}</p>
-                  <span className="mt-2 block h-[2px] w-6 rounded-full bg-[#9187F2]/85" />
-                </motion.div>
-              );
-            })}
           </div>
         </div>
       </div>
@@ -394,6 +423,28 @@ export function Hero() {
               About GhostCode
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
+          </motion.div>
+
+          {/* Compact 2x2 capability chips on mobile/tablet/small laptop where floating desktop cards are hidden */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.52, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-8 grid max-w-md grid-cols-2 gap-2.5 xl:hidden"
+          >
+            {HERO_CARDS.map((card) => {
+              const Icon = card.icon;
+              return (
+                <Link
+                  key={card.id}
+                  to={`/services#${card.id}`}
+                  className="inline-flex items-center gap-2.5 rounded-xl border border-white/[0.12] bg-[#11101d]/75 px-3.5 py-2.5 text-xs font-medium text-[#e4e6f2] backdrop-blur-md transition hover:border-[#9187F2]/60 hover:text-white"
+                >
+                  <Icon className="h-4 w-4 shrink-0 text-[#b8b0fc]" strokeWidth={1.75} />
+                  <span className="truncate">{card.chip}</span>
+                </Link>
+              );
+            })}
           </motion.div>
         </div>
       </div>

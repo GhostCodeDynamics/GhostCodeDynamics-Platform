@@ -1,7 +1,7 @@
 import { Link } from "react-router";
-import { Github, Linkedin, Instagram, Mail, ArrowUpRight } from "lucide-react";
+import { Github, Linkedin, Instagram, Mail, ArrowUpRight, MessageCircle } from "lucide-react";
 import logoDark from "../assets/brand/logo-dark.png";
-import { SITE_EMAIL, GITHUB_ORG_URL } from "../lib/site";
+import { SITE_EMAIL, GITHUB_ORG_URL, WHATSAPP_URL } from "../lib/site";
 
 export function Footer() {
   return (
@@ -10,7 +10,7 @@ export function Footer() {
       <svg
         aria-hidden="true"
         viewBox="0 0 260 220"
-        className="pointer-events-none absolute bottom-0 right-0 hidden h-[210px] w-[250px] select-none sm:block"
+        className="pointer-events-none absolute bottom-0 right-0 hidden h-[190px] w-[225px] select-none opacity-45 sm:block"
       >
         <defs>
           <linearGradient id="gcd-footer-prism" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -70,6 +70,11 @@ export function Footer() {
               <SocialLink href={`mailto:${SITE_EMAIL}`} label="Email">
                 <Mail className="h-4 w-4" />
               </SocialLink>
+              {WHATSAPP_URL && (
+                <SocialLink href={WHATSAPP_URL} label="WhatsApp">
+                  <MessageCircle className="h-4 w-4" />
+                </SocialLink>
+              )}
             </div>
           </div>
 
@@ -112,7 +117,18 @@ export function Footer() {
               <Mail className="h-4 w-4 text-[#9187F2]" />
               {SITE_EMAIL}
             </a>
-            <p className="mt-2.5 text-sm text-[#a4a7b5]">
+            {WHATSAPP_URL && (
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2.5 flex items-center gap-2 text-sm text-[#c7c9d6] transition-colors hover:text-[#9187F2]"
+              >
+                <MessageCircle className="h-4 w-4 text-[#9187F2]" />
+                Chat on WhatsApp
+              </a>
+            )}
+            <p className="mt-3 text-sm text-[#a4a7b5]">
               For project inquiries, collaborations &amp; technical consulting.
             </p>
             <Link
@@ -126,10 +142,10 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col gap-3 border-t border-white/[0.08] pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-[#8f93a3]">
+          <p className="text-xs text-[#9b9fb0]">
             © {new Date().getFullYear()} GhostCode Dynamics. All rights reserved.
           </p>
-          <div className="flex flex-wrap items-center gap-5 text-xs text-[#8f93a3]">
+          <div className="flex flex-wrap items-center gap-5 text-xs text-[#b8bccb]">
             <Link to="/privacy-policy" className="transition hover:text-white">
               Privacy Policy
             </Link>

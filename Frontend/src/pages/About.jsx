@@ -5,7 +5,7 @@ import { CtaLink } from "../components/CtaButton";
 import { fadeUp, stagger } from "../utils/motion";
 import { Seo } from "../components/Seo";
 import { webPageSchema, breadcrumbSchema } from "../lib/seo";
-import aboutBanner from "../assets/brand/about-banner.jpg";
+import aboutBanner from "../assets/brand/about-banner.webp";
 
 const VALUES = [
   {

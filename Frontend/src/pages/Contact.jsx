@@ -7,7 +7,7 @@ import { Seo } from "../components/Seo";
 import { webPageSchema, breadcrumbSchema } from "../lib/seo";
 import { SITE_EMAIL, GITHUB_ORG_URL, WHATSAPP_URL } from "../lib/site";
 import { apiClient, apiErrorMessage } from "../services/apiClient";
-import contactVisual from "../assets/brand/contact-visual.jpg";
+import contactVisual from "../assets/brand/contact-visual.webp";
 
 const TOPICS = [
   ["project", "Project"],

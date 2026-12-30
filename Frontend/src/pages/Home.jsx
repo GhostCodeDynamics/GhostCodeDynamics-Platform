@@ -15,24 +15,27 @@ import {
   Rocket,
   Headphones,
   ExternalLink,
+  MessageCircle,
 } from "lucide-react";
 import { Hero } from "../components/hero/Hero";
 import { TechIcon } from "../components/TechIcon";
 import { Seo } from "../components/Seo";
 import { SITE, webPageSchema, breadcrumbSchema, servicesSchema } from "../lib/seo";
+import { WHATSAPP_URL } from "../lib/site";
 import { fadeUp, stagger } from "../utils/motion";
-import aboutBannerImg from "../assets/brand/about-ghostcode-hq.jpg";
-import blogMernImg from "../assets/brand/blog-mern.jpg";
-import jevoraImg from "../assets/brand/jevora.png";
-import shushrutamImg from "../assets/brand/shushrutamved-care.png";
-import namasteDarbarImg from "../assets/brand/namaste-darbar.png";
-import rmConstructionImg from "../assets/brand/rm-construction.png";
-import projOpportunityXImg from "../assets/brand/proj-opportunityx.jpg";
-import projChatImg from "../assets/brand/proj-chat.jpg";
-import projJevionImg from "../assets/brand/proj-jevion.jpg";
-import projPhishGhostImg from "../assets/brand/proj-phishghost.jpg";
-import blogSecurityImg from "../assets/brand/blog-security.jpg";
-import svcWebImg from "../assets/brand/svc-web.jpg";
+import msmeLogo from "../assets/msme-logo.webp";
+import aboutBannerImg from "../assets/brand/about-ghostcode-hq.webp";
+import blogMernImg from "../assets/brand/blog-mern.webp";
+import jevoraImg from "../assets/brand/jevora.webp";
+import shushrutamImg from "../assets/brand/shushrutamved-care.webp";
+import namasteDarbarImg from "../assets/brand/namaste-darbar.webp";
+import rmConstructionImg from "../assets/brand/rm-construction.webp";
+import projOpportunityXImg from "../assets/brand/proj-opportunityx.webp";
+import projChatImg from "../assets/brand/proj-chat.webp";
+import projJevionImg from "../assets/brand/proj-jevion.webp";
+import projPhishGhostImg from "../assets/brand/proj-phishghost.webp";
+import blogSecurityImg from "../assets/brand/blog-security.webp";
+import svcWebImg from "../assets/brand/svc-web.webp";
 
 export default function Home() {
   const pageTitle = "GhostCode Dynamics — Where Intelligence Meets Innovation.";
@@ -91,14 +94,14 @@ function ClientStrip() {
       className="border-y border-white/[0.08] bg-[#08080A] py-7 text-white"
     >
       <div className="container-prose flex flex-col items-center gap-6 lg:flex-row lg:justify-between">
-        <div className="shrink-0 text-center lg:border-r lg:border-white/[0.12] lg:pr-10 lg:text-left">
+        <div className="shrink-0 text-center lg:border-r lg:border-white/[0.12] lg:pr-8 lg:text-left">
           <p className="font-display text-sm font-semibold text-white">Our Trusted</p>
           <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#9b9eab]">
             Clients &amp; Projects
           </p>
         </div>
 
-        <div className="flex flex-1 flex-wrap items-center justify-center gap-x-10 gap-y-3 lg:justify-around">
+        <div className="flex flex-1 flex-wrap items-center justify-center gap-x-8 gap-y-3 lg:justify-around">
           {VERIFIED_CLIENTS.map((c) => (
             <a
               key={c.name}
@@ -108,9 +111,23 @@ function ClientStrip() {
               className="group inline-flex items-center gap-1.5 font-display text-sm font-semibold tracking-tight text-white/80 transition hover:text-[#9187F2] sm:text-base"
             >
               <span>{c.name}</span>
-              <ArrowUpRight className="h-3.5 w-3.5 opacity-0 transition-opacity group-hover:opacity-100" />
+              <ArrowUpRight className="h-3.5 w-3.5 opacity-50 transition-opacity group-hover:opacity-100" />
             </a>
           ))}
+        </div>
+
+        <div className="inline-flex shrink-0 items-center gap-2.5 rounded-full border border-white/[0.12] bg-white/[0.04] px-3.5 py-1.5">
+          <span className="inline-flex h-6 w-6 items-center justify-center overflow-hidden rounded-full bg-white p-0.5">
+            <img
+              src={msmeLogo}
+              alt="MSME India"
+              loading="lazy"
+              className="h-full w-full object-contain"
+            />
+          </span>
+          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#d5d7e3]">
+            MSME Registered · India
+          </span>
         </div>
       </div>
     </section>
@@ -174,9 +191,9 @@ function ServicesLightBand() {
         >
           <motion.p
             variants={fadeUp}
-            className="flex items-center gap-2.5 font-mono text-[10.5px] uppercase tracking-[0.24em] text-[#7c70e8]"
+            className="flex items-center gap-2.5 font-mono text-[10.5px] uppercase tracking-[0.24em] text-[#6658db]"
           >
-            <span className="h-px w-6 bg-[#9187F2]" />
+            <span className="h-px w-6 bg-[#6658db]" />
             Our Services
           </motion.p>
           <motion.h2
@@ -224,7 +241,7 @@ function ServicesLightBand() {
                     <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#e8e5fc] text-[#181822] transition-colors group-hover:bg-[#9187F2] group-hover:text-white">
                       <Icon className="h-[19px] w-[19px]" strokeWidth={1.75} />
                     </span>
-                    <ArrowUpRight className="h-4 w-4 text-[#5e6270] transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#7c70e8]" />
+                    <ArrowUpRight className="h-4 w-4 text-[#5e6270] transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#6658db]" />
                   </div>
                   <div className="mt-5">
                     <h3 className="font-display text-[15px] font-semibold text-[#08080A]">
@@ -326,9 +343,18 @@ function AboutDarkBand() {
               and innovative digital solutions. Our expertise spans software development,
               cybersecurity, and digital transformation.
             </motion.p>
+            <motion.div variants={fadeUp} className="mt-3.5">
+              <Link
+                to="/founder"
+                className="group inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#b8b0fc] transition hover:text-white"
+              >
+                Founder-led by Jeet Ahirwar
+                <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </Link>
+            </motion.div>
 
             {/* Hairline divider with 4 subtle violet nodes above each pillar */}
-            <motion.div variants={fadeUp} className="mt-10 border-t border-white/[0.12] pt-6">
+            <motion.div variants={fadeUp} className="mt-8 border-t border-white/[0.12] pt-6">
               <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
                 {VISION_PILLARS.map(([top, bottom]) => (
                   <div key={top} className="relative">
@@ -356,6 +382,7 @@ const PORTFOLIO_GRID = [
   {
     name: "JEVORA",
     category: "E-Commerce · Client",
+    status: "Live",
     img: jevoraImg,
     url: "https://jevora.vercel.app/",
     external: true,
@@ -363,6 +390,7 @@ const PORTFOLIO_GRID = [
   {
     name: "ShushrutamVed Care",
     category: "Healthcare · Client",
+    status: "Live",
     img: shushrutamImg,
     url: "https://shushrutam-ved.vercel.app/",
     external: true,
@@ -370,6 +398,7 @@ const PORTFOLIO_GRID = [
   {
     name: "Namaste Darbar",
     category: "Hospitality · Client",
+    status: "Live",
     img: namasteDarbarImg,
     url: "https://namastedarbar.vercel.app/",
     external: true,
@@ -377,6 +406,7 @@ const PORTFOLIO_GRID = [
   {
     name: "RM Construction",
     category: "Construction · Client",
+    status: "Live",
     img: rmConstructionImg,
     url: "https://rm-construction-sigma.vercel.app/",
     external: true,
@@ -384,6 +414,7 @@ const PORTFOLIO_GRID = [
   {
     name: "OpportunityX",
     category: "Job Portal · Internal",
+    status: "In Dev",
     img: projOpportunityXImg,
     url: "/portfolio#initiatives",
     external: false,
@@ -391,6 +422,7 @@ const PORTFOLIO_GRID = [
   {
     name: "Real-Time Chat",
     category: "Web App · Internal",
+    status: "Internal",
     img: projChatImg,
     url: "/portfolio#initiatives",
     external: false,
@@ -398,6 +430,7 @@ const PORTFOLIO_GRID = [
   {
     name: "Jevion",
     category: "Voice AI · R&D",
+    status: "R&D",
     img: projJevionImg,
     url: "/portfolio#initiatives",
     external: false,
@@ -405,6 +438,7 @@ const PORTFOLIO_GRID = [
   {
     name: "PhishGhostAI",
     category: "Security · Internal",
+    status: "Internal",
     img: projPhishGhostImg,
     url: "/portfolio#initiatives",
     external: false,
@@ -428,16 +462,16 @@ function PortfolioLightBand() {
         >
           <motion.p
             variants={fadeUp}
-            className="flex items-center gap-2.5 font-mono text-[10.5px] uppercase tracking-[0.24em] text-[#6d62e4]"
+            className="flex items-center gap-2.5 font-mono text-[10.5px] uppercase tracking-[0.24em] text-[#6658db]"
           >
-            <span className="h-px w-6 bg-[#9187F2]" />
+            <span className="h-px w-6 bg-[#6658db]" />
             Our Portfolio
           </motion.p>
           <motion.h2
             variants={fadeUp}
             className="mt-4 font-display text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-[#08080A] sm:text-4xl"
           >
-            Projects That Define Our <span className="text-[#6d62e4]">Expertise.</span>
+            Projects That Define Our <span className="text-[#6658db]">Expertise.</span>
           </motion.h2>
           <motion.p
             variants={fadeUp}
@@ -449,7 +483,7 @@ function PortfolioLightBand() {
           <motion.div variants={fadeUp} className="mt-7">
             <Link
               to="/portfolio"
-              className="group inline-flex items-center gap-2 rounded-full border border-[#d6d7e2] bg-white px-6 py-3 text-sm font-medium text-[#08080A] transition hover:border-[#9187F2] hover:text-[#6d62e4]"
+              className="group inline-flex items-center gap-2 rounded-full border border-[#d6d7e2] bg-white px-6 py-3 text-sm font-medium text-[#08080A] transition hover:border-[#6658db] hover:text-[#6658db]"
             >
               View All Projects
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -475,13 +509,27 @@ function PortfolioLightBand() {
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
+                  <span
+                    className={`absolute left-2 top-2 inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono text-[8.5px] font-medium uppercase tracking-wider backdrop-blur-md ${
+                      p.external
+                        ? "bg-[#08080A]/78 text-emerald-300"
+                        : "bg-[#11101d]/82 text-[#c9c3ff]"
+                    }`}
+                  >
+                    <span
+                      className={`h-1.5 w-1.5 rounded-full ${
+                        p.external ? "bg-emerald-400" : "bg-[#9187F2]"
+                      }`}
+                    />
+                    {p.status}
+                  </span>
                   {p.external && (
                     <span className="absolute right-2 top-2 rounded-full bg-[#08080A]/75 p-1 text-white opacity-0 backdrop-blur transition-opacity group-hover:opacity-100">
                       <ExternalLink className="h-3 w-3" />
                     </span>
                   )}
                 </div>
-                <p className="mt-2.5 font-display text-[13px] font-semibold text-[#08080A] transition group-hover:text-[#6d62e4]">
+                <p className="mt-2.5 font-display text-[13px] font-semibold text-[#08080A] transition group-hover:text-[#6658db]">
                   {p.name}
                 </p>
                 <p className="font-mono text-[9.5px] uppercase tracking-wider text-[#6d7280]">
@@ -647,14 +695,14 @@ function ProcessAndInsightsLightBand() {
         {/* Process Row — exact dotted horizontal timeline with purple numbered discs */}
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-4">
-            <p className="flex items-center gap-2.5 font-mono text-[10.5px] uppercase tracking-[0.24em] text-[#7c70e8]">
-              <span className="h-px w-6 bg-[#9187F2]" />
+            <p className="flex items-center gap-2.5 font-mono text-[10.5px] uppercase tracking-[0.24em] text-[#6658db]">
+              <span className="h-px w-6 bg-[#6658db]" />
               Our Process
             </p>
             <h2 className="mt-4 font-display text-3xl font-semibold leading-[1.08] tracking-[-0.03em] sm:text-4xl">
               A Thoughtful Approach
               <span className="block">
-                to <span className="text-[#8a7ef0]">Development.</span>
+                to <span className="text-[#6658db]">Development.</span>
               </span>
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-[#4f545f]">
@@ -662,7 +710,7 @@ function ProcessAndInsightsLightBand() {
             </p>
             <Link
               to="/about"
-              className="group mt-6 inline-flex items-center gap-2 rounded-full border border-[#c9cad8] bg-white px-5 py-2.5 text-sm font-medium text-[#08080A] transition hover:border-[#9187F2] hover:text-[#7c70e8]"
+              className="group mt-6 inline-flex items-center gap-2 rounded-full border border-[#c9cad8] bg-white px-5 py-2.5 text-sm font-medium text-[#08080A] transition hover:border-[#6658db] hover:text-[#6658db]"
             >
               Learn More
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -688,7 +736,7 @@ function ProcessAndInsightsLightBand() {
                     {idx < PROCESS_ROW.length - 1 && (
                       <span
                         aria-hidden="true"
-                        className="pointer-events-none absolute -right-3 top-[52px] z-10 hidden h-[3px] w-3.5 rounded-full bg-[#7c70e8] lg:block"
+                        className="pointer-events-none absolute -right-3 top-[52px] z-10 hidden h-[3px] w-3.5 rounded-full bg-[#6658db] lg:block"
                       />
                     )}
                     <p className="mt-3 font-display text-xs font-semibold leading-snug text-[#08080A]">
@@ -704,8 +752,8 @@ function ProcessAndInsightsLightBand() {
         {/* Insights Row */}
         <div className="mt-20 grid gap-10 border-t border-[#e1e1ec] pt-20 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-4">
-            <p className="flex items-center gap-2.5 font-mono text-[10.5px] uppercase tracking-[0.24em] text-[#7c70e8]">
-              <span className="h-px w-6 bg-[#9187F2]" />
+            <p className="flex items-center gap-2.5 font-mono text-[10.5px] uppercase tracking-[0.24em] text-[#6658db]">
+              <span className="h-px w-6 bg-[#6658db]" />
               Insights
             </p>
             <h2 className="mt-4 font-display text-3xl font-semibold leading-[1.08] tracking-[-0.03em] sm:text-4xl">
@@ -716,7 +764,7 @@ function ProcessAndInsightsLightBand() {
             </p>
             <Link
               to="/blog"
-              className="group mt-6 inline-flex items-center gap-2 rounded-full border border-[#c9cad8] bg-white px-5 py-2.5 text-sm font-medium text-[#08080A] transition hover:border-[#9187F2] hover:text-[#7c70e8]"
+              className="group mt-6 inline-flex items-center gap-2 rounded-full border border-[#c9cad8] bg-white px-5 py-2.5 text-sm font-medium text-[#08080A] transition hover:border-[#6658db] hover:text-[#6658db]"
             >
               Visit Blog
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -739,11 +787,11 @@ function ProcessAndInsightsLightBand() {
                   />
                 </div>
                 <div className="flex flex-1 flex-col justify-between p-3.5">
-                  <h3 className="font-display text-[13px] font-semibold leading-snug text-[#08080A] transition group-hover:text-[#7c70e8]">
+                  <h3 className="font-display text-[13px] font-semibold leading-snug text-[#08080A] transition group-hover:text-[#6658db]">
                     {post.title}
                   </h3>
                   <div className="mt-2.5 border-t border-[#ececf4] pt-2.5">
-                    <span className="inline-flex items-center gap-1.5 font-sans text-[11.5px] font-medium text-[#08080A] transition group-hover:text-[#7c70e8]">
+                    <span className="inline-flex items-center gap-1.5 font-sans text-[11.5px] font-medium text-[#08080A] transition group-hover:text-[#6658db]">
                       Read More
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </span>
@@ -794,7 +842,7 @@ function FinalCtaDarkBand() {
           Let&apos;s discuss your business goals and transform your ideas into reliable digital
           solutions.
         </p>
-        <div className="mt-8">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
           <Link
             to="/contact"
             className="group inline-flex items-center gap-2 rounded-full bg-[#9187F2] px-8 py-3.5 text-sm font-semibold text-[#08080A] shadow-[0_8px_32px_rgba(145,135,242,0.3)] transition hover:bg-[#a39af6]"
@@ -802,7 +850,21 @@ function FinalCtaDarkBand() {
             Start Your Project
             <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
+          {WHATSAPP_URL && (
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#08080A]/55 px-7 py-3.5 text-sm font-medium text-white backdrop-blur transition hover:border-[#9187F2]/70 hover:bg-white/[0.08]"
+            >
+              <MessageCircle className="h-4 w-4 text-[#b8b0fc]" />
+              WhatsApp Us
+            </a>
+          )}
         </div>
+        <p className="mt-5 font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#9b9eab]">
+          Direct founder response · Typical reply within 24 hrs
+        </p>
       </div>
     </section>
   );

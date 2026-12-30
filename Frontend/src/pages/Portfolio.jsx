@@ -10,14 +10,14 @@ import { apiClient } from "../services/apiClient";
 import { projectImageSrc } from "../utils/cloudinary";
 import { BrowserFrame } from "../components/BrowserFrame";
 import { SpotlightCard } from "../components/SpotlightCard";
-import shushrutamImg from "../assets/brand/shushrutamved-care.png";
-import namasteDarbarImg from "../assets/brand/namaste-darbar.png";
-import rmConstructionImg from "../assets/brand/rm-construction.png";
-import jevoraImg from "../assets/brand/jevora.png";
-import projOpportunityXImg from "../assets/brand/proj-opportunityx.jpg";
-import projChatImg from "../assets/brand/proj-chat.jpg";
-import projJevionImg from "../assets/brand/proj-jevion.jpg";
-import projPhishGhostImg from "../assets/brand/proj-phishghost.jpg";
+import shushrutamImg from "../assets/brand/shushrutamved-care.webp";
+import namasteDarbarImg from "../assets/brand/namaste-darbar.webp";
+import rmConstructionImg from "../assets/brand/rm-construction.webp";
+import jevoraImg from "../assets/brand/jevora.webp";
+import projOpportunityXImg from "../assets/brand/proj-opportunityx.webp";
+import projChatImg from "../assets/brand/proj-chat.webp";
+import projJevionImg from "../assets/brand/proj-jevion.webp";
+import projPhishGhostImg from "../assets/brand/proj-phishghost.webp";
 
 const INTERNAL_INITIATIVES = [
   {

@@ -1,6 +1,7 @@
 import { useEffect } from "react";
-import { useLocation } from "react-router";
+import { Link, useLocation } from "react-router";
 import {
+  ArrowUpRight,
   Globe,
   Layout,
   Rocket,
@@ -16,8 +17,7 @@ import {
   FileCode,
   Compass,
 } from "lucide-react";
-import { PageHero, Reveal, SectionHeader } from "../components/Section";
-import { CtaLink } from "../components/CtaButton";
+import { EditorialCtaBand, PageHero, Reveal, SectionHeader } from "../components/Section";
 import { Seo } from "../components/Seo";
 import { webPageSchema, breadcrumbSchema, servicesSchema } from "../lib/seo";
 import { motion } from "framer-motion";
@@ -28,7 +28,7 @@ import svcSoftwareImg from "../assets/brand/svc-software.webp";
 import svcSecurityImg from "../assets/brand/svc-security.webp";
 import svcMarketingImg from "../assets/brand/svc-marketing.webp";
 import svcBpoImg from "../assets/brand/svc-bpo.webp";
-import servicesHeroImg from "../assets/brand/hero-bg-v2.webp";
+import servicesHeroImg from "../assets/brand/hero-bg-light.webp";
 
 const CAPABILITY_VISUALS = [
   { id: "web", title: "Full Stack Web", tag: "React · Next.js · Node", image: svcWebImg },
@@ -194,92 +194,104 @@ export default function Services() {
         title="Solutions that actually ship."
         description="End-to-end digital engineering, security-conscious builds, and practical growth foundations — tailored for ambitious businesses."
       >
-        <div className="flex flex-wrap gap-3">
-          <CtaLink to="/contact" variant="primary">
-            Start a conversation
-          </CtaLink>
-          <CtaLink to="/portfolio" variant="secondary">
-            See past work
-          </CtaLink>
+        <div className="flex flex-wrap gap-3.5">
+          <Link
+            to="/contact"
+            className="group inline-flex items-center gap-2 rounded-full bg-[#9187F2] px-7 py-3.5 text-sm font-semibold text-[#08080A] shadow-[0_8px_28px_rgba(145,135,242,0.3)] transition hover:bg-[#a39af6]"
+          >
+            Start a Conversation
+            <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </Link>
+          <Link
+            to="/portfolio"
+            className="group inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#08080A]/50 px-7 py-3.5 text-sm font-medium text-white backdrop-blur transition hover:border-[#9187F2]/70 hover:bg-white/[0.08]"
+          >
+            See Past Work
+            <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </Link>
         </div>
       </PageHero>
 
-      <section className="container-prose pt-8 pb-6">
-        <Reveal>
-          <div className="relative overflow-hidden rounded-3xl border border-border bg-card shadow-elevated dark:border-white/[0.1] dark:bg-[#0b0b0f]">
-            {/* Full-bleed background artwork on the card surface (exact same geometry in Light & Dark) */}
-            <img
-              src={servicesHeroImg}
-              alt=""
-              aria-hidden="true"
-              loading="lazy"
-              className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-[78%_80%] opacity-90 invert hue-rotate-180 brightness-[1.06] contrast-[1.04] transition-[filter] duration-500 dark:opacity-100 dark:invert-0 dark:hue-rotate-0 dark:brightness-100 dark:contrast-100"
-            />
-            {/* Smooth readability fade on the left so typography stays razor-sharp */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white via-white/85 via-[48%] to-transparent dark:from-[#0b0b0f] dark:via-[#0b0b0f]/82 dark:via-[48%] dark:to-transparent"
-            />
-
-            <div className="relative z-10 max-w-xl px-7 py-14 sm:px-10 sm:py-16 md:px-12 md:py-20">
-              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-primary">
-                Crafted End-to-End
-              </p>
-              <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl md:text-4xl dark:text-white">
-                Strategy, design &amp; engineering under one roof.
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base dark:text-[#b4b7c5]">
-                From initial scoping to secure production deployment, every capability is built
-                around practical business outcomes.
-              </p>
-            </div>
-          </div>
-        </Reveal>
-      </section>
-
-      {/* 6 Capability Photo Cards — rich dark bottom scrim in BOTH Light & Dark modes */}
-      <section className="container-prose py-10 md:py-16">
-        <motion.div
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.1 }}
-          variants={stagger}
-          className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
-        >
-          {CAPABILITY_VISUALS.map((cap) => (
-            <motion.a
-              key={cap.title}
-              href={`#${cap.id}`}
-              variants={fadeUp}
-              whileHover={{ y: -5 }}
-              transition={{ type: "spring", stiffness: 280, damping: 22 }}
-              className="group relative aspect-[16/10] overflow-hidden rounded-2xl border border-border bg-[#08080a] shadow-elevated transition-colors hover:border-[#9187F2]/60"
-            >
+      {/* LIGHT BAND — Surface Showcase + 6 Capability Photo Cards */}
+      <section className="bg-[#f4f4fa] py-16 text-[#08080A] sm:py-20 lg:py-24">
+        <div className="container-prose space-y-10">
+          <Reveal>
+            <div className="relative overflow-hidden rounded-3xl border border-white bg-white shadow-[0_12px_40px_rgba(18,16,38,0.08)]">
               <img
-                src={cap.image}
-                alt={cap.title}
+                src={servicesHeroImg}
+                alt=""
+                aria-hidden="true"
                 loading="lazy"
-                className="h-full w-full object-cover opacity-90 transition-transform duration-700 ease-out group-hover:scale-105 group-hover:opacity-100"
+                className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-right"
               />
               <div
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08080a]/92 via-[#08080a]/42 to-transparent"
-                aria-hidden
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white via-white/75 via-[44%] to-transparent"
               />
-              <div className="absolute inset-x-0 bottom-0 p-5">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-[#b8b0fc]">
-                  {cap.tag}
+              <div className="relative z-10 max-w-xl px-7 py-14 sm:px-10 sm:py-16 md:px-12">
+                <p className="flex items-center gap-2.5 font-mono text-[10.5px] uppercase tracking-[0.24em] text-[#6658db]">
+                  <span className="h-px w-6 bg-[#6658db]" />
+                  Crafted End-to-End
                 </p>
-                <h3 className="mt-1 font-display text-lg font-semibold text-white">
-                  {cap.title}
-                </h3>
+                <h2 className="mt-4 font-display text-2xl font-semibold leading-[1.1] tracking-[-0.03em] text-[#08080A] sm:text-3xl md:text-4xl">
+                  Strategy, design &amp; engineering under one roof.
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-[#4f545f] sm:text-base">
+                  From initial scoping to secure production deployment, every capability is built
+                  around practical business outcomes.
+                </p>
               </div>
-            </motion.a>
-          ))}
-        </motion.div>
+            </div>
+          </Reveal>
+
+          <motion.div
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.1 }}
+            variants={stagger}
+            className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+          >
+            {CAPABILITY_VISUALS.map((cap) => (
+              <motion.a
+                key={cap.title}
+                href={`#${cap.id}`}
+                variants={fadeUp}
+                whileHover={{ y: -5 }}
+                transition={{ type: "spring", stiffness: 280, damping: 22 }}
+                className="group relative aspect-[16/10] overflow-hidden rounded-2xl border border-white bg-[#08080a] shadow-[0_10px_30px_rgba(18,16,38,0.12)] transition-colors hover:border-[#9187F2]/60"
+              >
+                <img
+                  src={cap.image}
+                  alt={cap.title}
+                  loading="lazy"
+                  className="h-full w-full object-cover opacity-90 transition-transform duration-700 ease-out group-hover:scale-105 group-hover:opacity-100"
+                />
+                <div
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08080a]/92 via-[#08080a]/42 to-transparent"
+                  aria-hidden
+                />
+                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5">
+                  <div>
+                    <p className="font-mono text-[10px] uppercase tracking-widest text-[#b8b0fc]">
+                      {cap.tag}
+                    </p>
+                    <h3 className="mt-1 font-display text-lg font-semibold text-white">
+                      {cap.title}
+                    </h3>
+                  </div>
+                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur transition group-hover:border-[#9187F2] group-hover:bg-[#9187F2] group-hover:text-[#08080A]">
+                    <ArrowUpRight className="h-4 w-4" />
+                  </span>
+                </div>
+              </motion.a>
+            ))}
+          </motion.div>
+        </div>
       </section>
 
       <ServiceGroup
         sectionId="core-engineering"
+        tone="dark"
         eyebrow="01 · Engineering"
         title="Software, Web & Mobile Solutions"
         description="Core full-stack capabilities built around reliability, clean architecture, and long-term maintainability."
@@ -288,6 +300,7 @@ export default function Services() {
 
       <ServiceGroup
         sectionId="security-growth"
+        tone="light"
         eyebrow="02 · Security & Digital Growth"
         title="Cybersecurity, Marketing & SEO"
         description="Security-conscious development practices paired with clear digital positioning and technical visibility."
@@ -296,6 +309,7 @@ export default function Services() {
 
       <ServiceGroup
         sectionId="web-formats"
+        tone="dark"
         eyebrow="03 · Formats"
         title="Web Experiences We Ship"
         description="From focused launch pages to full-stack storefronts and operational platforms."
@@ -304,90 +318,140 @@ export default function Services() {
 
       <ServiceGroup
         sectionId="mentorship"
+        tone="light"
         eyebrow="04 · Community"
         title="Student Mentorship & Learning"
         description="Honest, project-led guidance alongside our commercial engineering work."
         services={STUDENT}
       />
 
-      <section className="container-prose pb-24">
-        <Reveal>
-          <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-10 text-center shadow-elevated md:p-14">
-            <div className="absolute inset-0 bg-aurora opacity-60" aria-hidden />
-            <div className="relative">
-              <h2 className="text-gradient font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-                Not sure which fits?
-              </h2>
-              <p className="mx-auto mt-3 max-w-lg text-muted-foreground">
-                Send a short note about your project or goal — we&apos;ll suggest the best path
-                forward.
-              </p>
-              <div className="mt-6">
-                <CtaLink to="/contact" variant="primary">
-                  Get in touch
-                </CtaLink>
-              </div>
-            </div>
-          </div>
-        </Reveal>
-      </section>
+      <EditorialCtaBand
+        title="Not Sure Which Service Fits?"
+        description="Send a short note about your project or goal — we'll suggest the cleanest path forward."
+        primaryLabel="Get in Touch"
+      />
     </>
   );
 }
 
-function ServiceGroup({ sectionId, eyebrow, title, description, services }) {
+function ServiceGroup({ sectionId, tone = "light", eyebrow, title, description, services }) {
+  const isDark = tone === "dark";
   return (
     <section
       id={sectionId}
-      className="container-prose scroll-mt-24 border-b border-border/60 py-16 last:border-b-0 md:py-24"
+      className={
+        isDark
+          ? "scroll-mt-20 bg-[#08080A] py-20 text-white sm:py-24"
+          : "scroll-mt-20 bg-[#f4f4fa] py-20 text-[#08080A] sm:py-24"
+      }
     >
-      <SectionHeader eyebrow={eyebrow} title={title} description={description} />
-      <motion.div
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.1 }}
-        variants={stagger}
-        className="mt-12 grid gap-5 md:grid-cols-2"
-      >
-        {services.map((s) => (
-          <motion.article
-            key={s.title}
-            id={s.id}
-            variants={fadeUp}
-            whileHover={{ y: -4 }}
-            className="group relative scroll-mt-28 overflow-hidden rounded-2xl border border-border bg-card p-6 transition-colors hover:border-primary/40 md:p-8"
-          >
-            <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-surface-elevated text-primary ring-1 ring-border">
-              {s.icon}
-            </div>
-            <h3 className="mt-5 font-display text-xl font-semibold text-foreground">{s.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
+      <div className="container-prose">
+        <SectionHeader tone={tone} eyebrow={eyebrow} title={title} description={description} />
+        <motion.div
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.1 }}
+          variants={stagger}
+          className="mt-12 grid gap-5 md:grid-cols-2"
+        >
+          {services.map((s) => (
+            <motion.article
+              key={s.title}
+              id={s.id}
+              variants={fadeUp}
+              whileHover={{ y: -4 }}
+              className={
+                isDark
+                  ? "group relative scroll-mt-28 overflow-hidden rounded-2xl border border-white/[0.1] bg-[#111118] p-6 transition-colors hover:border-[#9187F2]/50 md:p-8"
+                  : "group relative scroll-mt-28 overflow-hidden rounded-2xl border border-white bg-white p-6 shadow-[0_6px_26px_rgba(18,16,38,0.05)] transition-all hover:border-[#9187F2]/45 hover:shadow-[0_14px_34px_rgba(145,135,242,0.15)] md:p-8"
+              }
+            >
+              <div
+                className={
+                  isDark
+                    ? "inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#9187F2]/18 text-[#c9c3ff] transition-colors group-hover:bg-[#9187F2] group-hover:text-[#08080A]"
+                    : "inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#e8e5fc] text-[#181822] transition-colors group-hover:bg-[#9187F2] group-hover:text-white"
+                }
+              >
+                {s.icon}
+              </div>
+              <h3
+                className={
+                  isDark
+                    ? "mt-5 font-display text-xl font-semibold text-white"
+                    : "mt-5 font-display text-xl font-semibold text-[#08080A]"
+                }
+              >
+                {s.title}
+              </h3>
+              <p
+                className={
+                  isDark
+                    ? "mt-2 text-sm leading-relaxed text-[#b4b7c5]"
+                    : "mt-2 text-sm leading-relaxed text-[#4f545f]"
+                }
+              >
+                {s.desc}
+              </p>
 
-            <div className="mt-6 grid gap-5 sm:grid-cols-2">
-              <DetailList label="Benefits" items={s.benefits} />
-              <DetailList label="Deliverables" items={s.deliverables} />
-            </div>
+              <div className="mt-6 grid gap-5 sm:grid-cols-2">
+                <DetailList label="Benefits" items={s.benefits} isDark={isDark} />
+                <DetailList label="Deliverables" items={s.deliverables} isDark={isDark} />
+              </div>
 
-            <div className="mt-6">
-              <CtaLink to="/contact" variant="ghost" className="px-0">
-                Discuss this
-              </CtaLink>
-            </div>
-          </motion.article>
-        ))}
-      </motion.div>
+              <div
+                className={
+                  isDark
+                    ? "mt-6 border-t border-white/[0.08] pt-5"
+                    : "mt-6 border-t border-[#ececf4] pt-5"
+                }
+              >
+                <Link
+                  to="/contact"
+                  className={
+                    isDark
+                      ? "inline-flex items-center gap-1.5 text-sm font-medium text-[#b8b0fc] transition hover:text-white"
+                      : "inline-flex items-center gap-1.5 text-sm font-medium text-[#08080A] transition hover:text-[#6658db]"
+                  }
+                >
+                  Discuss this
+                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </Link>
+              </div>
+            </motion.article>
+          ))}
+        </motion.div>
+      </div>
     </section>
   );
 }
 
-function DetailList({ label, items }) {
+function DetailList({ label, items, isDark }) {
   return (
     <div>
-      <p className="font-mono text-[10px] uppercase tracking-widest text-primary">{label}</p>
-      <ul className="mt-2 space-y-1.5 text-sm text-muted-foreground">
+      <p
+        className={
+          isDark
+            ? "font-mono text-[10px] uppercase tracking-widest text-[#9187F2]"
+            : "font-mono text-[10px] uppercase tracking-widest text-[#6658db]"
+        }
+      >
+        {label}
+      </p>
+      <ul
+        className={
+          isDark ? "mt-2 space-y-1.5 text-sm text-[#c2c5d2]" : "mt-2 space-y-1.5 text-sm text-[#4f545f]"
+        }
+      >
         {items.map((it) => (
           <li key={it} className="flex items-start gap-2">
-            <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-primary" />
+            <span
+              className={
+                isDark
+                  ? "mt-2 h-1 w-1 shrink-0 rounded-full bg-[#9187F2]"
+                  : "mt-2 h-1 w-1 shrink-0 rounded-full bg-[#6658db]"
+              }
+            />
             {it}
           </li>
         ))}

@@ -17,14 +17,31 @@ const NAV_LINKS = [
   { to: "/contact", label: "Contact" },
 ];
 
+const DARK_HERO_PATHS = new Set([
+  "/",
+  "/services",
+  "/portfolio",
+  "/about",
+  "/founder",
+  "/contact",
+  "/blog",
+  "/careers",
+  "/community",
+  "/internships",
+  "/labs",
+  "/verify",
+  "/privacy-policy",
+  "/terms",
+]);
+
 export function Navbar() {
   const { pathname } = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const toggleRef = useRef(null);
 
-  // Home Hero is always dark (#08080A), so keep light nav chrome when sitting unscrolled over it
-  const overDarkHero = pathname === "/" && !scrolled && !open;
+  // All main routes open with a dark (#08080A) hero band, so keep light nav chrome while unscrolled
+  const overDarkHero = DARK_HERO_PATHS.has(pathname) && !scrolled && !open;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -120,12 +137,16 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <div className={overDarkHero ? "text-white [&_button]:border-white/20 [&_button]:bg-white/10 [&_button]:text-white hover:[&_button]:bg-white/20" : undefined}>
-            <ThemeToggle />
-          </div>
+          <ThemeToggle
+            className={
+              overDarkHero
+                ? "border-white/20 bg-white/10 text-white hover:border-white/35 hover:bg-white/20 hover:text-white"
+                : undefined
+            }
+          />
           <Link
             to="/contact"
-            className="hidden items-center gap-1.5 rounded-full bg-[#9187F2] px-4 py-2 text-sm font-semibold text-[#08080A] transition hover:bg-[#a39af6] sm:inline-flex"
+            className="hidden h-9 items-center gap-1.5 rounded-full bg-[#9187F2] px-4 text-sm font-semibold leading-none text-[#08080A] transition hover:bg-[#a39af6] sm:inline-flex"
           >
             Start a Project
             <ArrowUpRight className="h-3.5 w-3.5" />

@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router";
-import { ChevronDown } from "lucide-react";
+import { Check, ChevronDown } from "lucide-react";
 import { PageHero, Reveal, SectionHeader } from "../components/Section";
 import { PostCard } from "../features/blog/components/PostCard";
 import { NewsletterCard } from "../features/blog/components/NewsletterCard";
@@ -13,6 +13,7 @@ import { webPageSchema, breadcrumbSchema } from "../lib/seo";
 import { getEditorsPicks, getFeaturedPost, getTrending, listPosts } from "../services/blogService";
 import { useDebounce } from "../hooks/useDebounce";
 import { cn } from "../utils/cn";
+import insightsHeroBg from "../assets/brand/hero-bg-v2.webp";
 
 const SORTS = [
   { key: "newest", label: "Newest" },
@@ -41,7 +42,25 @@ export default function Blog()
   const [search, setSearch] = useState("");
   const debouncedSearch = useDebounce(search, 300);
   const [sort, setSort] = useState("newest");
+  const [sortOpen, setSortOpen] = useState(false);
+  const sortRef = useRef(null);
   const [page, setPage] = useState(1);
+
+  useEffect(() => {
+    if (!sortOpen) return;
+    const onClick = (e) => {
+      if (sortRef.current && !sortRef.current.contains(e.target)) setSortOpen(false);
+    };
+    const onKey = (e) => {
+      if (e.key === "Escape") setSortOpen(false);
+    };
+    document.addEventListener("mousedown", onClick);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onClick);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [sortOpen]);
   const [hasMore, setHasMore] = useState(false);
   const [featured, setFeatured] = useState(null);
   const [picks, setPicks] = useState([]);
@@ -146,6 +165,7 @@ export default function Blog()
         eyebrow="GhostCode Insights"
         title="Notes from the lab."
         description="A founder-written engineering publication — MERN, backend, system design, DevOps and security. Long enough to be useful, short enough to actually read."
+        backgroundImage={insightsHeroBg}
       />
 
       <section className="container-prose pb-12">
@@ -158,23 +178,55 @@ export default function Blog()
             >
               Sort
             </label>
-            <div className="relative flex-1">
-              <select
+            <div ref={sortRef} className="relative flex-1">
+              <button
                 id="sort"
-                value={sort}
-                onChange={(e) => setSort(e.target.value)}
-                className="h-11 w-full appearance-none rounded-full border border-border bg-surface/60 pl-4 pr-10 text-sm text-foreground outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/20"
+                type="button"
+                aria-haspopup="listbox"
+                aria-expanded={sortOpen}
+                onClick={() => setSortOpen((o) => !o)}
+                className="flex h-11 w-full items-center justify-between rounded-full border border-border bg-surface/60 px-4 text-sm text-foreground outline-none transition hover:border-primary/40 focus:border-primary/50 focus:ring-2 focus:ring-primary/20"
               >
-                {SORTS.map((s) => (
-                  <option key={s.key} value={s.key}>
-                    {s.label}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown
-                aria-hidden="true"
-                className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
-              />
+                <span>{SORTS.find((s) => s.key === sort)?.label ?? "Newest"}</span>
+                <ChevronDown
+                  aria-hidden="true"
+                  className={cn(
+                    "h-4 w-4 text-muted-foreground transition-transform duration-200",
+                    sortOpen && "rotate-180",
+                  )}
+                />
+              </button>
+              {sortOpen && (
+                <ul
+                  role="listbox"
+                  aria-labelledby="sort"
+                  className="absolute right-0 top-full z-30 mt-2 w-full overflow-hidden rounded-2xl border border-border bg-card p-1.5 shadow-[0_14px_38px_rgba(18,16,38,0.16)]"
+                >
+                  {SORTS.map((s) => {
+                    const active = s.key === sort;
+                    return (
+                      <li key={s.key} role="option" aria-selected={active}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSort(s.key);
+                            setSortOpen(false);
+                          }}
+                          className={cn(
+                            "flex w-full items-center justify-between rounded-xl px-3.5 py-2 text-left text-sm transition",
+                            active
+                              ? "bg-[#9187F2]/14 font-medium text-[#6658db] dark:text-[#b8b0fc]"
+                              : "text-foreground/85 hover:bg-accent",
+                          )}
+                        >
+                          <span>{s.label}</span>
+                          {active && <Check className="h-3.5 w-3.5" />}
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
             </div>
           </div>
         </div>

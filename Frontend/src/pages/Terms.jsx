@@ -54,21 +54,19 @@ export default function Terms() {
         title="Terms & Conditions"
         description="Standard terms covering use of this website and general project engagement guidelines."
       />
-      <section className="container-prose py-16 md:py-24">
-        <div className="mx-auto max-w-3xl space-y-10">
-          {TERMS.map((t) => (
-            <article key={t.title} className="border-b border-border pb-8 last:border-b-0">
-              <h2 className="font-display text-xl font-semibold text-foreground dark:text-white">
-                {t.title}
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                {t.body}
-              </p>
-            </article>
-          ))}
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-            Last updated: December 2026 · Contact: {SITE_EMAIL}
-          </p>
+      <section className="bg-[#f4f4fa] py-16 text-[#08080A] md:py-24">
+        <div className="container-prose">
+          <div className="mx-auto max-w-3xl space-y-8 rounded-3xl border border-white bg-white p-7 shadow-[0_8px_28px_rgba(18,16,38,0.05)] sm:p-10 md:p-12">
+            {TERMS.map((t) => (
+              <article key={t.title} className="border-b border-[#ececf4] pb-7 last:border-b-0 last:pb-0">
+                <h2 className="font-display text-xl font-semibold text-[#08080A]">{t.title}</h2>
+                <p className="mt-3 text-sm leading-relaxed text-[#4f545f] sm:text-base">{t.body}</p>
+              </article>
+            ))}
+            <p className="pt-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[#6658db]">
+              Last updated: December 2026 · Contact: {SITE_EMAIL}
+            </p>
+          </div>
         </div>
       </section>
     </>
